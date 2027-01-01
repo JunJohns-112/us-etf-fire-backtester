@@ -1065,7 +1065,10 @@
         </div>
       </div>
       <p class="cap pair-cap" id="riskPairNote" style="margin-top:8px"></p>
-      <div class="legend" id="riskLegend" style="margin-bottom:2px"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 4px;flex-wrap:wrap">
+        <div class="legend" id="riskLegend" style="margin:0;flex:1;min-width:160px"></div>
+        <button class="chip" id="riskAllToggle" type="button" style="min-height:36px;padding:4px 10px;font-size:12px" aria-pressed="false">전체 종목 점 보기</button>
+      </div>
       <div class="chart-wrap">
         <div class="svgbox" id="riskSvg"></div>
         <div class="tip" id="riskTip"></div>
@@ -4106,15 +4109,37 @@ function renderRisk(curve) {
     p.push('<line class="grid" x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + mT + '" y2="' + (mT + ih) + '"/>');
     p.push('<text class="ax" x="' + xx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + commas(tv, decX) + '%</text>');
   });
-  /* grey scatter: every ETF with full data over the curve period (single 100%) */
-  scatter.forEach(function (q) {
-    p.push('<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="4.2" fill="var(--scatter)" fill-opacity=".75"/>');
-  });
+  /* grey scatter: hidden by default for clean mobile readability; shown when toggle is ON */
+  var showAllDots = !!state.riskShowAll;
+  var rBtn = $id('riskAllToggle');
+  if (rBtn) {
+    rBtn.textContent = showAllDots ? ('전체 종목 숨기기 (' + scatter.length + ')') : ('전체 종목 점 보기 (' + scatter.length + ')');
+    rBtn.setAttribute('aria-pressed', showAllDots ? 'true' : 'false');
+    rBtn.classList.toggle('on', showAllDots);
+    if (!rBtn._bound) {
+      rBtn._bound = true;
+      rBtn.addEventListener('click', function () {
+        state.riskShowAll = !state.riskShowAll;
+        renderRisk();
+      });
+    }
+  }
+  if (showAllDots) {
+    scatter.forEach(function (q) {
+      p.push('<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="4.2" fill="var(--scatter)" fill-opacity=".68"/>');
+    });
+  }
   var dCurve = pts.map(function (q, i) { return (i ? 'L' : 'M') + X(q.x).toFixed(1) + ' ' + Y(q.y).toFixed(1); }).join('');
-  p.push('<path d="' + dCurve + '" fill="none" stroke="var(--accent)" stroke-opacity=".72" stroke-width="1.8" stroke-linejoin="round"/>');
-  pts.forEach(function (q) {
-    p.push('<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="2.6" fill="var(--accent)" fill-opacity=".82"/>');
-  });
+  p.push('<path d="' + dCurve + '" fill="none" stroke="var(--accent)" stroke-opacity=".85" stroke-width="2.4" stroke-linejoin="round"/>');
+  if (showAllDots) {
+    pts.forEach(function (q) {
+      p.push('<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="2.4" fill="var(--accent)" fill-opacity=".75"/>');
+    });
+  } else {
+    /* clean minimal endpoints only */
+    p.push('<circle cx="' + X(pts[0].x).toFixed(1) + '" cy="' + Y(pts[0].y).toFixed(1) + '" r="4.5" fill="var(--accent)" fill-opacity=".9"/>');
+    p.push('<circle cx="' + X(pts[10].x).toFixed(1) + '" cy="' + Y(pts[10].y).toFixed(1) + '" r="4.5" fill="var(--accent)" fill-opacity=".9"/>');
+  }
   if (aptPt) {
     var aptX = X(aptPt.x), aptY = Y(aptPt.y);
     p.push('<path class="apt-diamond" d="M' + aptX.toFixed(1) + ' ' + (aptY - 6.5).toFixed(1) + 'L' + (aptX + 6.5).toFixed(1) + ' ' + aptY.toFixed(1) + 'L' + aptX.toFixed(1) + ' ' + (aptY + 6.5).toFixed(1) + 'L' + (aptX - 6.5).toFixed(1) + ' ' + aptY.toFixed(1) + 'Z" fill="var(--apt)" stroke="var(--card)" stroke-width="2"/>');
@@ -4175,14 +4200,18 @@ function renderRisk(curve) {
   placeLabel(A, X(pts[10].x), Y(pts[10].y), A, accentStyle);
   placeLabel('50:50', X(pts[5].x), Y(pts[5].y), null, accentStyle);
   if (aptPt) placeLabel('서울APT', X(aptPt.x), Y(aptPt.y), aptPt.t, aptStyle);
-  /* grey dot ticker labels: all remaining ETFs */
-  var grayLabels = scatter.filter(function (q) { return q.t !== A && q.t !== B; }).sort(function (a, b) { return b.y - a.y; });
-  grayLabels.forEach(function (q) {
-    placeLabel(q.t, X(q.x), Y(q.y), q.t, grayStyle);
-  });
+  /* grey dot ticker labels: only when toggle is ON */
+  if (showAllDots) {
+    var grayLabels = scatter.filter(function (q) { return q.t !== A && q.t !== B; }).sort(function (a, b) { return b.y - a.y; });
+    grayLabels.forEach(function (q) {
+      placeLabel(q.t, X(q.x), Y(q.y), q.t, grayStyle);
+    });
+  }
   var hits = [];
   pts.forEach(function (q) { hits.push({ px: X(q.x), py: Y(q.y), kind: 'curve', q: q, thr: 24 }); });
-  scatter.forEach(function (q) { hits.push({ px: X(q.x), py: Y(q.y), kind: 'etf', q: q, thr: 14 }); });
+  if (showAllDots) {
+    scatter.forEach(function (q) { hits.push({ px: X(q.x), py: Y(q.y), kind: 'etf', q: q, thr: 14 }); });
+  }
   if (aptPt) hits.push({ px: X(aptPt.x), py: Y(aptPt.y), kind: 'apt', q: aptPt, thr: 22 });
   if (me) {
     p.push('<circle cx="' + X(me.x).toFixed(1) + '" cy="' + Y(me.y).toFixed(1) + '" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="2.5"/>');
@@ -4191,9 +4220,9 @@ function renderRisk(curve) {
 
   $id('riskLegend').innerHTML =
     (me ? '<span class="lg"><i class="dot-me"></i>내 포트폴리오 <b style="color:var(--text);font-weight:700">CAGR ' + pct(me.y / 100, 1) + ' · 변동성 ' + pct(me.x / 100, 1) + '</b></span>' : '') +
-    '<span class="lg"><i class="sw-line"></i>' + A + ' : ' + B + ' 비중 커브</span>' +
-    '<span class="lg"><i class="dot-etf"></i>전체 ETF ' + scatter.length + '종 (단일 100%)</span>' +
-    (aptPt ? '<span class="lg"><i class="dot-apt"></i>서울APT(아파트 지수) <b style="color:var(--text);font-weight:700">CAGR ' + pct(aptPt.y / 100, 1) + ' · 변동성 ' + pct(aptPt.x / 100, 1) + '</b></span>' : '');
+    '<span class="lg"><i class="sw-line"></i>' + A + ' : ' + B + ' 커브</span>' +
+    (showAllDots ? '<span class="lg"><i class="dot-etf"></i>전체 ' + scatter.length + '종</span>' : '') +
+    (aptPt ? '<span class="lg"><i class="dot-apt"></i>서울APT</span>' : '');
 
   var msh = Math.max(0, Math.min(100, Math.round(state.riskShare / 5) * 5));
   var mip = riskInterp(msh);

@@ -1,7 +1,7 @@
 /* Service Worker: 파이어를 위한 ETF 백테스터
    - 네트워크 우선 + 캐시 폴백 (오프라인 동작)
    - data.js / index.html 갱신 시 새 버전 자동 반영 (stale-while-revalidate) */
-const CACHE = 'etf-fire-backtester-v8';
+const CACHE = 'etf-fire-backtester-v9';
 const CORE = [
   './',
   './index.html',
