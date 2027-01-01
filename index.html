@@ -2818,7 +2818,7 @@ function fireDivYieldInfo(allocs) {
     var y = DATA[t].trailingYield || 0;
     if (!(y > 0)) continue;
     sumW += allocs[i].w; sumY += allocs[i].w * y;
-    names.push(t + ' ' + y.toFixed(2) + '%');
+    names.push(t);
   }
   if (!(sumW > 0)) return { y: 0, names: '' };
   return { y: sumY / sumW / 100, names: names.join('·') };
@@ -3150,7 +3150,7 @@ function recomputeFire() {
     var yi = fireDivYieldInfo(allocs);
     var cgParts = ['총수익률(adjclose) ' + pct(ri.cagrKrw, 2)];
     if (yi.y > 0) {
-      cgParts.push('배당률 ' + pct(yi.y, 2) + '(' + yi.names + ') → 배당주 실효 주가성장 ≈ (' + pct(ri.cagrKrw, 2) + ' − ' + pct(yi.y, 2) + ') = ' + pct(ri.cagrKrw - yi.y, 2));
+      cgParts.push('배당주 가중 배당률 ' + pct(yi.y, 2) + '(' + yi.names + ') → 배당주 실효 주가성장 ≈ (' + pct(ri.cagrKrw, 2) + ' − ' + pct(yi.y, 2) + ') = ' + pct(ri.cagrKrw - yi.y, 2));
     }
     cgParts.push('포트폴리오 주가전용 CAGR(배당 제외) ' + (ri.priceCagrKrw != null ? pct(ri.priceCagrKrw, 2) : '—'));
     $id('fireCagrLine').textContent = cgParts.join(' · ') + ' · 원화 환노출 기준, ' + ymStr(lastCtx.s) + '~' + ymStr(lastCtx.e);
