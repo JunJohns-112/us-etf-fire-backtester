@@ -504,6 +504,8 @@
   .ctxbar .ctx-arrow { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
   .ctxbar .ctx-txt { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .ctxbar b { font-weight: 800; }
+  .ctxbar.ctx-multiline { align-items: flex-start; }
+  .ctxbar.ctx-multiline .ctx-txt { white-space: normal; overflow: visible; text-overflow: clip; }
   .head.fire-head { padding: 0; display: grid; gap: 8px; }
   .story-line { font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; margin: 0; }
   .story-line small { display: block; font-size: 12px; font-weight: 600; color: var(--quiet); margin-top: 2px; }
@@ -516,6 +518,7 @@
   .mc-actions .mini-chip { margin-left: 0; }
   .sw-line.crash { border-top: 2.5px solid var(--danger); }
   .sw-line.rand { border-top: 2px solid var(--warn); }
+  .sw-line.base { border-top: 2px dotted var(--good); }
   .apt-line { display: inline-block; width: 16px; height: 0; }
   .apt-line.sw { border-top: 2px solid var(--apt); }
   .apt-line.hp { border-top: 2px dashed var(--apt); }
@@ -818,12 +821,12 @@
             <table class="sp-table">
               <thead><tr><th>항목</th><th>배점</th><th>0점 기준</th><th>100점 기준</th></tr></thead>
               <tbody>
-                <tr><td>① 샤프 비율 — 전체 변동성 효율</td><td class="w">16</td><td>0.00</td><td>0.95 이상</td></tr>
-                <tr><td>② 소르티노 비율 — 하방 변동성 효율</td><td class="w">16</td><td>0.00</td><td>1.60 이상</td></tr>
-                <tr><td>③ 칼마 비율 — 최악 낙폭 효율</td><td class="w">16</td><td>0.00</td><td>1.00 이상</td></tr>
-                <tr><td>④ Ulcer Index — 물림 고통(깊이×기간)</td><td class="w">17</td><td>14.0%</td><td>2.0% 이하</td></tr>
-                <tr><td>⑤ 10년 롤링 실질 CAGR 하위 25% — 시작 시점 안정성</td><td class="w">16</td><td>−1.5%</td><td>+13.0% 이상</td></tr>
-                <tr><td>⑥ 실질 CAGR — 물가 차감 절대 복리</td><td class="w">19</td><td>−1.5%</td><td>+13.0% 이상</td></tr>
+                <tr><td>① 샤프 비율 — 전체 변동성 효율</td><td class="w">16</td><td>0.10</td><td>1.25 이상</td></tr>
+                <tr><td>② 소르티노 비율 — 하방 변동성 효율</td><td class="w">16</td><td>0.15</td><td>2.05 이상</td></tr>
+                <tr><td>③ 칼마 비율 — 최악 낙폭 효율</td><td class="w">16</td><td>0.10</td><td>1.30 이상</td></tr>
+                <tr><td>④ Ulcer Index — 물림 고통(깊이×기간)</td><td class="w">17</td><td>12.0%</td><td>1.5% 이하</td></tr>
+                <tr><td>⑤ 10년 롤링 실질 CAGR 하위 25% — 시작 시점 안정성</td><td class="w">16</td><td>0.0%</td><td>+16.0% 이상</td></tr>
+                <tr><td>⑥ 실질 CAGR — 물가 차감 절대 복리</td><td class="w">19</td><td>0.0%</td><td>+16.0% 이상</td></tr>
                 <tr class="total"><td>합계</td><td class="w">100</td><td colspan="2">각 항목 0~100점 선형 매핑 후 0~100으로 상·하한 캡</td></tr>
               </tbody>
             </table>
@@ -837,7 +840,7 @@
             <b>칼마</b> = CAGR ÷ |MDD| · <b>Ulcer Index</b> = √(월간 낙폭²의 평균) × 100(%p)<br>
             <b>10년 롤링</b> = 선택 기간 안 롤링 창(최대 120개월, 아래 롤링 차트와 동일 기준)의 연환산 CAGR 중 하위 25% 분위값을 물가로 실질화<br>
             <b>실질 CAGR</b> = (1 + CAGR) ÷ (1 + 인플레이션율) − 1<br>
-            최종 점수 = Σ(항목 점수 × 배점) ÷ 100 · 등급: <b>S 90↑ · A 80↑ · B 70↑ · C 60↑ · D 60 미만</b>
+            최종 점수 = Σ(항목 점수 × 배점) ÷ 100 · 등급: <b>S 90↑ · A 80↑ · B 70↑ · C 55↑ · D 55 미만</b>
           </p>
         </div>
         <div class="sp-block">
@@ -1133,7 +1136,7 @@
 <div class="wrap" id="tabSim" hidden>
 
   <header class="head fire-head">
-    <button class="ctxbar" id="simCtx" type="button" aria-label="탭 1 백테스트 결과로 돌아가기"><span class="ctx-arrow">←</span><span class="ctx-txt" id="simCtxTxt">① 백테스트에서 이어짐</span></button>
+    <button class="ctxbar ctx-multiline" id="simCtx" type="button" aria-label="탭 1 백테스트 결과로 돌아가기"><span class="ctx-arrow">←</span><span class="ctx-txt" id="simCtxTxt">① 백테스트 실측 파라미터 + 동일 조건 → 지금(2027-01) 시작!</span></button>
     <p class="story-line">② 2027년 1월부터 <span id="simYearsTitle">15년</span> 투자하면 얼마가 될까?<small>①의 포트폴리오·세전/세후 기준·거치/적립 설정·물가가 그대로 이어집니다 · 이 줄을 누르면 ①로 복귀</small></p>
   </header>
 
@@ -1158,12 +1161,16 @@
       <div class="sec-head"><div><h2>2027~ 투자 시뮬레이션 설정</h2><p class="cap" id="simLinkCap">—</p></div></div>
       <div class="sub-row" style="margin-top:0"><label for="simYears">투자 기간 (2027년 1월부터 · 년)</label><div class="sub-val" id="simYearsVal">15년</div></div>
       <input class="rng" id="simYears" type="range" min="5" max="30" step="1" value="15" aria-label="투자 기간 (년)">
+      <div class="seg-row" style="margin-top:2px;justify-content:flex-start;gap:8px">
+        <button class="mini-chip" id="simYearsMatch" type="button" style="margin-left:0;min-height:32px;padding:0 10px">① 기간과 맞추기</button>
+        <span class="cap" id="simYearsMatchNote">—</span>
+      </div>
       <div class="fire-sec-sub">
-        <div class="sub-row" style="margin-top:0"><label for="fireRet">미래 보수 가정 기대수익률 (연)</label><div class="sub-val" id="fireRetVal">7.0%</div></div>
+        <div class="sub-row" style="margin-top:0"><label for="fireRet">미래 가정 기대수익률 (연)</label><div class="sub-val" id="fireRetVal">15.7%</div></div>
         <div class="chips" id="retChips" aria-label="기대 수익률 빠른 선택">
           <button class="chip" type="button" data-ret="6">보수 6%</button>
           <button class="chip" type="button" data-ret="7">중립 7%</button>
-          <button class="chip" type="button" data-ret="cagr">백테스트 CAGR</button>
+          <button class="chip on" type="button" data-ret="cagr" id="retCagrChip">① 실측 CAGR</button>
         </div>
         <input class="rng" id="fireRet" type="range" min="2" max="30" step="0.1" value="7" aria-label="기대 명목 수익률 (%)">
         <p class="fire-note" id="fireRetNote">모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).</p>
@@ -1190,9 +1197,9 @@
 
   <div class="results fire-results">
     <section class="card" id="simCompareCard">
-      <div class="sec-head"><div><h2>📜 과거 실측 vs 🔮 미래 보수 — 최종 자산 분포</h2><p class="cap" id="simCmpCap">—</p></div></div>
-      <div class="mc-compare" id="simCompare" role="group" aria-label="과거 실측과 미래 보수 비교 요약"></div>
-      <p class="mc-compare-cap"><b>과거</b>는 미국장 황금기·환율 상승이 반영된 역사적 참고치, <b>미래</b>는 2027년~ 현실적 은퇴 계획용 가정치예요.</p>
+      <div class="sec-head"><div><h2>📊 ① 실측 그대로 vs 🛡️ 보수 가정 — 최종 자산 분포</h2><p class="cap" id="simCmpCap">—</p></div></div>
+      <div class="mc-compare" id="simCompare" role="group" aria-label="① 실측 그대로와 보수 가정 비교 요약"></div>
+      <p class="mc-compare-cap"><b>① 실측 그대로</b>는 ① 백테스트의 실제 월별 수익률을 12개월 블록으로 리샘플링한 역사적 참고치, <b>보수 가정</b>은 슬라이더 기대수익률(기본 = ① 실측 CAGR)과 실측 변동성의 로그정규분포 가정치예요.</p>
     </section>
 
     <section class="card" id="simFanCard">
@@ -1200,8 +1207,8 @@
       <div class="field" style="margin-top:0">
         <label>차트 보기</label>
         <div class="seg grow" id="simViewSeg" role="group" aria-label="차트로 볼 분포 선택">
-          <button type="button" data-simview="past">📜 과거 실측</button>
-          <button type="button" data-simview="future" class="on">🔮 미래 보수</button>
+          <button type="button" data-simview="past" class="on">📊 ① 실측 그대로</button>
+          <button type="button" data-simview="future">🛡️ 보수 가정</button>
         </div>
       </div>
       <div class="mc-actions">
@@ -1212,7 +1219,8 @@
         <span class="lg"><i class="bar-sw a" style="opacity:.22"></i>P10–P90</span>
         <span class="lg"><i class="bar-sw a" style="opacity:.45"></i>P25–P75</span>
         <span class="lg"><i class="sw-line"></i>중위(P50)</span>
-        <span class="lg"><i class="sw-line inv"></i>결정론적 경로</span>
+        <span class="lg" id="simLgDet"><i class="sw-line inv"></i>결정론적 경로(슬라이더)</span>
+        <span class="lg" id="simLgBase"><i class="sw-line base"></i>① 백테스트 CAGR 그대로</span>
         <span class="lg" id="simLgRand"><i class="sw-line rand"></i>랜덤 1회 경로</span>
       </div>
       <div class="chart-wrap">
@@ -1277,8 +1285,8 @@
       <div class="field">
         <label>파이어 시작 자산 출처</label>
         <div class="seg grid2" id="fireStartSeg" role="group" aria-label="파이어 시작 자산 출처">
-          <button type="button" data-src="simFuture">② 미래 보수 P50</button>
-          <button type="button" data-src="simPast">② 과거 실측 P50</button>
+          <button type="button" data-src="simFuture">② 보수 가정 P50</button>
+          <button type="button" data-src="simPast">② 실측 그대로 P50</button>
           <button type="button" data-src="backtest">① 백테스트 최종자산</button>
           <button type="button" data-src="manual">직접 입력</button>
         </div>
@@ -1305,7 +1313,7 @@
       <input class="rng" id="fireYears" type="range" min="10" max="40" step="1" value="30" aria-label="시뮬레이션 기간 (년)">
 
       <div class="fire-health-box" id="fireRetLinkBox">
-        <b>기대수익률 연동</b> · ② 투자시뮬의 「미래 보수 가정 기대수익률」 <b id="fireRetLinkVal">7.0%</b>을 그대로 적용합니다<span id="fireRetLinkCagr"></span> — ③의 결정론적 시뮬레이션과 🎲 랜덤 하락장 체험에 같은 기대 명목 총수익률(배당 재투자 기준)을 씁니다. 배당만 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다.
+        <b>기대수익률 연동</b> · ② 투자시뮬의 「미래 가정 기대수익률」 <b id="fireRetLinkVal">15.7%</b>을 그대로 적용합니다<span id="fireRetLinkCagr"></span> — ③의 결정론적 시뮬레이션과 🎲 랜덤 하락장 체험에 같은 기대 명목 총수익률(배당 재투자 기준)을 씁니다. 배당만 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다.
       </div>
 
       <div class="fire-sec-sub">
@@ -1482,7 +1490,7 @@
       </div>
       <div class="crash-story" id="crashStory" hidden></div>
       <div class="fire-health-box" id="crashDetail" hidden></div>
-      <p class="fire-note" id="crashNote">🎲 랜덤 하락장: 미래 보수 분포(기대수익률·과거 실측 변동성)에 초반 1~5년차 −20%~−45% 폭락을 주입하며, 실제 역사 하락장 블록과 합성 하락장을 절반씩 사용합니다. 📉 역사적 폭락장 타임머신: ①의 현재 포트폴리오에 실제 월별 수익률 순서를 은퇴 1년차부터 그대로 적용하고(구간 시작월부터, 미상장 ETF는 SPY 또는 설정된 프록시로 폴백 — 결과 문구에 표시) 폭락 구간 이후는 ②의 기대수익률로 회복한다고 가정합니다. 연말 자산 기준으로 바닥·고갈 여부를 계산하며 미래 수익을 보장하지 않습니다.</p>
+      <p class="fire-note" id="crashNote">🎲 랜덤 하락장: 미래 가정 분포(기대수익률·과거 실측 변동성)에 초반 1~5년차 −20%~−45% 폭락을 주입하며, 실제 역사 하락장 블록과 합성 하락장을 절반씩 사용합니다. 📉 역사적 폭락장 타임머신: ①의 현재 포트폴리오에 실제 월별 수익률 순서를 은퇴 1년차부터 그대로 적용하고(구간 시작월부터, 미상장 ETF는 SPY 또는 설정된 프록시로 폴백 — 결과 문구에 표시) 폭락 구간 이후는 ②의 기대수익률로 회복한다고 가정합니다. 연말 자산 기준으로 바닥·고갈 여부를 계산하며 미래 수익을 보장하지 않습니다.</p>
     </section>
   </div>
 
@@ -2666,12 +2674,14 @@ function normRand(rng) {
   return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
 }
 
-/* Historical monthly return distribution of a portfolio (KRW, FX-exposed, annual rebalance, full common history). */
-function portfolioHistory(allocs) {
+/* Historical monthly return distribution of a portfolio (KRW, FX-exposed, same rebalance as tab 1).
+   v8: uses the tab-1 selected period (sArg..eArg) so ② resamples exactly the ① backtest window; falls back to full common history. */
+function portfolioHistory(allocs, sArg, eArg) {
   if (!allocs || !allocs.length) return null;
-  var cs = commonStart(allocs);
-  if (!(cs < END_G)) return null;
-  var vals = sim(allocs, cs, END_G, true, 'lump', 1, FX).vals;
+  var cs = (sArg != null) ? sArg : commonStart(allocs);
+  var ce = (eArg != null) ? eArg : END_G;
+  if (!(cs < ce)) return null;
+  var vals = sim(allocs, cs, ce, state.rebal !== false, 'lump', 1, FX).vals;
   var n = vals.length - 1;
   if (n < 12) return null;
   var rets = new Array(n), i;
@@ -2704,7 +2714,7 @@ function portfolioHistory(allocs) {
     }
   }
   if (inEp) closeEp();
-  return { rets: rets, nMonths: n, meanMonthly: mean, volAnnual: volA, cagr: cagr, cs: cs, startYm: ymStr(cs), endYm: ymStr(END_G), episodes: episodes };
+  return { rets: rets, nMonths: n, meanMonthly: mean, volAnnual: volA, cagr: cagr, cs: cs, startYm: ymStr(cs), endYm: ymStr(ce), episodes: episodes };
 }
 
 function mcGenMonths(rng, hist, dist, retAnnual, totalMonths) {
@@ -2719,7 +2729,9 @@ function mcGenMonths(rng, hist, dist, retAnnual, totalMonths) {
   } else {
     var sigA = Math.max(0.001, (hist && hist.volAnnual) || 0.15);
     var sigM = sigA / Math.sqrt(12);
-    var muLog = Math.log(1 + retAnnual) / 12 - 0.5 * sigM * sigM;
+    /* v8: 로그정규 drift = ln(1 + r_target)/12 — 월 수익률의 기하 중앙값이 목표 CAGR과 정확히 일치
+       (기존 -0.5·σ² 항은 중앙값 CAGR을 변동성만큼 끌어내렸음). 산술평균은 그만큼 높아짐. */
+    var muLog = Math.log(1 + retAnnual) / 12;
     for (i = 0; i < totalMonths; i++) out[i] = Math.exp(muLog + sigM * normRand(rng)) - 1;
   }
   return out;
@@ -3123,12 +3135,12 @@ var state = {
   bench: true, aptBench: true, rollMetric: 'cagr', divOnly: {}, riskA: null, riskB: null,
   inflation: 2.5, realView: false, gainsTax: false, dcaStepOn: false,
   schdProxy: 'actual', corrCompare: false,
-  fireStart: null, fireGain: null, fireYears: 30, fireRet: 7.0, fireRetSrc: 'custom',
+  fireStart: null, fireGain: null, fireYears: 30, fireRet: 7.0, fireRetSrc: 'cagr',
   fireDgr: 5.0, fireDgrSrc: 'custom', firePersons: 1, fireCapTaxOn: true,
   fireMarg: 0.165, fireRefund: 0, fireHealthOn: true, fireDepOn: false, fireProp: 0,
   fireHousing: 0, firePensionFrom: 15, firePension: 0,
   divTaxOn: false, riskShare: 50,
-  mcSeed: 20270102, fireMcSeed: 20270102, simYears: 15, simView: 'future',
+  mcSeed: 20270102, fireMcSeed: 20270102, simYears: 15, simYearsAuto: true, simView: 'past',
   fireStartSrc: 'simFuture', revTarget: 300, fxStress: 0, picked: {},
   aptPriceEok: 8, aptMode: 'mortgage', aptLtv: 60, aptRate: 4.2, aptTerm: 30, aptJeonseRatio: 60,
   aptAcqPct: 2.5, aptFirstHome: false, aptHoldingPct: 0.4, aptRentMan: 150, aptRentIncomeMan: 0,
@@ -3222,7 +3234,7 @@ function loadState() {
   var fy = parseInt(lsGet('fireYears'), 10);
   if (isFinite(fy)) state.fireYears = Math.min(40, Math.max(10, fy));
   var fr = parseFloat(lsGet('fireRet'));
-  if (isFinite(fr)) state.fireRet = Math.min(14, Math.max(2, fr));
+  if (isFinite(fr)) state.fireRet = Math.min(30, Math.max(2, fr));
   var frs = lsGet('fireRetSrc');
   if (frs === 'cagr' || frs === 'custom') state.fireRetSrc = frs;
   var fdgr = parseFloat(lsGet('fireDgr'));
@@ -3260,6 +3272,11 @@ function loadState() {
   if (isFinite(fms)) state.fireMcSeed = fms;
   var smy = parseInt(lsGet('simYears'), 10);
   if (isFinite(smy)) state.simYears = Math.min(30, Math.max(5, smy));
+  /* v8: 기본은 ① 백테스트 선택 기간과 자동 연동. ②에서 직접 바꾼 값(simYearsAuto='0')만 수동 유지 */
+  var sma = lsGet('simYearsAuto');
+  if (sma === '0') state.simYearsAuto = false;
+  else if (sma === '1') state.simYearsAuto = true;
+  else state.simYearsAuto = !isFinite(smy); /* v7 이전에 저장된 수동 기간은 사용자 선택으로 존중 */
   var smv = lsGet('simView');
   if (smv === 'past' || smv === 'future') state.simView = smv;
   var fss = lsGet('fireStartSrc');
@@ -3311,6 +3328,16 @@ function loadState() {
   if (isFinite(er)) state.etfRet = Math.min(16, Math.max(3, er));
   var ay = parseInt(lsGet('aptYears'), 10);
   if (isFinite(ay)) state.aptYears = Math.min(30, Math.max(5, ay));
+  /* v8 one-time migration: 예전 기본값(7% 고정 · 미래 보수 뷰 · 수동 기간)을 새 기본값
+     (① 실측 파라미터 직결 · ① 실측 그대로 뷰 · ① 기간 자동 연동)으로 한 번만 전환.
+     이후 사용자가 ②에서 바꾼 선택은 그대로 유지된다. */
+  if (lsGet('v8mig') !== '1') {
+    state.fireRetSrc = 'cagr';
+    state.simView = 'past';
+    state.simYearsAuto = true;
+    lsSet('fireRetSrc', 'cagr'); lsSet('simView', 'past'); lsSet('simYearsAuto', '1');
+    lsSet('v8mig', '1');
+  }
   DIV_TAX_ON = !!state.divTaxOn;
 }
 
@@ -3585,8 +3612,13 @@ function fillSelect(sel, min, max, val) {
   sel.value = String(val);
 }
 
+function simLinkedYears(rng) {
+  return Math.max(5, Math.min(30, rng.ey - rng.sy + 1));
+}
 function updatePeriodUI(allocs) {
   var rng = effectiveRange(allocs);
+  /* v8: ② 투자시뮬 기간 — 기본은 ① 백테스트 선택 기간과 같은 연수로 자동 연동 */
+  if (state.simYearsAuto) state.simYears = simLinkedYears(rng);
   fillSelect($id('startYear'), rng.csY, 2026, rng.sy);
   fillSelect($id('endYear'), rng.sy, 2026, rng.ey);
   $id('dataRangeNote').textContent = allocs.length
@@ -3836,7 +3868,7 @@ function renderScoreCard(allocs, s, e) {
   $id('scoreRows').innerHTML = rowsHtml;
   var note = '종합 ' + totalTxt + '점 (' + sc.grade + ') = Σ(항목 점수 × 배점) ÷ 100';
   if (sc.partial) note += ' · 10년 롤링 제외 시 획득 ' + sc.rawSum.toFixed(1) + ' / ' + sc.availWeight + '점을 100점 만점으로 환산(×100/' + sc.availWeight + ')';
-  note += ' · 등급 S≥90 · A≥80 · B≥70 · C≥60 · D<60';
+  note += ' · 등급 S≥90 · A≥80 · B≥70 · C≥55 · D<55';
   $id('scoreNote').textContent = note;
 }
 
@@ -4459,7 +4491,7 @@ function fireStartInfo() {
     return { src: src, label: '① 백테스트 최종자산', won: fireAutoStartWon(), gain: fireAutoGain(), invested: null };
   }
   var run = simRunFor(src);
-  var label = src === 'simPast' ? '② 과거 실측 P50' : '② 미래 보수 P50';
+  var label = src === 'simPast' ? '② 실측 그대로 P50' : '② 보수 가정 P50';
   if (!run) return { src: src, label: label, won: 0, gain: null, invested: null };
   var inv = run.invested || 0;
   var g = run.p50Final > 0 ? Math.max(0, Math.min(1, (run.p50Final - inv) / run.p50Final)) : 0;
@@ -5369,7 +5401,7 @@ function recompute() {
     renderYear(null, s0, e0, fxArg);
     renderCorr([], s0, e0, fxArg);
     updateContribNav([], s0, e0, null, amt, stepRate);
-    lastCtx = { allocs: null, res: null, s: s0, e: e0, cagrKrw: null, priceCagrKrw: null };
+    lastCtx = { allocs: null, res: null, s: s0, e: e0, cagrKrw: null, volKrw: null, priceCagrKrw: null };
     lastDivCmp = null;
     if (typeof refreshSimData === 'function') refreshSimData();
     recomputeFire();
@@ -5378,10 +5410,10 @@ function recompute() {
   }
   var rng = effectiveRange(allocs);
   var s = rng.s, e = rng.e;
-  /* 탭 2 연동용: 원화 환노출 기준 백테스트 CAGR */
-  var cagrKrw = null, priceCagrKrw = null;
+  /* 탭 2 연동용: 원화 환노출 기준 백테스트 CAGR·연변동성 */
+  var cagrKrw = null, priceCagrKrw = null, volKrw = null;
   if (e > s) {
-    try { cagrKrw = seriesStats(sim(allocs, s, e, state.rebal, 'lump', 1, FX).vals).cagrIndex; } catch (err) { cagrKrw = null; }
+    try { var stK = seriesStats(sim(allocs, s, e, state.rebal, 'lump', 1, FX).vals); cagrKrw = stK.cagrIndex; volKrw = stK.vol; } catch (err) { cagrKrw = null; volKrw = null; }
     try { priceCagrKrw = firePriceOnlyCagr(allocs, s, e, state.rebal, FX); } catch (err) { priceCagrKrw = null; }
   }
   if (zero) {
@@ -5392,7 +5424,7 @@ function recompute() {
     renderYear(allocs, s, e, fxArg);
     renderCorr(allocs, s, e, fxArg);
     updateContribNav(allocs, s, e, null, amt, stepRate);
-    lastCtx = { allocs: allocs, res: null, s: s, e: e, cagrKrw: cagrKrw, priceCagrKrw: priceCagrKrw };
+    lastCtx = { allocs: allocs, res: null, s: s, e: e, cagrKrw: cagrKrw, volKrw: volKrw, priceCagrKrw: priceCagrKrw };
     lastDivCmp = null;
     if (typeof refreshSimData === 'function') refreshSimData();
     recomputeFire();
@@ -5413,7 +5445,7 @@ function recompute() {
   renderRoll(roll, s, e);
   renderMdd(res, s, e);
   updateContribNav(allocs, s, e, res, amt, stepRate);
-  lastCtx = { allocs: allocs, res: res, s: s, e: e, cagrKrw: cagrKrw, priceCagrKrw: priceCagrKrw };
+  lastCtx = { allocs: allocs, res: res, s: s, e: e, cagrKrw: cagrKrw, volKrw: volKrw, priceCagrKrw: priceCagrKrw };
   if (typeof refreshSimData === 'function') refreshSimData();
   recomputeFire();
   if (typeof recomputeApt === 'function') recomputeApt();
@@ -5445,7 +5477,7 @@ function contribLabel(contrib) {
 function simDistCtx(dist, seed) {
   if (!lastCtx || !lastCtx.allocs || !lastCtx.allocs.length) return null;
   var hist = null;
-  try { hist = portfolioHistory(lastCtx.allocs); } catch (e) { hist = null; }
+  try { hist = portfolioHistory(lastCtx.allocs, lastCtx.s, lastCtx.e); } catch (e) { hist = null; }
   if (!hist) return null;
   return {
     mode: 'accum', years: state.simYears, accumYears: state.simYears,
@@ -5461,10 +5493,20 @@ function refreshSimData() {
   var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
   var runF = mcRun(cF), runP = mcRun(cP);
   var ms = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+  /* v8: 기준선 — ① 백테스트 실측 CAGR을 무변동성으로 복리한 경로 (같은 거치/적립 조건) */
+  var baseRet = null, basePath = null;
+  if (lastCtx.cagrKrw != null && isFinite(lastCtx.cagrKrw)) {
+    baseRet = Math.max(0.02, Math.min(0.30, lastCtx.cagrKrw));
+    var cb = {};
+    for (var bk in cF) cb[bk] = cF[bk];
+    cb.retAnnual = baseRet;
+    basePath = mcDeterministic(cb).path;
+  }
   lastSim = {
     future: runF, past: runP, ms: ms, seed: state.mcSeed,
     retAnnual: cF.retAnnual, volAnnual: cF.hist.volAnnual, histCagr: cF.hist.cagr,
-    histStartYm: cF.hist.startYm, histMonths: cF.hist.nMonths, H: runF.H,
+    histStartYm: cF.hist.startYm, histEndYm: cF.hist.endYm, histMonths: cF.hist.nMonths, H: runF.H,
+    baseRet: baseRet, basePath: basePath,
     ctxFuture: cF, ctxPast: cP
   };
   if (activeTab === 'sim') renderSim();
@@ -5506,10 +5548,21 @@ function renderSim() {
 
   /* ---- sync controls ---- */
   $id('simYears').value = state.simYears;
-  $id('simYearsVal').textContent = H + '년';
+  $id('simYearsVal').textContent = H + '년' + (state.simYearsAuto ? ' · ① 연동' : '');
   $id('simYearsTitle').textContent = H + '년';
+  var linkY = simLinkedYears(effectiveRange(allocs));
+  var ysm = $id('simYearsMatch');
+  if (ysm) {
+    ysm.textContent = '① 기간과 맞추기 (' + linkY + '년)';
+    ysm.classList.toggle('on', !!state.simYearsAuto);
+    ysm.setAttribute('aria-pressed', state.simYearsAuto ? 'true' : 'false');
+  }
+  var ysmn = $id('simYearsMatchNote');
+  if (ysmn) ysmn.textContent = state.simYearsAuto ? '① 백테스트 기간과 자동 연동 중' : ('① 기간 기준 ' + linkY + '년 · 직접 바꾼 값 유지 중');
   $id('fireRet').value = ri.ret * 100;
-  $id('fireRetVal').textContent = pctS(ri.ret) + '%';
+  $id('fireRetVal').textContent = state.fireRetSrc === 'cagr' ? pct(ri.ret, 2) : (pctS(ri.ret) + '%');
+  var cagrChip = $id('retCagrChip');
+  if (cagrChip) cagrChip.textContent = ri.cagrKrw != null ? ('① 실측 CAGR ' + pct(ri.cagrKrw, 2)) : '① 실측 CAGR';
   document.querySelectorAll('#retChips .chip').forEach(function (b) {
     var r = b.dataset.ret, on = false;
     if (r === 'cagr') on = state.fireRetSrc === 'cagr' && ri.cagrKrw != null;
@@ -5517,8 +5570,8 @@ function renderSim() {
     b.classList.toggle('on', on);
   });
   $id('fireRetNote').textContent = state.fireRetSrc === 'cagr'
-    ? ('백테스트 CAGR(원화 환노출 기준 연평균 총수익률, 배당 재투자 포함) = ' + (ri.cagrKrw != null ? pct(ri.cagrKrw, 2) : '—') + (ri.cagrKrw != null && (ri.cagrKrw > 0.30 || ri.cagrKrw < 0.02) ? ' → 슬라이더 범위(2~30%)로 제한 적용' : '') + '. 모든 자산에 같은 기대 명목 총수익률을 적용합니다.')
-    : '모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).';
+    ? ('① 백테스트 실측 CAGR(원화 환노출 기준 연평균 총수익률, 배당 재투자 포함) = ' + (ri.cagrKrw != null ? pct(ri.cagrKrw, 2) : '—') + (ri.cagrKrw != null && (ri.cagrKrw > 0.30 || ri.cagrKrw < 0.02) ? ' → 슬라이더 범위(2~30%)로 제한 적용' : '') + '을 그대로 기대수익률로 씁니다. 보수 가정 분포(로그정규)는 월 로그수익률 평균을 ln(1 + 기대수익률)/12로 두어 중앙값(P50)이 이 CAGR의 복리 경로와 일치합니다.')
+    : '모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 보수 가정 분포(로그정규)는 실측 변동성을 유지하고 월 로그수익률 평균 = ln(1 + 기대수익률)/12라 중앙값(P50)이 이 수익률의 복리 경로와 맞습니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).';
   if (ri.cagrKrw != null) {
     var yi = fireDivYieldInfo(allocs);
     var cgParts = ['총수익률(adjclose) ' + pct(ri.cagrKrw, 2)];
@@ -5538,17 +5591,18 @@ function renderSim() {
   $id('simSeedTxt').textContent = lastSim.seed;
 
   var amt = mcContribKrw();
-  $id('simLinkCap').textContent = '2027년 1월부터 ' + H + '년 · ①의 포트폴리오 비중·세전/세후·거치/적립 설정을 자동으로 넘겨받아 두 분포를 각 1,000회 시뮬레이션합니다' + (curMode() !== 'krw' ? ' (달러 기준 금액은 종료월 환율로 원화 환산)' : '');
-  $id('simBasisTxt').textContent = '포트폴리오 ' + ctxPortfolioLabel(allocs) + ' · ' + contribLabel(amt) + (amt.step > 0 ? ' (매년 물가 연동 증액)' : '') + ' · ' + ctxDivLabel() + ' · 물가 ' + state.inflation.toFixed(1) + '% · ① 실측 CAGR ' + (lastCtx && lastCtx.cagrKrw != null ? pct(lastCtx.cagrKrw, 2) : '—');
+  $id('simLinkCap').textContent = '2027년 1월부터 ' + H + '년 · ①의 포트폴리오 비중·세전/세후·거치/적립 설정과 실측 파라미터(CAGR·변동성)를 그대로 넘겨받아 두 분포를 각 1,000회 시뮬레이션합니다' + (curMode() !== 'krw' ? ' (달러 기준 금액은 종료월 환율로 원화 환산)' : '');
+  $id('simBasisTxt').textContent = '포트폴리오 ' + ctxPortfolioLabel(allocs) + ' · ' + contribLabel(amt) + (amt.step > 0 ? ' (매년 물가 연동 증액)' : '') + ' · ' + ctxDivLabel() + ' · 물가 ' + state.inflation.toFixed(1) + '% · ① 실측 CAGR ' + (lastCtx && lastCtx.cagrKrw != null ? pct(lastCtx.cagrKrw, 2) : '—') + ' · 변동성 ' + (lastCtx && lastCtx.volKrw != null ? pct(lastCtx.volKrw, 1) : '—') + ' · 가중배당 ' + commas(ctxWeightedYield(allocs), 2) + '% · DGR ' + pct(fireActualDgr(allocs), 1);
 
   /* ---- hero ---- */
   var inv = rF.invested || 0;
-  var runLabel = isPast ? '📜 과거 실측 분포' : '🔮 미래 보수 가정';
+  var retDisp = state.fireRetSrc === 'cagr' ? pct(lastSim.retAnnual, 2) : pct(lastSim.retAnnual, 1);
+  var runLabel = isPast ? '📊 ① 실측 그대로 (12개월 블록 리샘플링)' : ('🛡️ 보수 가정 (연 ' + retDisp + ')');
   $id('shLab').textContent = H + '년 뒤 최종 자산 (중위 P50) · ' + runLabel;
   $id('shBig').textContent = fmtKRW(Math.round(run.p50Final));
   var distDesc = isPast
-    ? ('실측 CAGR ' + pct(lastSim.histCagr, 1) + ' · 변동성 ' + pct(lastSim.volAnnual, 1))
-    : ('기대 ' + pct(lastSim.retAnnual, 1) + ' · 실측 변동성 ' + pct(lastSim.volAnnual, 1));
+    ? ('실측 CAGR ' + pct(lastSim.histCagr, 2) + ' · 변동성 ' + pct(lastSim.volAnnual, 1) + ' · 블록 리샘플링')
+    : ('기대 연 ' + pct(lastSim.retAnnual, 2) + ' · 실측 변동성 ' + pct(lastSim.volAnnual, 1) + ' · 로그정규 중앙값=기대수익률');
   $id('shSub').textContent = distDesc + ' · ' + run.surviveCount.toLocaleString('ko-KR') + '/' + run.nTrials.toLocaleString('ko-KR') + '회 원금 이상';
   $id('shChip').textContent = '2027~' + (2027 + H - 1) + ' · ' + H + '년 · 1,000회 · 시드 ' + lastSim.seed;
   $id('shInv').textContent = fmtKRW(Math.round(inv), true);
@@ -5558,7 +5612,7 @@ function renderSim() {
   $id('shP90').textContent = fmtKRW(Math.round(run.p90Final), true);
   var gainPct = inv > 0 ? (run.p50Final / inv - 1) : 0;
   $id('shGain').textContent = (gainPct >= 0 ? '+' : '−') + commas(Math.abs(gainPct) * 100, 1) + '%';
-  $id('shNote').textContent = '2027년 1월부터 ①의 포트폴리오(' + ctxPortfolioLabel(allocs) + ')에 ' + contribLabel(amt) + (amt.step > 0 ? ' (매년 물가 연동 증액)' : '') + '을 넣는다고 가정한 1,000회 시뮬레이션입니다. 원화 환노출·연 1회 리밸런싱·세금은 ①의 세전/세후 기준을 따르며, ③ 파이어의 시작 자산은 선택한 분포의 P50으로 전달됩니다.';
+  $id('shNote').textContent = '2027년 1월부터 ①의 포트폴리오(' + ctxPortfolioLabel(allocs) + ')에 ' + contribLabel(amt) + (amt.step > 0 ? ' (매년 물가 연동 증액)' : '') + '을 넣는다고 가정한 1,000회 시뮬레이션입니다. 📊 ① 실측 그대로는 ① 기간의 실제 월별 수익률을 12개월 블록으로 리샘플링하고, 🛡️ 보수 가정은 슬라이더 기대수익률 + 실측 변동성의 로그정규분포(중앙값 = 기대수익률의 복리 경로)를 씁니다. 원화 환노출·세금은 ①의 세전/세후 기준을 따르며, ③ 파이어의 시작 자산은 선택한 분포의 P50으로 전달됩니다.';
 
   /* ---- comparison summary card (always both) ---- */
   function colHtml(view, r, title, sub) {
@@ -5575,10 +5629,9 @@ function renderSim() {
       '<div class="mc-cmp-foot">' + r.surviveCount.toLocaleString('ko-KR') + '/' + r.nTrials.toLocaleString('ko-KR') + '회 원금 이상</div>' +
     '</button>';
   }
-  var futRetTxt = Math.abs(lastSim.retAnnual - 0.07) < 1e-9 ? '기본 7%' : pct(lastSim.retAnnual, 1);
-  var subPast = '백테스트 12개월 블록 리샘플링 · 실제 과거 CAGR ' + pct(lastSim.histCagr, 1) + ' · 변동성 ' + pct(lastSim.volAnnual, 1);
-  var subFut = '2027년~ 기대수익률 슬라이더(' + futRetTxt + ') · 실측 변동성 ' + pct(lastSim.volAnnual, 1);
-  $id('simCompare').innerHTML = colHtml('past', rP, '📜 과거 실측 분포', subPast) + colHtml('future', rF, '🔮 미래 보수 가정', subFut);
+  var subPast = '① 기간 12개월 블록 리샘플링 · 실측 CAGR ' + pct(lastSim.histCagr, 2) + ' · 변동성 ' + pct(lastSim.volAnnual, 1);
+  var subFut = (state.fireRetSrc === 'cagr' ? '슬라이더 = ① 실측 CAGR 연동 · ' : '기대수익률 슬라이더 · ') + '실측 변동성 ' + pct(lastSim.volAnnual, 1) + ' · 로그정규';
+  $id('simCompare').innerHTML = colHtml('past', rP, '📊 ① 실측 그대로 (2027년~)', subPast) + colHtml('future', rF, '🛡️ 보수 가정 (연 ' + retDisp + ')', subFut);
   $id('simCmpCap').textContent = H + '년 뒤 최종 자산 · 두 분포 각 1,000회' + (lastSim.ms != null ? ' · ' + Math.max(1, Math.round(lastSim.ms)) + 'ms' : '') + ' · 카드를 누르면 아래 차트가 그 분포로 전환됩니다';
 
   /* ---- fan chart ---- */
@@ -5588,7 +5641,9 @@ function renderSim() {
   var iw = w - mL - mR, ih = Hc - mT - mB;
   var HH = run.H, n = HH + 1;
   var maxV = 0, i;
-  for (i = 0; i < n; i++) maxV = Math.max(maxV, run.p90[i] || 0, run.detPath[i] || 0, (run.randPath && run.randPath[i]) || 0);
+  var bp = lastSim.basePath || null;
+  var sameAsBase = !!(bp && lastSim.baseRet != null && Math.abs(lastSim.retAnnual - lastSim.baseRet) < 1e-9);
+  for (i = 0; i < n; i++) maxV = Math.max(maxV, run.p90[i] || 0, run.detPath[i] || 0, (run.randPath && run.randPath[i]) || 0, (bp && bp[i]) || 0);
   if (!(maxV > 0)) maxV = 1;
   var ay = niceAxis(0, maxV, 4), yMax = ay.hi;
   var X = function (k) { return mL + (HH ? k / HH * iw : 0); };
@@ -5618,8 +5673,12 @@ function renderSim() {
   q.push('<path d="' + bandPath(run.p90, run.p10) + '" fill="var(--accent)" fill-opacity=".13" stroke="none"/>');
   q.push('<path d="' + bandPath(run.p75, run.p25) + '" fill="var(--accent)" fill-opacity=".22" stroke="none"/>');
   q.push('<path d="' + linePath(run.p50, X, Y) + '" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>');
-  q.push('<path d="' + linePath(run.detPath, X, Y) + '" fill="none" stroke="var(--quiet)" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round"/>');
+  if (run.detPath && !sameAsBase) q.push('<path d="' + linePath(run.detPath, X, Y) + '" fill="none" stroke="var(--quiet)" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round"/>');
+  if (bp) q.push('<path d="' + linePath(bp, X, Y) + '" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="1.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>');
   if (run.randPath) q.push('<path d="' + linePath(run.randPath, X, Y) + '" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-opacity=".8" stroke-linejoin="round"/>');
+  var lgDet = $id('simLgDet'), lgBase = $id('simLgBase');
+  if (lgDet) lgDet.hidden = sameAsBase || !bp;
+  if (lgBase) lgBase.hidden = !bp;
   box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + Hc + '" width="' + w + '" height="' + Hc + '" role="img" aria-label="2027년부터 몬테카를로 백분위 팬 차트">' + q.join('') + '</svg>';
   var svg = box.firstChild;
   function showMcTip(ev) {
@@ -5629,13 +5688,14 @@ function renderSim() {
     k = Math.max(0, Math.min(HH, k));
     var html = '<b>' + (k === 0 ? '2027년 시작' : (2027 + k) + '년 · ' + k + '년차') + '</b><br>' +
       'P90 ' + fmtKRW(Math.round(run.p90[k]), true) + ' · P50 ' + fmtKRW(Math.round(run.p50[k]), true) + ' · P10 ' + fmtKRW(Math.round(run.p10[k]), true) +
-      '<br>결정론적 ' + fmtKRW(Math.round(run.detPath[k] || 0), true) +
+      (bp ? ('<br>' + (sameAsBase ? '① 백테스트 CAGR 그대로 ' : '결정론적 ') + fmtKRW(Math.round((sameAsBase ? bp[k] : run.detPath[k]) || 0), true)) : '<br>결정론적 ' + fmtKRW(Math.round(run.detPath[k] || 0), true)) +
+      (bp && !sameAsBase ? '<br>① 백테스트 CAGR 그대로 ' + fmtKRW(Math.round(bp[k] || 0), true) : '') +
       (run.randPath ? '<br>랜덤 1회 ' + fmtKRW(Math.round(run.randPath[k] || 0), true) : '');
     tip.innerHTML = html;
     tip.style.opacity = '1';
     var half = Math.min(tip.offsetWidth, rr.width) / 2 + 2;
     tip.style.left = Math.max(half, Math.min(rr.width - half, X(k) / w * rr.width)) + 'px';
-    var topCss = Y(Math.max(run.p90[k] || 0, run.detPath[k] || 0)) / Hc * rr.height;
+    var topCss = Y(Math.max(run.p90[k] || 0, run.detPath[k] || 0, (bp && bp[k]) || 0)) / Hc * rr.height;
     if (topCss < 110) { tip.style.top = (Math.min(rr.height * 0.55, topCss + 14)) + 'px'; tip.style.transform = 'translate(-50%, 0)'; }
     else { tip.style.top = (topCss - 10) + 'px'; tip.style.transform = 'translate(-50%, -100%)'; }
   }
@@ -5643,10 +5703,11 @@ function renderSim() {
   svg.addEventListener('pointerdown', showMcTip);
   svg.addEventListener('pointerleave', function () { tip.style.opacity = '0'; });
 
-  $id('simFanCap').textContent = H + '년 · ' + (isPast ? '📜 과거 실측 (실측 CAGR ' + pct(lastSim.histCagr, 1) + ' · 변동성 ' + pct(lastSim.volAnnual, 1) + ', 12개월 블록)' : '🔮 미래 보수 (기대 ' + pct(lastSim.retAnnual, 1) + ' · 실측 변동성 ' + pct(lastSim.volAnnual, 1) + ')') + ' · 1,000회' + (lastSim.ms != null ? ' · ' + Math.max(1, Math.round(lastSim.ms)) + 'ms' : '');
-  $id('simNote').textContent = '📜 과거 실측은 현재 포트폴리오의 실제 월별 수익률(원화 환노출·연 1회 리밸런싱, ' + lastSim.histStartYm + '~2026-12 ' + lastSim.histMonths + '개월)을 12개월 블록으로 재추출한 역사적 참고치입니다. 🔮 미래 보수는 기대 명목 수익률(' + pct(lastSim.retAnnual, 1) + ')과 과거 실측 변동성(' + pct(lastSim.volAnnual, 1) + ')의 정규분포로 뽑은 계획용 가정치입니다. 결정론적 경로는 기대수익률 고정 기준이며 부트스트랩 분포의 평균과 다를 수 있습니다. 세금·물가는 ①의 세전/세후·물가 설정을 따르며, 미래 수익을 보장하지 않습니다.';
+  $id('simFanCap').textContent = H + '년 · ' + (isPast ? '📊 ① 실측 그대로 (실측 CAGR ' + pct(lastSim.histCagr, 2) + ' · 변동성 ' + pct(lastSim.volAnnual, 1) + ', 12개월 블록 리샘플링)' : '🛡️ 보수 가정 (연 ' + retDisp + ' · 실측 변동성 ' + pct(lastSim.volAnnual, 1) + ', 로그정규 중앙값=기대수익률)') + ' · 1,000회' + (lastSim.ms != null ? ' · ' + Math.max(1, Math.round(lastSim.ms)) + 'ms' : '');
+  $id('simNote').textContent = '📊 ① 실측 그대로는 ① 백테스트와 같은 기간(' + lastSim.histStartYm + '~' + lastSim.histEndYm + ', ' + lastSim.histMonths + '개월 수익률 · 원화 환노출 · ' + (state.rebal ? '연 1회 리밸런싱' : '리밸런싱 없음') + ')의 실제 월별 수익률을 12개월 블록으로 재추출한 역사적 참고치입니다. 🛡️ 보수 가정은 기대 명목 수익률(' + pct(lastSim.retAnnual, 2) + ')과 실측 변동성(' + pct(lastSim.volAnnual, 1) + ')의 로그정규분포로 뽑았고, 월 로그수익률 평균을 ln(1 + 기대수익률)/12로 두어 중앙값(P50) 경로가 기대수익률의 복리 경로와 맞도록 했습니다(산술평균은 변동성 때문에 그보다 높음). 녹색 점선 기준선은 ① 백테스트 실측 CAGR' + (lastSim.baseRet != null ? ' ' + pct(lastSim.baseRet, 2) : '') + '을 무변동성으로 복리한 경로입니다. 세금·물가는 ①의 세전/세후·물가 설정을 따르며, 미래 수익을 보장하지 않습니다.';
 
   renderFxStress();
+  updateCtxBars();
 }
 
 /* ---------- FX scenario stress (tab 2) ---------- */
@@ -5793,7 +5854,7 @@ function fireMcBaseCtx() {
   var allocs = lastCtx ? lastCtx.allocs : null;
   if (!allocs || !allocs.length || !lastFireParams) return null;
   var hist = null;
-  try { hist = portfolioHistory(allocs); } catch (e) { hist = null; }
+  try { hist = portfolioHistory(allocs, lastCtx ? lastCtx.s : null, lastCtx ? lastCtx.e : null); } catch (e) { hist = null; }
   if (!hist) return null;
   return {
     mode: 'fire', years: lastFireParams.years, accumYears: 0, contrib: mcContribKrw(),
@@ -6003,7 +6064,7 @@ function renderCrash() {
       '<div class="cb-v">' + commas(r.survivePct * 100, 1) + '%</div>' +
       '<div class="cb-s">' + r.surviveCount.toLocaleString('ko-KR') + '/' + r.nTrials.toLocaleString('ko-KR') + '회 고갈 없음</div></div>';
   }
-  badges.innerHTML = badge('future', lastFireMc.future, '미래 보수', '🔮') + badge('', lastFireMc.past, '과거 실측', '📜');
+  badges.innerHTML = badge('future', lastFireMc.future, '보수 가정', '🛡️') + badge('', lastFireMc.past, '실측 그대로', '📊');
   document.querySelectorAll('#crashHistChips .chip').forEach(function (b) {
     b.classList.toggle('on', !!(lastCrashData && lastCrashData.kind === 'hist' && lastCrashData.ep === b.dataset.ep));
   });
@@ -6044,10 +6105,14 @@ function updateCtxBars() {
   var st = $id('simCtxTxt');
   if (st) {
     if (lastCtx && lastCtx.res) {
-      var r = lastCtx.res;
-      var gain = r.finalVal > 0 ? (r.finalVal - r.invested) / r.finalVal : 0;
-      st.innerHTML = '<b>① 백테스트</b> → ' + escHtml(ctxPortfolioLabel(lastCtx.allocs)) + ' · ' + escHtml(fmtKRW(Math.round(r.finalVal), true)) + ' · 차익 ' + pct(gain, 1) + ' · 가중배당 ' + commas(ctxWeightedYield(lastCtx.allocs), 2) + '% · ' + ctxDivLabel();
-    } else st.textContent = '① 백테스트에서 포트폴리오를 설정하면 결과가 이어집니다';
+      /* v8: ① 실측 파라미터를 그대로 ② 시작 조건으로 연결 */
+      var cagrTxt = lastCtx.cagrKrw != null ? pct(lastCtx.cagrKrw, 2) : '—';
+      var volTxt = lastCtx.volKrw != null ? pct(lastCtx.volKrw, 1) : '—';
+      var yldTxt = commas(ctxWeightedYield(lastCtx.allocs), 2) + '%';
+      var dgrTxt = pct(fireActualDgr(lastCtx.allocs), 1);
+      var condTxt = contribLabel(mcContribKrw()) + ' · ' + state.simYears + '년' + (state.simYearsAuto ? ' · ① 기간 연동' : '');
+      st.innerHTML = '<b>① 백테스트 실측 파라미터</b>(수익률 ' + cagrTxt + ' · 변동성 ' + volTxt + ' · 배당 ' + yldTxt + ' · DGR ' + dgrTxt + ') + 동일 조건(' + escHtml(condTxt) + ') → 지금(2027-01) 시작!';
+    } else st.textContent = '① 백테스트에서 포트폴리오를 설정하면 실측 파라미터가 이어집니다';
   }
   var ft = $id('fireCtxTxt');
   if (ft) {
@@ -6056,7 +6121,7 @@ function updateCtxBars() {
       var run = (src === 'simPast') ? (lastSim ? lastSim.past : null) : (src === 'simFuture' ? (lastSim ? lastSim.future : null) : null);
       var srcTxt = src === 'manual' ? '직접 입력'
         : (src === 'backtest' ? '① 백테스트 최종자산'
-          : ('② ' + (src === 'simPast' ? '과거 실측' : '미래 보수') + ' P50' + (run ? ' ' + fmtKRW(Math.round(run.p50Final), true) : ' —')));
+          : ('② ' + (src === 'simPast' ? '실측 그대로' : '보수 가정') + ' P50' + (run ? ' ' + fmtKRW(Math.round(run.p50Final), true) : ' —')));
       var startWon = (lastFireParams && lastFireParams.start) || 0;
       ft.innerHTML = '<b>② 투자시뮬</b> → ' + state.simYears + '년 · ' + escHtml(srcTxt) + (startWon > 0 ? ' · 시작 자산 ' + escHtml(fmtKRW(Math.round(startWon), true)) : '') + ' · ' + ctxDivLabel() + ' · 물가 ' + state.inflation.toFixed(1) + '%';
     } else ft.textContent = '①에서 포트폴리오를 설정하고 ②에서 투자 시뮬레이션을 돌리면 시작 자산이 이어집니다';
@@ -6566,7 +6631,7 @@ function bindEvents() {
     scheduleFire();
   });
   $id('fireRet').addEventListener('input', function () {
-    state.fireRet = Math.min(14, Math.max(2, parseFloat(this.value) || 7));
+    state.fireRet = Math.min(30, Math.max(2, parseFloat(this.value) || 7));
     state.fireRetSrc = 'custom';
     lsSet('fireRet', state.fireRet); lsSet('fireRetSrc', 'custom');
     scheduleSim();
@@ -6655,8 +6720,17 @@ function bindEvents() {
   });
   $id('simYears').addEventListener('input', function () {
     state.simYears = Math.min(30, Math.max(5, parseInt(this.value, 10) || 15));
-    lsSet('simYears', state.simYears);
+    state.simYearsAuto = false; /* 직접 바꾼 기간은 유지 */
+    lsSet('simYears', state.simYears); lsSet('simYearsAuto', '0');
     scheduleSim();
+    scheduleFire();
+  });
+  $id('simYearsMatch').addEventListener('click', function () {
+    state.simYearsAuto = true;
+    if (lastCtx && lastCtx.allocs && lastCtx.allocs.length) state.simYears = simLinkedYears(effectiveRange(lastCtx.allocs));
+    lsSet('simYearsAuto', '1'); lsSet('simYears', state.simYears);
+    scheduleSim();
+    scheduleFire();
   });
   $id('simReroll').addEventListener('click', function () {
     state.mcSeed = (Date.now() % 2147483646) + 1;
