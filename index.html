@@ -27,6 +27,7 @@
     --accent: #2563EB;
     --accent-soft: rgba(37, 99, 235, .13);
     --bench: #7C3AED;
+    --apt: #C2410C;
     --danger: #DC2626;
     --danger-soft: rgba(220, 38, 38, .15);
     --good: #047857;
@@ -47,6 +48,7 @@
       --accent: #60A5FA;
       --accent-soft: rgba(96, 165, 250, .17);
       --bench: #C084FC;
+      --apt: #FB923C;
       --danger: #F87171;
       --danger-soft: rgba(248, 113, 113, .17);
       --good: #34D399;
@@ -253,11 +255,31 @@
   /* ---------- charts ---------- */
   .legend { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--quiet); }
   .legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+  .legend .lg[hidden] { display: none; }
   .dot-me { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
   .dot-etf { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
   .sw-line { display: inline-block; width: 16px; height: 0; border-top: 2.5px solid var(--accent); }
   .sw-line.inv { border-top: 2px dashed var(--faint); }
   .sw-line.ben { border-top: 2px dashed var(--bench); }
+  .sw-line.apt { border-top: 2px dashed var(--apt); }
+  .dot-apt { display: inline-block; width: 8px; height: 8px; background: var(--apt); transform: rotate(45deg); border-radius: 1px; flex: 0 0 auto; }
+  .legend-toggles { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .legend-toggles .mini-chip { margin-left: 0; }
+  .apt-block { margin-top: 12px; padding: 10px 11px 11px; border-radius: 16px; background: var(--fill); min-width: 0; }
+  .apt-block[hidden] { display: none; }
+  .apt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .apt-head b { font-size: 13px; font-weight: 800; }
+  .apt-scroll { overflow-x: auto; min-width: 0; -webkit-overflow-scrolling: touch; }
+  .apt-tbl { width: 100%; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .apt-tbl th, .apt-tbl td { padding: 5px 3px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+  .apt-tbl th { color: var(--quiet); font-weight: 600; font-size: 10.5px; }
+  .apt-tbl td { font-weight: 600; }
+  .apt-tbl th:first-child, .apt-tbl td:first-child { text-align: left; padding-left: 4px; }
+  .apt-tbl tr:last-child td { border-bottom: 0; }
+  .apt-tbl tr.me-row td { font-weight: 800; }
+  .apt-tbl tr.apt-row td { color: var(--apt); font-weight: 800; }
+  .apt-note { margin-top: 6px; font-size: 11px; color: var(--quiet); line-height: 1.45; }
+  .apt-note b { color: var(--text); font-weight: 700; }
   .mini-chip {
     margin-left: auto; min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px;
     background: var(--fill); font-size: 12px; font-weight: 600; color: var(--quiet);
@@ -496,7 +518,7 @@
 <div class="wrap" id="tabBacktest">
   <header class="head">
     <h1>파이어를 위한 ETF 백테스터</h1>
-    <p class="sub cap">Yahoo Finance 월간 Total Return(배당 재투자) · 미국 ETF 20종 · 1993-02 ~ 2026-12 · 실제 USD/KRW 환율 반영</p>
+    <p class="sub cap">Yahoo Finance 월간 Total Return(배당 재투자) · 미국 ETF 20종 · 1993-02 ~ 2026-12 · 실제 USD/KRW 환율 반영 · 서울 아파트 매매가격지수(KB, 1986-01~2026-12) 비교</p>
   </header>
 
   <div class="hero-card" id="heroCard">
@@ -640,11 +662,20 @@
         <span class="lg"><i class="sw-line"></i>평가금액</span>
         <span class="lg"><i class="sw-line inv"></i>투자원금</span>
         <span class="lg" id="realLegend" hidden><i class="sw-line real"></i>실질 가치(오늘 구매력)</span>
-        <button class="mini-chip on" id="benchToggle" type="button" role="switch" aria-checked="true">SPY 벤치마크</button>
+        <span class="lg" id="aptLegend" hidden><i class="sw-line apt"></i>서울 아파트</span>
+        <span class="legend-toggles">
+          <button class="mini-chip on" id="benchToggle" type="button" role="switch" aria-checked="true">SPY 벤치마크</button>
+          <button class="mini-chip on" id="aptToggle" type="button" role="switch" aria-checked="true">서울 아파트 비교</button>
+        </span>
       </div>
       <div class="chart-wrap">
         <div class="svgbox" id="growthSvg"></div>
         <div class="tip" id="growthTip"></div>
+      </div>
+      <div class="apt-block" id="aptBlock" hidden>
+        <div class="apt-head"><b>서울 아파트 매매 비교</b><span class="cap" id="aptBasis">—</span></div>
+        <div class="apt-scroll"><table class="apt-tbl" id="aptTbl"></table></div>
+        <p class="apt-note" id="aptSrc"></p>
       </div>
     </section>
 
@@ -1267,6 +1298,107 @@ function analyze(allocs, s, e, rebal, mode, amount, fx, monthly, step) {
   };
 }
 
+/* ===================== BENCHMARKS (non-ETF monthly indices, e.g. Seoul apartment sale price) =====================
+   window.ETF_BENCHMARKS.SEOUL_APT: KB국민은행 KB부동산 주택가격동향조사 월간 아파트 매매가격지수(서울),
+   base 2026-01=100, 1986-01~2026-12. Native KRW price index (no dividends, rent, taxes or leverage). */
+var BENCHMARKS_RAW = window.ETF_BENCHMARKS || {};
+var BENCHMARKS = {};
+(function () {
+  for (var bk in BENCHMARKS_RAW) {
+    if (!Object.prototype.hasOwnProperty.call(BENCHMARKS_RAW, bk)) continue;
+    var b = BENCHMARKS_RAW[bk];
+    if (!b || !b.dates || !b.values || !b.dates.length || b.dates.length !== b.values.length) continue;
+    var p0 = String(b.dates[0]).split('-'), p1 = String(b.dates[b.dates.length - 1]).split('-');
+    BENCHMARKS[bk] = {
+      id: bk, name: b.name || bk, short: b.short || bk, provider: b.provider || '', source: b.source || '',
+      base: b.base || '', note: b.note || '', startYm: b.dates[0], endYm: b.dates[b.dates.length - 1],
+      start: gmIdx(parseInt(p0[0], 10), parseInt(p0[1], 10)),
+      endG: gmIdx(parseInt(p1[0], 10), parseInt(p1[1], 10)),
+      dates: b.dates, values: b.values, n: b.values.length
+    };
+  }
+})();
+var APT_BENCH = BENCHMARKS['SEOUL_APT'] || null;
+
+function benchRaw(code, g) {
+  var b = BENCHMARKS[code];
+  if (!b) return null;
+  var k = g - b.start;
+  if (k < 0 || k >= b.values.length) return null;
+  return b.values[k];
+}
+/* Display-currency price of a benchmark.
+   Seoul apartment index is native KRW: KRW mode uses the index as is; USD mode divides by USD/KRW at that month. */
+function benchPrice(code, g, krwMode) {
+  var v = benchRaw(code, g);
+  if (v == null) return null;
+  return krwMode ? v : v / fxAt(g);
+}
+function benchCovers(code, s, e) {
+  return benchRaw(code, s) != null && benchRaw(code, e) != null;
+}
+
+/* Same cash-flow schedule as sim(), applied to a single benchmark index.
+   mode: 'lump' | 'dca' | 'both' (identical dates/amounts; step = annual inflation step-up). */
+function simBench(code, s, e, mode, amount, krwMode, monthly, step) {
+  var n = e - s + 1;
+  var vals = new Array(n), invs = new Array(n), flows = new Array(n);
+  for (var k = 0; k < n; k++) flows[k] = 0;
+  var initAmt = (mode === 'lump' || mode === 'both') ? amount : 0;
+  var monAmt = mode === 'dca' ? amount : (mode === 'both' ? (monthly || 0) : 0);
+  var monFrom = mode === 'both' ? s + 1 : s;
+  var stp = step || 0;
+  var units = 0, invested = 0;
+  if (benchPrice(code, s, krwMode) == null) return null;
+  for (var m = s; m <= e; m++) {
+    var pr = benchPrice(code, m, krwMode);
+    if (pr == null) return null;
+    if (m === s && initAmt > 0) {
+      units += initAmt / pr; invested += initAmt; flows[0] += initAmt;
+    }
+    if (monAmt > 0 && m >= monFrom) {
+      var mult = stp ? Math.pow(1 + stp, Math.floor((m - s) / 12)) : 1;
+      var contrib = monAmt * mult;
+      units += contrib / pr; invested += contrib; flows[m - s] += contrib;
+    }
+    vals[m - s] = units * pr;
+    invs[m - s] = invested;
+  }
+  return { vals: vals, invs: invs, flows: flows, invested: invested };
+}
+
+/* Stats of a benchmark under the same cash flows. idx is normalized to 1 at s (like sim(lump 1)). */
+function analyzeBench(code, s, e, mode, amount, krwMode, monthly, step) {
+  var r = simBench(code, s, e, mode, amount, krwMode, monthly, step);
+  if (!r) return null;
+  var n = e - s + 1, idx = new Array(n), p0 = benchPrice(code, s, krwMode);
+  for (var m = s; m <= e; m++) idx[m - s] = benchPrice(code, m, krwMode) / p0;
+  var st = seriesStats(idx);
+  var finalVal = r.vals[r.vals.length - 1];
+  var invested = r.invs[r.invs.length - 1];
+  var multiple = invested > 0 ? finalVal / invested : 0;
+  var cagr = mode === 'lump' ? st.cagrIndex : Math.pow(1 + irrFlows(r.flows, st.W, finalVal), 12) - 1;
+  var sharpe = st.vol > 1e-9 ? (st.cagrIndex - RF) / st.vol : null;
+  return {
+    vals: r.vals, invs: r.invs, flows: r.flows, idx: idx, W: st.W,
+    finalVal: finalVal, invested: invested, multiple: multiple, totalRet: multiple - 1,
+    cagr: cagr, cagrIndex: st.cagrIndex, vol: st.vol, sharpe: sharpe,
+    mdd: st.mdd, dd: st.dd, mddPeak: st.mddPeak, mddTrough: st.mddTrough, rec: st.rec,
+    flowCount: mode === 'both' ? st.W : (mode === 'dca' ? st.W + 1 : 1)
+  };
+}
+/* Return-risk point of a benchmark over [cs, ce] in the current display currency (lump 1). */
+function benchRiskPoint(code, cs, ce, krwMode) {
+  if (!benchCovers(code, cs, ce)) return null;
+  var idx = [], p0 = benchPrice(code, cs, krwMode), m;
+  for (m = cs; m <= ce; m++) idx.push(benchPrice(code, m, krwMode) / p0);
+  var st = seriesStats(idx);
+  return {
+    t: BENCHMARKS[code].short, code: code, x: st.vol, y: st.cagrIndex, mdd: st.mdd,
+    sharpe: st.vol > 1e-9 ? (st.cagrIndex - RF) / st.vol : null
+  };
+}
+
 function quantileSorted(a, p) {
   var n = a.length;
   if (n === 1) return a[0];
@@ -1823,7 +1955,7 @@ var state = {
   w: {}, mode: 'both', lumpAmount: 10000, dcaAmount: 500, krwLump: 1000, krwDca: 100,
   currencyMode: 'krw', rebal: true,
   startYear: 2012, endYear: 2026, swr: 4.0, tax: true,
-  bench: true, rollMetric: 'cagr', divOnly: {}, riskA: null, riskB: null,
+  bench: true, aptBench: true, rollMetric: 'cagr', divOnly: {}, riskA: null, riskB: null,
   inflation: 2.5, realView: false, gainsTax: false, dcaStepOn: false,
   schdProxy: 'actual', corrCompare: false,
   fireStart: null, fireGain: null, fireYears: 30, fireRet: 7.0, fireRetSrc: 'custom',
@@ -1889,6 +2021,8 @@ function loadState() {
   if (tx === '0' || tx === '1') state.tax = tx === '1';
   var b = lsGet('bench');
   if (b === '0' || b === '1') state.bench = b === '1';
+  var ab = lsGet('aptBench');
+  if (ab === '0' || ab === '1') state.aptBench = ab === '1';
   var rm = lsGet('rollMetric');
   if (rm === 'cagr' || rm === 'cum') state.rollMetric = rm;
   var ra = lsGet('riskA'), rb2 = lsGet('riskB');
@@ -2172,6 +2306,11 @@ function syncToggles() {
   $id('taxSw').setAttribute('aria-checked', state.tax ? 'true' : 'false');
   $id('benchToggle').classList.toggle('on', state.bench);
   $id('benchToggle').setAttribute('aria-checked', state.bench ? 'true' : 'false');
+  var aptTg = $id('aptToggle');
+  if (aptTg) {
+    aptTg.classList.toggle('on', state.aptBench);
+    aptTg.setAttribute('aria-checked', state.aptBench ? 'true' : 'false');
+  }
   $id('swrVal').textContent = state.swr.toFixed(1) + '%';
   $id('swrRange').value = state.swr;
   document.querySelectorAll('#rollSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.metric === state.rollMetric); });
@@ -2269,6 +2408,10 @@ function renderGrowth(res, s, e, amount, fxArg, monthly, step) {
   var n = res.vals.length;
   var benchVals = null;
   if (state.bench) benchVals = sim([{ t: 'SPY', w: 1 }], s, e, state.rebal, state.mode, amount, fxArg, monthly, step || 0).vals;
+  var krwMode = curMode() === 'krw';
+  var aptOn = !!(state.aptBench && APT_BENCH && benchCovers('SEOUL_APT', s, e));
+  var aptRes = aptOn ? analyzeBench('SEOUL_APT', s, e, state.mode, amount, krwMode, monthly, step || 0) : null;
+  var aptVals = aptRes ? aptRes.vals : null;
   var inf = state.inflation / 100;
   var realOn = !!state.realView;
   var realVals = null;
@@ -2281,6 +2424,7 @@ function renderGrowth(res, s, e, amount, fxArg, monthly, step) {
     if (res.vals[i] > maxV) maxV = res.vals[i];
     if (res.invs[i] > maxV) maxV = res.invs[i];
     if (benchVals && benchVals[i] > maxV) maxV = benchVals[i];
+    if (aptVals && aptVals[i] > maxV) maxV = aptVals[i];
   }
   var ay = niceAxis(0, maxV, 4);
   var yMax = ay.hi;
@@ -2310,6 +2454,7 @@ function renderGrowth(res, s, e, amount, fxArg, monthly, step) {
   }
   p.push('<path d="' + stepPath(res.invs, X, Y) + '" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="3 4"/>');
   if (benchVals) p.push('<path d="' + linePath(benchVals, X, Y) + '" fill="none" stroke="var(--bench)" stroke-width="1.8" stroke-dasharray="6 4"/>');
+  if (aptVals) p.push('<path d="' + linePath(aptVals, X, Y) + '" fill="none" stroke="var(--apt)" stroke-width="2" stroke-dasharray="9 3 2 3" stroke-linejoin="round"/>');
   if (proxySeg) {
     var kE2 = Math.min(kJoin, n - 1);
     p.push('<path d="' + linePathRange(res.vals, 0, kE2, X, Y) + '" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>');
@@ -2321,6 +2466,7 @@ function renderGrowth(res, s, e, amount, fxArg, monthly, step) {
   p.push('<circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(res.vals[n - 1]).toFixed(1) + '" r="3.5" fill="var(--accent)"/>');
   box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" role="img" aria-label="자산 성장 곡선">' + p.join('') + '</svg>';
   $id('realLegend').hidden = !realOn;
+  $id('aptLegend').hidden = !aptVals;
 
   var svg = box.firstChild;
   var tip = $id('growthTip');
@@ -2331,13 +2477,14 @@ function renderGrowth(res, s, e, amount, fxArg, monthly, step) {
     k = Math.max(0, Math.min(n - 1, k));
     var html = '<b>' + ymStr(s + k) + '</b><br>평가금액 ' + fmtMoney(res.vals[k]) + '<br>투자원금 ' + fmtMoney(res.invs[k]);
     if (benchVals) html += '<br>SPY 벤치마크 ' + fmtMoney(benchVals[k]);
+    if (aptVals) html += '<br>서울 아파트 ' + fmtMoney(aptVals[k]);
     if (realOn) html += '<br>실질 가치 ' + fmtMoney(realVals[k]);
     if (PROXY_ACTIVE && s + k < gS) html += '<br><span style="color:var(--quiet)">' + PROXY_ACTIVE + ' 프록시 연결 구간</span>';
     tip.innerHTML = html;
     tip.style.opacity = '1';
     var cx = X(k) / w * r.width;
     tip.style.left = Math.max(80, Math.min(r.width - 80, cx)) + 'px';
-    var topCss = Y(Math.max(res.vals[k], benchVals ? benchVals[k] : 0)) / H * r.height;
+    var topCss = Y(Math.max(res.vals[k], benchVals ? benchVals[k] : 0, aptVals ? aptVals[k] : 0)) / H * r.height;
     if (topCss < 86) { tip.style.top = (topCss + 14) + 'px'; tip.style.transform = 'translate(-50%, 0)'; }
     else { tip.style.top = (topCss - 10) + 'px'; tip.style.transform = 'translate(-50%, -100%)'; }
   }
@@ -2349,7 +2496,36 @@ function renderGrowth(res, s, e, amount, fxArg, monthly, step) {
   if (state.mode === 'both') cap += ' · 투자원금 점선 = 초기 거치금 ' + fmtMoney(amount) + ' + ' + (step > 0 ? '첫해 월 ' + fmtMoney(monthly) + '(매년 증액)' : '매월 ' + fmtMoney(monthly)) + ' × ' + res.flowCount + '회';
   if (step && step > 0) cap += ' · 월 적립금 매년 +' + state.inflation.toFixed(1) + '% 물가 연동 증액';
   if (realOn) cap += ' · 실질선 = 명목 ÷ (1+' + state.inflation.toFixed(1) + '%)^(경과연수)';
+  if (aptVals) cap += ' · 서울 아파트 = KB부동산 월간 아파트 매매가격지수(서울, 2026-01=100)';
   setCap('growthCap', cap);
+  renderAptCompare(res, aptRes, s, e, amount, fxArg, monthly, step);
+}
+
+/* ---------- render: Seoul apartment benchmark comparison ---------- */
+function renderAptCompare(res, aptRes, s, e, amount, fxArg, monthly, step) {
+  var block = $id('aptBlock');
+  if (!block) return;
+  if (!aptRes) { block.hidden = true; return; }
+  block.hidden = false;
+  var krwMode = curMode() === 'krw';
+  var spyRes = analyze([{ t: 'SPY', w: 1 }], s, e, state.rebal, state.mode, amount, fxArg, monthly, step || 0);
+  var cagrLabel = state.mode === 'lump' ? 'CAGR' : 'XIRR';
+  $id('aptBasis').textContent = modeLabel() + ' · ' + ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (krwMode ? '원화(지수 그대로)' : '달러(지수 ÷ USD/KRW)') + ' · 동일 납입일·금액';
+  var rows = [
+    { cls: 'me-row', name: '내 포트폴리오', r: res },
+    { cls: '', name: 'SPY 100%', r: spyRes },
+    { cls: 'apt-row', name: '◆ 서울 아파트', r: aptRes }
+  ];
+  var head = '<thead><tr><th>동일 현금흐름</th><th>최종 평가액</th><th>누적수익률</th><th>' + cagrLabel + '</th><th>MDD</th></tr></thead>';
+  var body = rows.map(function (x) {
+    var r = x.r;
+    return '<tr class="' + x.cls + '"><td>' + x.name + '</td><td>' + fmtMoney(r.finalVal, true) + '</td><td>' + pctSigned(r.totalRet, 1) + '</td><td>' + pct(r.cagr, 2) + '</td><td>' + pct(r.mdd, 1) + '</td></tr>';
+  }).join('');
+  $id('aptTbl').innerHTML = head + '<tbody>' + body + '</tbody>';
+  var name = APT_BENCH.provider ? (APT_BENCH.provider + ' ' + APT_BENCH.name) : APT_BENCH.name;
+  $id('aptSrc').innerHTML = '<b>출처:</b> ' + escHtml(name + ' — ' + APT_BENCH.source) + ' · 기준월 ' + escHtml(APT_BENCH.base) +
+    ' · 매매가격지수 기준(취득세·보유세·임대수익·레버리지 미반영) · ' + escHtml(APT_BENCH.startYm + '~' + APT_BENCH.endYm) +
+    ' 월별 지수를 같은 현금흐름으로 매월 매수 가정';
 }
 
 /* ---------- render: return-risk curve ---------- */
@@ -2377,12 +2553,17 @@ function renderRisk(curve) {
   var scatter = (curve.scatter || []).map(function (q) {
     return { t: q.t, x: q.x * 100, y: q.y * 100, sharpe: q.sharpe, mdd: q.mdd };
   });
+  var aptPt = null;
+  if (state.aptBench && APT_BENCH) {
+    var aptRisk = benchRiskPoint('SEOUL_APT', curve.cs, curve.ce, curMode() === 'krw');
+    if (aptRisk) aptPt = { t: aptRisk.t, x: aptRisk.x * 100, y: aptRisk.y * 100, sharpe: aptRisk.sharpe, mdd: aptRisk.mdd };
+  }
   var x0 = pts[0].x, x1 = pts[0].x, y0 = pts[0].y, y1 = pts[0].y;
   var ex = function (q) {
     if (q.x < x0) x0 = q.x; if (q.x > x1) x1 = q.x;
     if (q.y < y0) y0 = q.y; if (q.y > y1) y1 = q.y;
   };
-  pts.forEach(ex); if (me) ex(me); scatter.forEach(ex);
+  pts.forEach(ex); if (me) ex(me); scatter.forEach(ex); if (aptPt) ex(aptPt);
   var xPad = Math.max(0.8, (x1 - x0) * 0.08), yPad = Math.max(0.8, (y1 - y0) * 0.10);
   var axLo = Math.max(0, x0 - xPad);
   var ayLo = y0 >= 0 ? Math.max(0, y0 - yPad) : y0 - yPad;
@@ -2411,11 +2592,16 @@ function renderRisk(curve) {
   pts.forEach(function (q) {
     p.push('<circle cx="' + X(q.x).toFixed(1) + '" cy="' + Y(q.y).toFixed(1) + '" r="2.6" fill="var(--accent)" fill-opacity=".82"/>');
   });
+  if (aptPt) {
+    var aptX = X(aptPt.x), aptY = Y(aptPt.y);
+    p.push('<path class="apt-diamond" d="M' + aptX.toFixed(1) + ' ' + (aptY - 6.5).toFixed(1) + 'L' + (aptX + 6.5).toFixed(1) + ' ' + aptY.toFixed(1) + 'L' + aptX.toFixed(1) + ' ' + (aptY + 6.5).toFixed(1) + 'L' + (aptX - 6.5).toFixed(1) + ' ' + aptY.toFixed(1) + 'Z" fill="var(--apt)" stroke="var(--card)" stroke-width="2"/>');
+  }
   var placed = [];
   if (me) placed.push({ x: X(me.x) - 8, y: Y(me.y) - 8, w: 16, h: 16 });
   var dotObs = [];
   scatter.forEach(function (q) { dotObs.push({ x: X(q.x) - 4.6, y: Y(q.y) - 4.6, w: 9.2, h: 9.2, t: q.t }); });
   pts.forEach(function (q) { dotObs.push({ x: X(q.x) - 3.2, y: Y(q.y) - 3.2, w: 6.4, h: 6.4, t: null }); });
+  if (aptPt) dotObs.push({ x: X(aptPt.x) - 5, y: Y(aptPt.y) - 5, w: 10, h: 10, t: aptPt.t });
   var overlaps = function (b, skipT) {
     for (var i = 0; i < placed.length; i++) {
       var q = placed[i];
@@ -2460,10 +2646,12 @@ function renderRisk(curve) {
   }
   var accentStyle = 'font-size:9.5px;font-weight:800;fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:2.5px';
   var grayStyle = 'font-size:9.5px;font-weight:700;fill:var(--quiet);paint-order:stroke;stroke:var(--card);stroke-width:2.5px';
+  var aptStyle = 'font-size:10px;font-weight:800;fill:var(--apt);paint-order:stroke;stroke:var(--card);stroke-width:2.5px';
   /* curve endpoint labels carry the ticker letters (accent); middle 50:50 if space allows */
   placeLabel(B, X(pts[0].x), Y(pts[0].y), B, accentStyle);
   placeLabel(A, X(pts[10].x), Y(pts[10].y), A, accentStyle);
   placeLabel('50:50', X(pts[5].x), Y(pts[5].y), null, accentStyle);
+  if (aptPt) placeLabel('서울APT', X(aptPt.x), Y(aptPt.y), aptPt.t, aptStyle);
   /* grey dot ticker labels: all remaining ETFs */
   var grayLabels = scatter.filter(function (q) { return q.t !== A && q.t !== B; }).sort(function (a, b) { return b.y - a.y; });
   grayLabels.forEach(function (q) {
@@ -2472,6 +2660,7 @@ function renderRisk(curve) {
   var hits = [];
   pts.forEach(function (q) { hits.push({ px: X(q.x), py: Y(q.y), kind: 'curve', q: q, thr: 24 }); });
   scatter.forEach(function (q) { hits.push({ px: X(q.x), py: Y(q.y), kind: 'etf', q: q, thr: 14 }); });
+  if (aptPt) hits.push({ px: X(aptPt.x), py: Y(aptPt.y), kind: 'apt', q: aptPt, thr: 22 });
   if (me) {
     p.push('<circle cx="' + X(me.x).toFixed(1) + '" cy="' + Y(me.y).toFixed(1) + '" r="7" fill="var(--accent)" stroke="var(--card)" stroke-width="2.5"/>');
     hits.push({ px: X(me.x), py: Y(me.y), kind: 'me', thr: 26 });
@@ -2480,7 +2669,8 @@ function renderRisk(curve) {
   $id('riskLegend').innerHTML =
     (me ? '<span class="lg"><i class="dot-me"></i>내 포트폴리오 <b style="color:var(--text);font-weight:700">CAGR ' + pct(me.y / 100, 1) + ' · 변동성 ' + pct(me.x / 100, 1) + '</b></span>' : '') +
     '<span class="lg"><i class="sw-line"></i>' + A + ' : ' + B + ' 비중 커브</span>' +
-    '<span class="lg"><i class="dot-etf"></i>전체 ETF ' + scatter.length + '종 (단일 100%)</span>';
+    '<span class="lg"><i class="dot-etf"></i>전체 ETF ' + scatter.length + '종 (단일 100%)</span>' +
+    (aptPt ? '<span class="lg"><i class="dot-apt"></i>서울APT(아파트 지수) <b style="color:var(--text);font-weight:700">CAGR ' + pct(aptPt.y / 100, 1) + ' · 변동성 ' + pct(aptPt.x / 100, 1) + '</b></span>' : '');
 
   box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" role="img" aria-label="' + A + ' ' + B + ' 비중별 Return Risk Profile 커브와 전체 ETF 분포">' + p.join('') + '</svg>';
   var svg = box.firstChild;
@@ -2507,6 +2697,11 @@ function renderRisk(curve) {
       var eq = best.q;
       html = '<b>' + eq.t + ' · ' + DATA[eq.t].short + '</b><br>CAGR ' + pct(eq.y / 100, 1) + ' · 변동성 ' + pct(eq.x / 100, 1) +
         '<br>샤프 ' + (eq.sharpe == null ? '—' : commas(eq.sharpe, 2)) + ' · MDD ' + pct(eq.mdd, 1);
+    } else if (best.kind === 'apt') {
+      var ap = best.q;
+      html = '<b>서울APT · 서울 아파트 매매가격지수</b><br>' + ymStr(curve.cs) + ' ~ ' + ymStr(curve.ce) + ' · ' + (curMode() === 'krw' ? '원화' : '달러 환산') +
+        '<br>CAGR ' + pct(ap.y / 100, 1) + ' · 변동성 ' + pct(ap.x / 100, 1) +
+        '<br>샤프 ' + (ap.sharpe == null ? '—' : commas(ap.sharpe, 2)) + ' · MDD ' + pct(ap.mdd, 1);
     } else {
       var q = best.q;
       html = '<b>' + A + ' ' + Math.round(q.g * 100) + '% · ' + B + ' ' + Math.round((1 - q.g) * 100) + '%</b><br>CAGR ' + pct(q.y / 100, 1) + ' · 변동성 ' + pct(q.x / 100, 1) +
@@ -2526,6 +2721,7 @@ function renderRisk(curve) {
   if (curve.extended) capTxt += ' (선택 기간에 데이터가 없어 전체 기간 사용)';
   else if (curve.clamped) capTxt += ' (' + A + '/' + B + ' 공통 시작 ' + ymStr(curve.cs) + '부터)';
   capTxt += ' · 회색 점 = 커브 기간 전체 데이터가 있는 ETF ' + curve.scatterN + '종(단일 100%' + (curve.scatterExcluded > 0 ? ', 데이터 부족 ' + curve.scatterExcluded + '종 제외' : '') + ')';
+  if (aptPt) capTxt += ' · ◆ 서울APT = KB부동산 월간 아파트 매매가격지수(서울, ' + APT_BENCH.base + ', 같은 기간·통화·거치 1회)';
   setCap('riskCap', capTxt);
 
   $id('riskPairNote').textContent = '앞 숫자 = ' + A + ' 비중, 뒤 숫자 = ' + B + ' 비중. ' + A + '를 0%→100%까지 10%씩 옮긴 11개 조합을 같은 기간·통화·리밸런싱 기준으로 계산.';
@@ -2546,6 +2742,7 @@ function renderRisk(curve) {
     else foot += '내 점은 커브와 같은 ' + ymStr(curve.cs) + '~' + ymStr(curve.ce) + ' 기준. ';
   }
   foot += '회색 점은 커브와 같은 기간·통화·거치 1회 기준 각 ETF 단일 100% 성과이며, 점을 탭/호버하면 티커·CAGR·변동성·샤프·MDD를 봅니다. Y축은 연평균 수익률(시간가중), X축은 연변동성.';
+  if (aptPt) foot += ' ◆ 주황 다이아몬드 = 서울 아파트 매매가격지수(서울, KB부동산, 매매가격지수 기준·취득세·보유세·임대수익·레버리지 미반영)를 같은 기간·통화로 거치 1회 매수한 성과.';
   $id('riskFoot').textContent = foot;
 }
 
@@ -3562,6 +3759,8 @@ function renderEmpty(subMsg) {
   $id('hReal').hidden = true; $id('hReal').innerHTML = '';
   $id('hTax').hidden = true; $id('hTax').innerHTML = '';
   $id('realLegend').hidden = true;
+  $id('aptLegend').hidden = true;
+  $id('aptBlock').hidden = true;
   $id('growthSvg').innerHTML = '<p class="cap" style="padding:16px 0">' + (subMsg || 'ETF 비중을 설정하면 성장 곡선이 표시됩니다.') + '</p>';
   $id('growthCap').textContent = '';
   $id('yearSvg').innerHTML = '';
@@ -3793,6 +3992,12 @@ function bindEvents() {
   $id('benchToggle').addEventListener('click', function () {
     state.bench = !state.bench;
     lsSet('bench', state.bench ? '1' : '0');
+    syncToggles();
+    recompute();
+  });
+  $id('aptToggle').addEventListener('click', function () {
+    state.aptBench = !state.aptBench;
+    lsSet('aptBench', state.aptBench ? '1' : '0');
     syncToggles();
     recompute();
   });
