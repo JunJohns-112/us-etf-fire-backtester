@@ -3835,7 +3835,7 @@ function renderScoreCard(allocs, s, e) {
   }
   $id('scoreRows').innerHTML = rowsHtml;
   var note = '종합 ' + totalTxt + '점 (' + sc.grade + ') = Σ(항목 점수 × 배점) ÷ 100';
-  if (sc.partial) note += ' · 10년 롤링 제외 시 획득 ' + sc.rawSum.toFixed(1) + ' / ' + sc.availWeight + '점을 ×100/' + sc.availWeight + '으로 100점 환산';
+  if (sc.partial) note += ' · 10년 롤링 제외 시 획득 ' + sc.rawSum.toFixed(1) + ' / ' + sc.availWeight + '점을 100점 만점으로 환산(×100/' + sc.availWeight + ')';
   note += ' · 등급 S≥90 · A≥80 · B≥70 · C≥60 · D<60';
   $id('scoreNote').textContent = note;
 }
