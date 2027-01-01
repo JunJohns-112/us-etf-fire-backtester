@@ -795,6 +795,8 @@
       </div>
       <input class="rng" id="fireRet" type="range" min="2" max="14" step="0.1" value="7" aria-label="기대 명목 수익률 (%)">
       <p class="fire-note" id="fireRetNote">모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).</p>
+      <p class="fire-note" id="fireRetTransparency">배당만 자산(SCHD 등)은 총수익률에서 배당률을 자동 차감(기대수익률 − 배당률 = 주가성장분만)해서 계산합니다. 배당금은 재투자되지 않고 매년 생활비로 지급됩니다.</p>
+      <p class="cap" id="fireCagrLine" style="margin-top:6px">—</p>
 
       <div class="fire-sec-sub">
         <div class="sub-row" style="margin-top:0"><label for="swrRange">성장·기타 자산 인출률(SWR)</label><div class="sub-val" id="swrVal">4.0%</div></div>
@@ -2763,10 +2765,63 @@ function fireDgrInfo(allocs) {
 }
 function fireRetInfo() {
   var cagr = (lastCtx && lastCtx.cagrKrw != null) ? lastCtx.cagrKrw : null;
+  var priceCagr = (lastCtx && lastCtx.priceCagrKrw != null) ? lastCtx.priceCagrKrw : null;
   var val;
   if (state.fireRetSrc === 'cagr' && cagr != null) val = Math.max(0.02, Math.min(0.14, cagr));
   else val = state.fireRet / 100;
-  return { ret: val, cagrKrw: cagr };
+  return { ret: val, cagrKrw: cagr, priceCagrKrw: priceCagr };
+}
+
+/* 배당 제외(주가전용) CAGR: data.js close[]만 사용, 같은 리밸런싱·환율 적용 */
+function firePriceOnlyCagr(allocs, s, e, rebal, fx) {
+  if (!allocs || !allocs.length || !(e > s)) return null;
+  var K = allocs.length, k;
+  var arrs = new Array(K), s0s = new Array(K);
+  for (k = 0; k < K; k++) {
+    var tk = allocs[k].t, d = DATA[tk];
+    if (!d || !d.close || d.close.length !== d.adj.length) return null;
+    arrs[k] = d.close; s0s[k] = RAW_STARTS[tk];
+    if (s < s0s[k]) return null;
+  }
+  var rate0 = fx ? fxOf(fx, s) : 1;
+  var v = new Array(K);
+  for (k = 0; k < K; k++) v[k] = allocs[k].w / rate0;
+  var lastVal = 0;
+  for (var m = s; m <= e; m++) {
+    if (rebal && isDec(m)) {
+      var tot = 0;
+      for (k = 0; k < K; k++) tot += v[k];
+      if (tot > 0) for (k = 0; k < K; k++) v[k] = tot * allocs[k].w;
+    }
+    var usdTot = 0;
+    for (k = 0; k < K; k++) usdTot += v[k];
+    lastVal = usdTot * (fx ? fxOf(fx, m) : 1);
+    if (m < e) {
+      for (k = 0; k < K; k++) {
+        var a = arrs[k], s0 = s0s[k], a0 = a[m - s0], a1 = a[(m + 1) - s0];
+        if (!(a0 > 0) || !(a1 > 0)) return null;
+        v[k] *= a1 / a0;
+      }
+    }
+  }
+  var W = e - s;
+  if (!(lastVal > 0) || !(W > 0)) return null;
+  return Math.pow(lastVal, 12 / W) - 1;
+}
+
+/* 배당만 자산의 가중평균 최근 배당수익률 */
+function fireDivYieldInfo(allocs) {
+  var sumW = 0, sumY = 0, names = [];
+  for (var i = 0; i < allocs.length; i++) {
+    var t = allocs[i].t;
+    if (!state.divOnly[t]) continue;
+    var y = DATA[t].trailingYield || 0;
+    if (!(y > 0)) continue;
+    sumW += allocs[i].w; sumY += allocs[i].w * y;
+    names.push(t + ' ' + y.toFixed(2) + '%');
+  }
+  if (!(sumW > 0)) return { y: 0, names: '' };
+  return { y: sumY / sumW / 100, names: names.join('·') };
 }
 
 function buildFireParams() {
@@ -3088,8 +3143,20 @@ function recomputeFire() {
     b.classList.toggle('on', on);
   });
   $id('fireRetNote').textContent = state.fireRetSrc === 'cagr'
-    ? ('백테스트 CAGR(원화 환노출 기준 연평균 수익률) = ' + (ri.cagrKrw != null ? pct(ri.cagrKrw, 2) : '—') + (ri.cagrKrw != null && (ri.cagrKrw > 0.14 || ri.cagrKrw < 0.02) ? ' → 슬라이더 범위(2~14%)로 제한 적용' : '') + '. 모든 자산에 같은 기대 명목 총수익률을 적용합니다.')
+    ? ('백테스트 CAGR(원화 환노출 기준 연평균 총수익률, 배당 재투자 포함) = ' + (ri.cagrKrw != null ? pct(ri.cagrKrw, 2) : '—') + (ri.cagrKrw != null && (ri.cagrKrw > 0.14 || ri.cagrKrw < 0.02) ? ' → 슬라이더 범위(2~14%)로 제한 적용' : '') + '. 모든 자산에 같은 기대 명목 총수익률을 적용합니다.')
     : '모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).';
+  /* 백테스트 CAGR 옆 참고치: 총수익률(adjclose) · 배당주 실효 주가성장 · 포트폴리오 주가전용 CAGR(배당 제외) */
+  if (ri.cagrKrw != null) {
+    var yi = fireDivYieldInfo(allocs);
+    var cgParts = ['총수익률(adjclose) ' + pct(ri.cagrKrw, 2)];
+    if (yi.y > 0) {
+      cgParts.push('배당률 ' + pct(yi.y, 2) + '(' + yi.names + ') → 배당주 실효 주가성장 ≈ (' + pct(ri.cagrKrw, 2) + ' − ' + pct(yi.y, 2) + ') = ' + pct(ri.cagrKrw - yi.y, 2));
+    }
+    cgParts.push('포트폴리오 주가전용 CAGR(배당 제외) ' + (ri.priceCagrKrw != null ? pct(ri.priceCagrKrw, 2) : '—'));
+    $id('fireCagrLine').textContent = cgParts.join(' · ') + ' · 원화 환노출 기준, ' + ymStr(lastCtx.s) + '~' + ymStr(lastCtx.e);
+  } else {
+    $id('fireCagrLine').textContent = '총수익률(adjclose) · 배당주 실효 주가성장 · 포트폴리오 주가전용 CAGR(배당 제외): 탭 1에서 포트폴리오를 설정하면 표시됩니다.';
+  }
   $id('fireDgr').value = di.dgr * 100;
   $id('fireDgrVal').textContent = pctS(di.dgr) + '%';
   document.querySelectorAll('#dgrChips .chip').forEach(function (b) {
@@ -3560,16 +3627,17 @@ function recompute() {
     renderYear(null, s0, e0, fxArg);
     renderCorr([], s0, e0, fxArg);
     updateContribNav([], s0, e0, null, amt, stepRate);
-    lastCtx = { allocs: null, res: null, s: s0, e: e0, cagrKrw: null };
+    lastCtx = { allocs: null, res: null, s: s0, e: e0, cagrKrw: null, priceCagrKrw: null };
     recomputeFire();
     return;
   }
   var rng = effectiveRange(allocs);
   var s = rng.s, e = rng.e;
   /* 탭 2 연동용: 원화 환노출 기준 백테스트 CAGR */
-  var cagrKrw = null;
+  var cagrKrw = null, priceCagrKrw = null;
   if (e > s) {
     try { cagrKrw = seriesStats(sim(allocs, s, e, state.rebal, 'lump', 1, FX).vals).cagrIndex; } catch (err) { cagrKrw = null; }
+    try { priceCagrKrw = firePriceOnlyCagr(allocs, s, e, state.rebal, FX); } catch (err) { priceCagrKrw = null; }
   }
   if (zero) {
     renderEmpty(state.mode === 'both' ? '초기 거치금과 월 적립금이 모두 0입니다.' : '금액을 0보다 크게 입력하세요.');
@@ -3578,7 +3646,7 @@ function recompute() {
     renderYear(allocs, s, e, fxArg);
     renderCorr(allocs, s, e, fxArg);
     updateContribNav(allocs, s, e, null, amt, stepRate);
-    lastCtx = { allocs: allocs, res: null, s: s, e: e, cagrKrw: cagrKrw };
+    lastCtx = { allocs: allocs, res: null, s: s, e: e, cagrKrw: cagrKrw, priceCagrKrw: priceCagrKrw };
     recomputeFire();
     return;
   }
@@ -3594,7 +3662,7 @@ function recompute() {
   renderRoll(roll, s, e);
   renderMdd(res, s, e);
   updateContribNav(allocs, s, e, res, amt, stepRate);
-  lastCtx = { allocs: allocs, res: res, s: s, e: e, cagrKrw: cagrKrw };
+  lastCtx = { allocs: allocs, res: res, s: s, e: e, cagrKrw: cagrKrw, priceCagrKrw: priceCagrKrw };
   recomputeFire();
 }
 
