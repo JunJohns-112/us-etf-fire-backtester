@@ -1010,7 +1010,7 @@
           <button class="chip" type="button" data-ret="7">중립 7%</button>
           <button class="chip" type="button" data-ret="cagr">백테스트 CAGR</button>
         </div>
-        <input class="rng" id="fireRet" type="range" min="2" max="14" step="0.1" value="7" aria-label="기대 명목 수익률 (%)">
+        <input class="rng" id="fireRet" type="range" min="2" max="30" step="0.1" value="7" aria-label="기대 명목 수익률 (%)">
         <p class="fire-note" id="fireRetNote">모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).</p>
         <p class="fire-note" id="fireRetTransparency">배당만 자산(SCHD 등)은 총수익률에서 배당률을 자동 차감(기대수익률 − 배당률 = 주가성장분만)해서 계산합니다. 배당금은 재투자되지 않고 매년 생활비로 지급됩니다.</p>
         <p class="cap" id="fireCagrLine" style="margin-top:6px">—</p>
@@ -4161,7 +4161,7 @@ function fireRetInfo() {
   var cagr = (lastCtx && lastCtx.cagrKrw != null) ? lastCtx.cagrKrw : null;
   var priceCagr = (lastCtx && lastCtx.priceCagrKrw != null) ? lastCtx.priceCagrKrw : null;
   var val;
-  if (state.fireRetSrc === 'cagr' && cagr != null) val = Math.max(0.02, Math.min(0.14, cagr));
+  if (state.fireRetSrc === 'cagr' && cagr != null) val = Math.max(0.02, Math.min(0.30, cagr));
   else val = state.fireRet / 100;
   return { ret: val, cagrKrw: cagr, priceCagrKrw: priceCagr };
 }
@@ -5182,7 +5182,7 @@ function renderSim() {
     b.classList.toggle('on', on);
   });
   $id('fireRetNote').textContent = state.fireRetSrc === 'cagr'
-    ? ('백테스트 CAGR(원화 환노출 기준 연평균 총수익률, 배당 재투자 포함) = ' + (ri.cagrKrw != null ? pct(ri.cagrKrw, 2) : '—') + (ri.cagrKrw != null && (ri.cagrKrw > 0.14 || ri.cagrKrw < 0.02) ? ' → 슬라이더 범위(2~14%)로 제한 적용' : '') + '. 모든 자산에 같은 기대 명목 총수익률을 적용합니다.')
+    ? ('백테스트 CAGR(원화 환노출 기준 연평균 총수익률, 배당 재투자 포함) = ' + (ri.cagrKrw != null ? pct(ri.cagrKrw, 2) : '—') + (ri.cagrKrw != null && (ri.cagrKrw > 0.30 || ri.cagrKrw < 0.02) ? ' → 슬라이더 범위(2~30%)로 제한 적용' : '') + '. 모든 자산에 같은 기대 명목 총수익률을 적용합니다.')
     : '모든 자산에 같은 기대 명목 총수익률(배당 재투자 기준)을 적용합니다. 배당만 인출하는 자산은 「기대수익률 − 최근 배당수익률」만큼 주가가 성장하고, 배당금은 DGR로 따로 성장합니다(이중계산 없음).';
   if (ri.cagrKrw != null) {
     var yi = fireDivYieldInfo(allocs);
