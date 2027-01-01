@@ -432,13 +432,17 @@
   }
   .tabbar {
     max-width: 1080px; margin: 0 auto;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
     background: var(--fill); border-radius: 999px; padding: 4px;
   }
   .tabbar button {
-    min-height: 46px; border: 0; border-radius: 999px; background: transparent;
-    font-size: 13.5px; font-weight: 700; color: var(--quiet);
+    min-height: 46px; border: 0; border-radius: 999px; background: transparent; padding: 0 3px;
+    font-size: 12px; font-weight: 700; letter-spacing: -.02em; color: var(--quiet);
     white-space: nowrap; transition: background .15s ease-out, color .15s ease-out, transform .12s ease-out;
+  }
+  @media (min-width: 560px) {
+    .tabbar { gap: 4px; }
+    .tabbar button { padding: 0 10px; font-size: 13.5px; letter-spacing: 0; }
   }
   .tabbar button:active { transform: scale(.98); }
   .tabbar button[aria-selected="true"] { background: var(--key); color: var(--on-key); }
@@ -490,6 +494,57 @@
   #fireAssetTip, #fireFlowTip { white-space: normal; width: max-content; max-width: min(240px, calc(100vw - 28px)); }
   #dgrChips, #retChips { flex-wrap: wrap; overflow-x: visible; }
 
+  /* ---------- v4: story steps, context bar, Monte Carlo, real-estate ---------- */
+  .ctxbar {
+    display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px;
+    padding: 6px 12px; border: 0; border-radius: 14px;
+    background: var(--accent-soft); color: var(--text); text-align: left;
+    font-size: 12px; font-weight: 600; line-height: 1.45; min-width: 0;
+  }
+  .ctxbar .ctx-arrow { flex: 0 0 auto; color: var(--accent); font-weight: 800; }
+  .ctxbar .ctx-txt { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ctxbar b { font-weight: 800; }
+  .head.fire-head { padding: 0; display: grid; gap: 8px; }
+  .story-line { font-size: 16px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; margin: 0; }
+  .story-line small { display: block; font-size: 12px; font-weight: 600; color: var(--quiet); margin-top: 2px; }
+  .seg.grow3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: 3px; }
+  .seg.grow3 button { width: 100%; min-height: 48px; padding: 4px 2px; font-size: 12px; line-height: 1.2; white-space: normal; }
+  .mc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 920px) { .mc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .mc-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+  .mc-actions .btn-fill { min-height: 44px; padding: 0 14px; font-size: 12.5px; }
+  .mc-actions .mini-chip { margin-left: 0; }
+  .sw-line.crash { border-top: 2.5px solid var(--danger); }
+  .sw-line.rand { border-top: 2px solid var(--warn); }
+  .apt-line { display: inline-block; width: 16px; height: 0; }
+  .apt-line.sw { border-top: 2px solid var(--apt); }
+  .apt-line.hp { border-top: 2px dashed var(--apt); }
+  .apt-line.ln { border-top: 2px dotted var(--faint); }
+  .apt-table-wrap { overflow-x: auto; min-width: 0; -webkit-overflow-scrolling: touch; }
+  .apt-cmp { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+  .apt-cmp th, .apt-cmp td { padding: 7px 4px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grid); }
+  .apt-cmp th { color: var(--quiet); font-weight: 600; font-size: 11px; }
+  .apt-cmp td { font-weight: 600; }
+  .apt-cmp th:first-child, .apt-cmp td:first-child { text-align: left; padding-left: 6px; }
+  .apt-cmp tr.now td { background: var(--accent-soft); font-weight: 800; }
+  .apt-cmp .win-apt { color: var(--apt); font-weight: 800; }
+  .apt-cmp .win-etf { color: var(--accent); font-weight: 800; }
+  .apt-rent-row[hidden] { display: none; }
+  .risk-readout {
+    margin-top: 8px; padding: 8px 11px; border-radius: 12px; background: var(--fill);
+    font-size: 12.5px; font-weight: 700; line-height: 1.55; min-height: 44px;
+  }
+  .risk-readout .ro-dim { color: var(--quiet); font-weight: 600; }
+  .risk-readout b { font-weight: 800; }
+  .risk-scrub { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 2px; }
+  .risk-scrub .rs-l, .risk-scrub .rs-r { font-size: 11px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
+  .risk-scrub .rs-l b, .risk-scrub .rs-r b { color: var(--text); }
+  .roll-stats { grid-template-columns: repeat(auto-fit, minmax(94px, 1fr)); gap: 8px; margin-top: 10px; margin-bottom: 4px; }
+  .roll-stats .st { padding: 10px 9px; }
+  .roll-stats .st-l { font-size: 11.5px; }
+  .roll-stats .st-v { font-size: 16px; font-weight: 800; }
+  .roll-stats .st-s { font-size: 11px; }
+
   @media (min-width: 920px) {
     .wrap {
       grid-template-columns: 392px minmax(0, 1fr);
@@ -511,14 +566,15 @@
 <body>
 <nav class="tabbar-wrap" aria-label="화면 전환">
   <div class="tabbar" role="tablist" id="tabNav">
-    <button type="button" role="tab" data-tab="backtest" aria-selected="true">포트폴리오 · 백테스트</button>
-    <button type="button" role="tab" data-tab="fire" aria-selected="false">파이어 시뮬레이터</button>
+    <button type="button" role="tab" data-tab="backtest" aria-selected="true">① 백테스트</button>
+    <button type="button" role="tab" data-tab="fire" aria-selected="false">② 파이어 2027~</button>
+    <button type="button" role="tab" data-tab="apt" aria-selected="false">③ 부동산 비교</button>
   </div>
 </nav>
 <div class="wrap" id="tabBacktest">
   <header class="head">
     <h1>파이어를 위한 ETF 백테스터</h1>
-    <p class="sub cap">Yahoo Finance 월간 Total Return(배당 재투자) · 미국 ETF 20종 · 1993-02 ~ 2026-12 · 실제 USD/KRW 환율 반영 · 서울 아파트 매매가격지수(KB, 1986-01~2026-12) 비교</p>
+    <p class="sub cap"><b>① 과거 데이터로 실력 검증</b> → ② 2027년부터 랜덤 하락장을 버틸까? → ③ 그럼 같은 돈으로 집을 사는 게 나았을까? · Yahoo Finance 월간 Total Return(배당 재투자) · 미국 ETF 20종 · 1993-02 ~ 2026-12 · 실제 USD/KRW 환율 반영 · 서울 아파트 매매가격지수(KB, 1986-01~2026-12) 비교</p>
   </header>
 
   <div class="hero-card" id="heroCard">
@@ -536,6 +592,7 @@
     </div>
     <div class="h-real" id="hReal" hidden></div>
     <div class="h-tax" id="hTax" hidden></div>
+    <div class="h-tax" id="hDivTax" hidden></div>
     <div class="h-note" id="hNote"></div>
   </div>
 
@@ -638,6 +695,11 @@
       </div>
       <p class="cap" style="margin-top:4px">일시 전량 매도 가정 근사치 · ISA/연금저축 과세이연·분할매도(연 250만 원 반복공제) 시 세금 크게 감소</p>
       <div class="switch-row">
+        <div><div class="sw-lab">배당세 15% 차감 (세후 재투자)</div><div class="cap">매월 배당수익률 × 15%(미국 원천징수)만큼 재투자 수익을 차감해 복리로 재계산합니다. 기본 OFF = 세전(Yahoo adjclose, 배당 전액 재투자).</div></div>
+        <button class="toggle" id="divTaxSw" type="button" role="switch" aria-checked="false" aria-label="배당세 15% 차감 세후 재투자"></button>
+      </div>
+      <p class="cap" style="margin-top:4px" id="divTaxNote">세후 근사: 월 총수익률 − 0.15 × (그 해 배당수익률 ÷ 12). 배당 비중이 클수록 차이가 커지며, 거치·적립·물가연동·양도세·서울 아파트 비교까지 같은 세후 시계열로 연동됩니다.</p>
+      <div class="switch-row">
         <div><div class="sw-lab">월 적립금 매년 물가 연동 증액 (+<span id="dcaStepLab">2.5</span>%)</div><div class="cap" id="dcaStepCap">적립식·거치+적립에서 매년 1월(투자 12개월마다) 월 납입금이 (1+인플레)배로 늘어납니다.</div></div>
         <button class="toggle" id="dcaStepSw" type="button" role="switch" aria-checked="false" aria-label="월 적립금 물가 연동 증액"></button>
       </div>
@@ -717,6 +779,14 @@
         <div class="svgbox" id="riskSvg"></div>
         <div class="tip" id="riskTip"></div>
       </div>
+      <div id="riskScrubWrap">
+        <div class="risk-readout" id="riskReadout" aria-live="polite">—</div>
+        <div class="risk-scrub">
+          <span class="rs-l" id="riskLabA">A 0%</span>
+          <input class="rng" id="riskShare" type="range" min="0" max="100" step="5" value="50" aria-label="A 비중 (%) — 손으로 드래그해 커브 위 비중을 조절">
+          <span class="rs-r" id="riskLabB">B 100%</span>
+        </div>
+      </div>
       <details class="ratio-wrap" id="ratioWrap" open>
         <summary><span id="ratioSum">비율별 수치 (0:100 ~ 100:0)</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="ratio-scroll"><table class="ratio-table" id="ratioTable"></table></div>
@@ -745,11 +815,11 @@
         <button type="button" data-metric="cagr">연평균 CAGR</button>
         <button type="button" data-metric="cum">누적 수익률</button>
       </div>
+      <div class="stat-strip roll-stats" id="rollStats"></div>
       <div class="chart-wrap">
         <div class="svgbox" id="rollSvg"></div>
         <div class="tip" id="rollTip"></div>
       </div>
-      <div class="stat-strip" id="rollStats"></div>
       <p class="cap" id="rollNote" style="margin-top:8px"></p>
     </section>
 
@@ -767,12 +837,17 @@
   </div>
 
   <div class="fire-cta">
-    <button class="btn-fill" id="toFire" type="button">이 결과로 파이어 시뮬레이션 →</button>
+    <button class="btn-fill" id="toFire" type="button">이 결과로 ② 파이어 시뮬레이션(2027~) 이어서 보기 →</button>
   </div>
 </div>
 
 <!-- ===================== TAB 2: FIRE SIMULATOR ===================== -->
 <div class="wrap" id="tabFire" hidden>
+
+  <header class="head fire-head">
+    <button class="ctxbar" id="fireCtx" type="button" aria-label="탭 1 백테스트 결과로 돌아가기"><span class="ctx-arrow">←</span><span class="ctx-txt" id="fireCtxTxt">① 백테스트에서 이어짐</span></button>
+    <p class="story-line">② 2027년부터 랜덤 하락장을 버틸까?<small>①의 포트폴리오·세전/세후 기준·물가가 그대로 이어집니다 · 이 줄을 누르면 ①로 복귀</small></p>
+  </header>
 
   <div class="hero-card" id="fireHero">
     <div class="h-lab">파이어 첫해 월 순수령액 <span style="opacity:.82">· 세금·건보료 차감 후</span></div>
@@ -974,6 +1049,203 @@
       </details>
       <p class="fire-note" id="fireBasisNote" style="margin-top:10px"></p>
     </section>
+
+    <section class="card" id="mcCard">
+      <div class="sec-head">
+        <div><h2>🎲 2027년~ 몬테카를로 · 하락장 스트레스 테스트</h2><p class="cap" id="mcCap">—</p></div>
+      </div>
+      <div class="seg-row" style="margin-top:0;justify-content:space-between">
+        <span class="cap" style="font-weight:700">투자/은퇴 시작 시점</span>
+        <span class="tag">2027년 1월 고정</span>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label>시뮬레이션 모드</label>
+        <div class="seg grow3" id="mcModeSeg" role="group" aria-label="몬테카를로 시뮬레이션 모드">
+          <button type="button" data-mc="fire">파이어 이후 N년</button>
+          <button type="button" data-mc="both">적립기+파이어 통합</button>
+          <button type="button" data-mc="accum">적립 후 투자 N년</button>
+        </div>
+      </div>
+      <div class="field" id="mcAccumRow" style="margin-top:10px">
+        <div class="sub-row" style="margin-top:0"><label for="mcAccum">적립 기간 (2027년부터 · 년)</label><div class="sub-val" id="mcAccumVal">10년</div></div>
+        <input class="rng" id="mcAccum" type="range" min="1" max="30" step="1" value="10" aria-label="적립 기간 (년)">
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label>수익률 분포 모드</label>
+        <div class="seg grid2" id="mcDistSeg" role="group" aria-label="수익률 분포 모드">
+          <button type="button" data-dist="conservative"><span>보수적 하향 조정</span><small>기대수익률 = 슬라이더 값 · 변동성 = 과거 실측</small></button>
+          <button type="button" data-dist="bootstrap"><span>과거 실측 부트스트랩</span><small>실제 월별 12개월 블록 리샘플링 · 뚱뚱한 꼬리</small></button>
+        </div>
+      </div>
+      <p class="cap" id="mcDistNote" style="margin-top:6px">—</p>
+      <div class="mc-actions">
+        <span class="tag">시뮬레이션 1,000회 · 시드 <b id="mcSeedTxt">—</b></span>
+        <button class="btn-fill" id="mcReroll" type="button">🎲 다시 굴리기</button>
+        <button class="mini-chip" id="mcCrash" type="button">🎲 랜덤 하락장 뽑기</button>
+      </div>
+      <div class="stat-strip mc-stats" id="mcStats"></div>
+      <div class="legend" id="mcLegend" style="margin-top:12px">
+        <span class="lg"><i class="bar-sw a" style="opacity:.22"></i>P10–P90</span>
+        <span class="lg"><i class="bar-sw a" style="opacity:.45"></i>P25–P75</span>
+        <span class="lg"><i class="sw-line"></i>중위(P50)</span>
+        <span class="lg"><i class="sw-line inv"></i>결정론적 경로</span>
+        <span class="lg" id="mcLgRand"><i class="sw-line rand"></i>랜덤 1회 경로</span>
+        <span class="lg" id="mcLgCrash" hidden><i class="sw-line crash"></i>랜덤 하락장 시나리오</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="svgbox" id="mcSvg"></div>
+        <div class="tip" id="mcTip"></div>
+      </div>
+      <div class="fire-health-box" id="mcCrashBox" hidden></div>
+      <p class="fire-note" id="mcNote"></p>
+    </section>
+  </div>
+
+  <div class="fire-cta">
+    <button class="btn-fill" id="toApt" type="button">이 돈으로 ③ 서울 아파트 레버리지와 정면 비교하기 →</button>
+  </div>
+</div>
+
+<!-- ===================== TAB 3: REAL ESTATE LEVERAGE VS ETF ===================== -->
+<div class="wrap" id="tabApt" hidden>
+
+  <header class="head fire-head">
+    <button class="ctxbar" id="aptCtx" type="button" aria-label="탭 1 백테스트로 돌아가기"><span class="ctx-arrow">←</span><span class="ctx-txt" id="aptCtxTxt">①·②에서 이어짐</span></button>
+    <h1>③ 그럼 같은 돈으로 집을 사는 게 나았을까?</h1>
+    <p class="sub cap">서울 아파트 레버리지 vs 미국 ETF 순자산 정면 대결 · 원화(KRW) 기준 · ①의 포트폴리오·세후·물가 연동</p>
+  </header>
+
+  <div class="hero-card" id="aptHeroCard">
+    <div class="h-lab" id="ahLab">15년 뒤 순자산 승자</div>
+    <div class="h-big" id="ahWinner">—</div>
+    <div class="h-sub" id="ahSub">—</div>
+    <div class="h-meta"><span class="h-chip" id="ahChip">—</span></div>
+    <div class="h-grid">
+      <div class="h-tile"><div class="h-tlab">🏠 아파트 순자산</div><div class="h-tval" id="ahApt">—</div></div>
+      <div class="h-tile"><div class="h-tlab">📈 ETF 세후</div><div class="h-tval" id="ahEtf">—</div></div>
+      <div class="h-tile"><div class="h-tlab">차액 (집−ETF)</div><div class="h-tval" id="ahDiff">—</div></div>
+      <div class="h-tile"><div class="h-tlab">아파트 집값</div><div class="h-tval" id="ahHouse">—</div></div>
+      <div class="h-tile"><div class="h-tlab">잔여대출</div><div class="h-tval" id="ahLoan">—</div></div>
+      <div class="h-tile"><div class="h-tlab">ETF 세전</div><div class="h-tval" id="ahGross">—</div></div>
+    </div>
+    <div class="h-note" id="ahNote"></div>
+  </div>
+
+  <div class="controls">
+    <section class="card">
+      <div class="sec-head"><div><h2>매수 대상 · 자금 조달</h2><p class="cap">같은 돈을 집에 넣으면 vs ETF에 넣으면</p></div></div>
+      <div class="sub-row"><label for="aptPriceRng">서울 아파트 매매가</label><div class="sub-val" id="aptPriceVal">8억 원</div></div>
+      <input class="rng" id="aptPriceRng" type="range" min="3" max="25" step="0.5" value="8" aria-label="아파트 매매가 (억 원)">
+      <div class="field" style="margin-top:2px">
+        <label for="aptPrice">매매가 직접 입력 (억 원 · 3~25)</label>
+        <input class="inp" id="aptPrice" type="number" inputmode="decimal" min="3" max="25" step="0.1" value="8">
+      </div>
+      <div class="field" style="margin-top:10px">
+        <label>레버리지 / 자금 조달</label>
+        <div class="seg grid2" id="aptModeSeg" role="group" aria-label="자금 조달 방식">
+          <button type="button" data-am="mortgage"><span>주담대 매수</span><small>실거주 · 원리금균등</small></button>
+          <button type="button" data-am="jeonse"><span>전세 갑투자</span><small>실거주 X · 이자만</small></button>
+        </div>
+      </div>
+
+      <div id="aptMortBox">
+        <div class="sub-row"><label for="aptLtv">LTV (주담대 비율)</label><div class="sub-val" id="aptLtvVal">60%</div></div>
+        <input class="rng" id="aptLtv" type="range" min="0" max="70" step="5" value="60" aria-label="LTV (%)">
+        <div class="field-row">
+          <div class="field"><label for="aptRate">금리 (연 %)</label><input class="inp" id="aptRate" type="number" inputmode="decimal" min="0" max="15" step="0.1" value="4.2"></div>
+          <div class="field"><label for="aptTerm">만기 (원리금균등)</label>
+            <div class="sel-wrap"><select class="sel" id="aptTerm"><option value="20">20년</option><option value="30" selected>30년</option><option value="40">40년</option></select><svg class="chev" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+        </div>
+        <div id="aptRentField" style="margin-top:10px">
+          <div class="field-row">
+            <div class="field"><label for="aptRent">아끼는 월세 = 귀속 임대료 (만 원)</label><input class="inp" id="aptRent" type="number" inputmode="numeric" min="0" step="5" value="150"></div>
+            <div class="field"><label>빠른 선택</label><div class="chips tight" id="aptRentChips"><button class="chip" type="button" data-rentmode="pct">매매가 연 2.2%</button></div></div>
+          </div>
+          <p class="cap" style="margin-top:4px">내가 살면 내는 월세를 아끼는 것과 같은 주거 편익입니다(매년 물가상승률만큼 증액).</p>
+        </div>
+      </div>
+
+      <div id="aptJeonseBox" hidden>
+        <div class="sub-row"><label for="aptJeonse">전세가율 (전세보증금 ÷ 매매가)</label><div class="sub-val" id="aptJeonseVal">60%</div></div>
+        <input class="rng" id="aptJeonse" type="range" min="30" max="80" step="5" value="60" aria-label="전세가율 (%)">
+        <div class="field-row">
+          <div class="field"><label for="aptRentIncome">월 임대수익 (만 원 · 전세면 0)</label><input class="inp" id="aptRentIncome" type="number" inputmode="numeric" min="0" step="5" value="0"></div>
+          <div class="field"><label>빠른 선택</label><div class="chips tight" id="aptRentIncomeChips"><button class="chip" type="button" data-rentincome="pct">매매가 연 2.2%</button></div></div>
+        </div>
+        <p class="cap" style="margin-top:6px">전세 세입자 거주 시 월 임대수익은 0입니다. 전세보증금(반환 부채)에는 금리만큼 이자만 내고 원금은 만기까지 유지합니다. 본인은 별도 월세·전세로 거주하며, 그 주거비는 ETF 비교군과 같게 부담하므로 차액에서 서로 상쇄됩니다.</p>
+      </div>
+
+      <div class="field-row" style="margin-top:12px">
+        <div class="field"><label for="aptAcqPct">취득세 + 중개보수 (%)</label><input class="inp" id="aptAcqPct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.5"></div>
+        <div class="field"><label for="aptHoldingPct">보유세 + 수선/유지비 (연 %)</label><input class="inp" id="aptHoldingPct" type="number" inputmode="decimal" min="0" max="5" step="0.1" value="0.4"></div>
+      </div>
+      <div class="switch-row">
+        <div><div class="sw-lab">생애최초 주택 취득세 300만 원 감면 (2027-01-01 시행)</div><div class="cap">취득부대비에서 최대 300만 원 차감합니다.</div></div>
+        <button class="toggle" id="aptFirstSw" type="button" role="switch" aria-checked="false" aria-label="생애최초 취득세 300만 원 감면"></button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head"><div><h2>기대 상승률 · 비교 조건</h2><p class="cap">KB 실측 상승률과 ETF 기대수익률을 선택합니다.</p></div></div>
+      <div class="sub-row"><label for="aptApprecRange">아파트 연 상승률</label><div class="sub-val" id="aptApprecVal">5.57%</div></div>
+      <div class="chips tight" id="aptApprecChips" aria-label="아파트 연 상승률 빠른 선택">
+        <button class="chip" type="button" data-amode="long">KB 장기 1986~2026</button>
+        <button class="chip" type="button" data-amode="recent">KB 최근 2012~2026</button>
+        <button class="chip" type="button" data-amode="custom">직접 입력</button>
+      </div>
+      <input class="rng" id="aptApprecRange" type="range" min="0" max="10" step="0.1" value="5.6" aria-label="아파트 연 상승률 (%)">
+      <p class="cap" id="aptApprecNote" style="margin-top:4px">—</p>
+
+      <div class="field" style="margin-top:10px">
+        <label>아파트 양도세 (매도 시)</label>
+        <div class="seg grid2" id="aptHouseTaxSeg" role="group" aria-label="아파트 양도세">
+          <button type="button" data-ht="exempt"><span>1주택 비과세(≤12억)</span><small>12억 초과분만 간이 과세</small></button>
+          <button type="button" data-ht="general"><span>일반과세 22%</span><small>양도차익 − 250만 공제</small></button>
+        </div>
+      </div>
+
+      <div class="sub-row"><label for="etfRetRange">ETF 기대 연수익률</label><div class="sub-val" id="etfRetVal">—</div></div>
+      <div class="chips tight" id="etfRetChips" aria-label="ETF 기대수익률 빠른 선택">
+        <button class="chip" type="button" data-etfmode="cagr" id="etfCagrChip">탭 1 CAGR 연동</button>
+        <button class="chip" type="button" data-etfmode="8">보수 8%</button>
+      </div>
+      <input class="rng" id="etfRetRange" type="range" min="3" max="16" step="0.1" value="8" aria-label="ETF 기대 연수익률 (%)">
+      <p class="cap" id="etfRetNote" style="margin-top:4px">—</p>
+
+      <div class="sub-row"><label for="aptYears">투자기간</label><div class="sub-val" id="aptYearsVal">15년</div></div>
+      <input class="rng" id="aptYears" type="range" min="5" max="30" step="1" value="15" aria-label="투자기간 (년)">
+
+      <div class="sub-row"><label for="aptInfl">연 인플레이션율 (탭 1 연동)</label><div class="sub-val" id="aptInflVal">2.5%</div></div>
+      <input class="rng" id="aptInfl" type="range" min="0" max="6" step="0.1" value="2.5" aria-label="연 인플레이션율 (%)">
+      <p class="cap" style="margin-top:4px">매도 시 중개보수는 매도가의 0.5%로 단순화했습니다. ETF는 양도세 22%(연 250만 원 공제) 일시 매도 가정, 배당세는 ①의 세전/세후 토글을 따릅니다.</p>
+    </section>
+  </div>
+
+  <div class="results">
+    <section class="card">
+      <div class="sec-head"><div><h2>순자산 추이 · 아파트 손익분기</h2><p class="cap" id="aptChartCap">—</p></div></div>
+      <div class="legend">
+        <span class="lg"><i class="apt-line sw"></i>아파트 순자산</span>
+        <span class="lg"><i class="apt-line hp"></i>아파트 집값</span>
+        <span class="lg"><i class="apt-line ln"></i>대출잔액</span>
+        <span class="lg"><i class="sw-line"></i>ETF 세후 순자산</span>
+      </div>
+      <div class="chart-wrap">
+        <div class="svgbox" id="aptSvg"></div>
+        <div class="tip" id="aptTip"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="sec-head"><div><h2>5 / 10 / 15 / 20 / 30년 비교표</h2><p class="cap">단위: 원화(KRW) · 같은 자기자본에서 출발 · 좌우로 스크롤</p></div></div>
+      <div class="apt-table-wrap"><table class="apt-cmp" id="aptTable"></table></div>
+      <p class="cap" id="aptNote" style="margin-top:8px"></p>
+    </section>
+  </div>
+
+  <div class="fire-cta">
+    <button class="btn-fill" id="toBacktest" type="button">처음부터 ① 포트폴리오 다시 조정하기 ↺</button>
   </div>
 </div>
 
@@ -1006,19 +1278,63 @@ var RAW_STARTS = {};
 var SCHD_ACTUAL_START = RAW_STARTS['SCHD'];
 var STARTS = {};
 var EFF_ADJ = {};
+var ADJ_PRE = {};          /* pre-tax effective series (proxy chained) */
+var ADJ_TAX = {};          /* after 15% dividend withholding drag */
+var DIV_TAX_ON = false;    /* mirrors state.divTaxOn */
+var DIV_TAX_RATE = 0.15;
 var ALL_COMMON_START = 0;
 var PROXY_ACTIVE = null;
+var DIV_YEAR_KEYS = {};
+(function () {
+  for (var i = 0; i < TICKERS.length; i++) {
+    var t = TICKERS[i], d = DATA[t].divYieldByYear || {};
+    DIV_YEAR_KEYS[t] = Object.keys(d).map(Number).filter(function (x) { return isFinite(x); }).sort(function (a, b) { return a - b; });
+  }
+})();
+
+/* Annual dividend yield (%) for ticker t at timeline month g, from data.js divYieldByYear.
+   Missing years clamp to the nearest available year; no record falls back to trailingYield. */
+function divYieldPctAt(t, g) {
+  var d = DATA[t] && DATA[t].divYieldByYear;
+  if (!d) return (DATA[t] && DATA[t].trailingYield) || 0;
+  var y = ymOf(g).y;
+  if (d[String(y)] != null) return d[String(y)];
+  var ks = DIV_YEAR_KEYS[t];
+  if (!ks || !ks.length) return (DATA[t].trailingYield) || 0;
+  var pick = ks[0];
+  for (var i = 0; i < ks.length; i++) { if (ks[i] <= y) pick = ks[i]; else break; }
+  if (d[String(pick)] != null) return d[String(pick)];
+  return (DATA[t].trailingYield) || 0;
+}
+
+/* Monthly after-tax reinvestment series: each month's total return minus 0.15 × monthly dividend yield. */
+function buildTaxAdjustedSeries(t, base, start, srcFor) {
+  var n = base.length, out = new Array(n);
+  out[0] = base[0];
+  for (var k = 1; k < n; k++) {
+    var g = start + k;
+    var src = srcFor ? srcFor(g) : t;
+    var r = base[k] / base[k - 1] - 1;
+    var dyM = divYieldPctAt(src, g) / 1200;   /* % → decimal, then ÷12 months */
+    var f = 1 + r - DIV_TAX_RATE * dyM;
+    if (!(f > 0.01)) f = 0.01;
+    out[k] = out[k - 1] * f;
+  }
+  return out;
+}
 
 /* Rebuild effective monthly series. When proxy is DVY/SDY/VIG, SCHD history before
    2011-11 is chained by monthly total-return ratio to the proxy (no price jump at the join):
-   adj_eff[g] = adj_schd[start] * adj_proxy[g] / adj_proxy[start], g < start. */
+   adj_eff[g] = adj_schd[start] * adj_proxy[g] / adj_proxy[start], g < start.
+   Also builds the 15% dividend-tax-adjusted series for every ticker and activates one of them. */
 function rebuildEffective(proxy) {
   proxy = (proxy === 'DVY' || proxy === 'SDY' || proxy === 'VIG') ? proxy : 'actual';
   PROXY_ACTIVE = proxy === 'actual' ? null : proxy;
+  var pre = {};
   for (var i = 0; i < TICKERS.length; i++) {
     var t = TICKERS[i];
     STARTS[t] = RAW_STARTS[t];
-    EFF_ADJ[t] = DATA[t].adj;
+    pre[t] = DATA[t].adj;
   }
   if (PROXY_ACTIVE) {
     var p = PROXY_ACTIVE, gP = RAW_STARTS[p], gS = SCHD_ACTUAL_START;
@@ -1029,9 +1345,20 @@ function rebuildEffective(proxy) {
     var arr = new Array(nProxy + sadj.length);
     for (var k = 0; k < nProxy; k++) arr[k] = base * (padj[k] / pAtJoin);
     for (var j = 0; j < sadj.length; j++) arr[nProxy + j] = sadj[j];
-    EFF_ADJ['SCHD'] = arr;
+    pre['SCHD'] = arr;
     STARTS['SCHD'] = gP;
   }
+  ADJ_PRE = pre;
+  ADJ_TAX = {};
+  for (var i3 = 0; i3 < TICKERS.length; i3++) {
+    var t3 = TICKERS[i3];
+    var srcFor = null;
+    if (t3 === 'SCHD' && PROXY_ACTIVE) {
+      srcFor = (function (px) { return function (g) { return g < SCHD_ACTUAL_START ? px : 'SCHD'; }; })(PROXY_ACTIVE);
+    }
+    ADJ_TAX[t3] = buildTaxAdjustedSeries(t3, pre[t3], STARTS[t3], srcFor);
+  }
+  EFF_ADJ = DIV_TAX_ON ? ADJ_TAX : ADJ_PRE;
   ALL_COMMON_START = 0;
   for (var i2 = 0; i2 < TICKERS.length; i2++) {
     if (STARTS[TICKERS[i2]] > ALL_COMMON_START) ALL_COMMON_START = STARTS[TICKERS[i2]];
@@ -1716,6 +2043,7 @@ var DIV_CAGR = {};
    · 양도차익: 매도액 × (1 − 그 시점 원가비율). 연 기본공제 후 22%, 매도분만큼 원금 차감. */
 function fireSimulate(p) {
   var K = p.allocs.length;
+  var yrRets = p.yearRets || null; /* optional: per-year total return sequence (Monte Carlo) */
   var Vk = new Array(K), yk = new Array(K), divOnly = new Array(K), divCur = new Array(K);
   var k;
   for (k = 0; k < K; k++) {
@@ -1732,6 +2060,7 @@ function fireSimulate(p) {
   var cumTaxPrem = 0, cumNet = 0, cumCap = 0, cumDivTax = 0, cumHealth = 0, cumDivCash = 0, cumRefund = 0, cumPension = 0;
   var firstNet = null, shortfallYear = 0, depletedYear = 0, capYear = 0, maxYield = 0, yieldWarnYear = 0;
   for (var t = 1; t <= p.years; t++) {
+    var retT = yrRets ? (yrRets[t - 1] != null && isFinite(yrRets[t - 1]) ? yrRets[t - 1] : p.ret) : p.ret;
     var startV = V;
     var costRatio = startV > 0 ? B / startV : 0;
     var D = 0, Dmodel = 0, S = 0, capped = false, divAssetV = 0;
@@ -1781,10 +2110,10 @@ function fireSimulate(p) {
     /* 자산 성장 + 원금(주가) 변동 */
     for (k = 0; k < K; k++) {
       if (divOnly[k]) {
-        Vk[k] = Math.max(0, Vk[k] * (1 + p.ret - yk[k]));
+        Vk[k] = Math.max(0, Vk[k] * (1 + retT - yk[k]));
         divCur[k] = divCur[k] * (1 + (p.dgr || 0));
       } else {
-        Vk[k] = Math.max(0, Vk[k] * (1 - p.swr)) * (1 + p.ret);
+        Vk[k] = Math.max(0, Vk[k] * (1 - p.swr)) * (1 + retT);
       }
     }
     V = 0;
@@ -1799,7 +2128,7 @@ function fireSimulate(p) {
     cumCap += capTax; cumDivTax += divTax; cumHealth += healthAnnual; cumTaxPrem += capTax + divTax + healthAnnual;
     cumNet += netLiving; cumDivCash += D; cumRefund += refund; cumPension += pension;
     rows.push({
-      year: t, startV: startV, div: D, divModel: Dmodel, divReal: D / defl, sale: S, grossWithdraw: D + S,
+      year: t, startV: startV, ret: retT, div: D, divModel: Dmodel, divReal: D / defl, sale: S, grossWithdraw: D + S,
       capTax: capTax, divTax: divTax, usWithheld: usWithheld, extraDom: extraDom, healthAnnual: healthAnnual, health: health,
       refund: refund, pension: pension, housing: housing, netFin: netFin, netLiving: netLiving, target: target,
       defl: defl, endV: V, endVReal: V / defl, costRatioEnd: V > 0 ? B / V : 0,
@@ -1825,6 +2154,347 @@ function fireSimulate(p) {
     capYear: capYear, maxImpliedYield: maxYield, yieldWarnYear: yieldWarnYear,
     first: rows[0], last: last
   };
+}
+
+/* ===================== MONTE CARLO (seeded, pure — no DOM) ===================== */
+function mulberry32(a) {
+  a = a >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function normRand(rng) {
+  var u = 0, v = 0;
+  while (u === 0) u = rng();
+  while (v === 0) v = rng();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+/* Historical monthly return distribution of a portfolio (KRW, FX-exposed, annual rebalance, full common history). */
+function portfolioHistory(allocs) {
+  if (!allocs || !allocs.length) return null;
+  var cs = commonStart(allocs);
+  if (!(cs < END_G)) return null;
+  var vals = sim(allocs, cs, END_G, true, 'lump', 1, FX).vals;
+  var n = vals.length - 1;
+  if (n < 12) return null;
+  var rets = new Array(n), i;
+  for (i = 0; i < n; i++) rets[i] = vals[i + 1] / vals[i] - 1;
+  var sum = 0, sum2 = 0;
+  for (i = 0; i < n; i++) { sum += rets[i]; sum2 += rets[i] * rets[i]; }
+  var mean = sum / n;
+  var varr = (sum2 - n * mean * mean) / (n - 1);
+  var volA = Math.sqrt(Math.max(0, varr)) * Math.sqrt(12);
+  var cagr = Math.pow(vals[vals.length - 1] / vals[0], 12 / n) - 1;
+  /* Peak-to-trough crash episodes of depth −20% ~ −45% (up to 24 months): real blocks for the crash button */
+  var episodes = [];
+  var peak = vals[0], peakIdx = 0, inEp = false, troughIdx = 0, troughVal = vals[0];
+  function closeEp() {
+    var depth = 1 - troughVal / vals[peakIdx];
+    if (depth >= 0.20 && depth <= 0.45 && (troughIdx - peakIdx) >= 3 && (troughIdx - peakIdx) <= 24) {
+      var blk = [];
+      for (var k = peakIdx; k < troughIdx; k++) blk.push(rets[k]);
+      episodes.push({ startYm: ymStr(cs + peakIdx), depth: depth, months: blk.length, rets: blk });
+    }
+    inEp = false;
+  }
+  for (i = 1; i < vals.length; i++) {
+    if (vals[i] >= peak) {
+      if (inEp) closeEp();
+      peak = vals[i]; peakIdx = i;
+    } else {
+      if (!inEp && vals[i] / peak - 1 <= -0.05) { inEp = true; troughVal = vals[i]; troughIdx = i; }
+      if (inEp && vals[i] < troughVal) { troughVal = vals[i]; troughIdx = i; }
+    }
+  }
+  if (inEp) closeEp();
+  return { rets: rets, nMonths: n, meanMonthly: mean, volAnnual: volA, cagr: cagr, cs: cs, startYm: ymStr(cs), endYm: ymStr(END_G), episodes: episodes };
+}
+
+function mcGenMonths(rng, hist, dist, retAnnual, totalMonths) {
+  var out = new Array(totalMonths), m = 0, i;
+  if (dist === 'bootstrap' && hist && hist.rets && hist.rets.length >= 12) {
+    var rets = hist.rets, n = rets.length, block = 12;
+    var maxStart = Math.max(0, n - block);
+    while (m < totalMonths) {
+      var st = maxStart > 0 ? Math.floor(rng() * (maxStart + 1)) : 0;
+      for (var b = 0; b < block && m < totalMonths; b++, m++) out[m] = rets[st + b];
+    }
+  } else {
+    var sigA = Math.max(0.001, (hist && hist.volAnnual) || 0.15);
+    var sigM = sigA / Math.sqrt(12);
+    var muLog = Math.log(1 + retAnnual) / 12 - 0.5 * sigM * sigM;
+    for (i = 0; i < totalMonths; i++) out[i] = Math.exp(muLog + sigM * normRand(rng)) - 1;
+  }
+  return out;
+}
+
+/* Accumulate monthly contributions over `months` months using tab-1 style schedule (init at month 0;
+   monthly from month 1 for 'both', from month 0 for 'dca'), annual inflation step-up. */
+function mcAccumulate(monthRets, startIdx, months, contrib) {
+  var v = 0, invested = 0;
+  var init = contrib.init || 0, mon = contrib.monthly || 0, stp = contrib.step || 0;
+  var monFrom = contrib.mode === 'both' ? 1 : 0;
+  var path = [];
+  for (var m = 0; m < months; m++) {
+    if (m === 0 && init > 0) { v += init; invested += init; }
+    if (mon > 0 && m >= monFrom) {
+      var c = mon * Math.pow(1 + stp, Math.floor(m / 12));
+      v += c; invested += c;
+    }
+    v *= (1 + (monthRets[startIdx + m] || 0));
+    if ((m + 1) % 12 === 0) path.push(v);
+  }
+  return { v: v, invested: invested, path: path };
+}
+
+function mcHorizon(ctx) {
+  var A = ctx.mode === 'fire' ? 0 : (ctx.mode === 'accum' ? ctx.years : ctx.accumYears);
+  var R = ctx.mode === 'accum' ? 0 : ctx.years;
+  return A + R;
+}
+
+/* One simulated path: optional accumulation years, then deterministic-rule FIRE withdrawals driven by random year returns. */
+function mcTrial(monthRets, ctx) {
+  var A = ctx.mode === 'fire' ? 0 : (ctx.mode === 'accum' ? ctx.years : ctx.accumYears);
+  var R = ctx.mode === 'accum' ? 0 : ctx.years;
+  var path = [];
+  var survived = true, depletedYear = 0, finalV = 0, invested = 0, acc = null;
+  if (A > 0) {
+    acc = mcAccumulate(monthRets, 0, A * 12, ctx.contrib);
+    var start0 = (ctx.contrib.mode === 'lump' || ctx.contrib.mode === 'both') ? (ctx.contrib.init || 0) : 0;
+    path.push(start0);
+    for (var i = 0; i < acc.path.length; i++) path.push(acc.path[i]);
+  }
+  if (R > 0) {
+    var startV, gainRatio;
+    if (A > 0) {
+      startV = acc.v; invested = acc.invested;
+      gainRatio = startV > 0 ? Math.max(0, Math.min(1, (startV - invested) / startV)) : 0;
+    } else {
+      startV = ctx.pBase.start;
+      gainRatio = Math.max(0, Math.min(1, ctx.pBase.gainRatio || 0));
+    }
+    if (path.length === 0) path.push(startV);
+    var yr = new Array(R);
+    for (var y = 0; y < R; y++) {
+      var f = 1;
+      for (var m = 0; m < 12; m++) f *= 1 + (monthRets[A * 12 + y * 12 + m] || 0);
+      yr[y] = f - 1;
+    }
+    var q = {};
+    for (var k in ctx.pBase) q[k] = ctx.pBase[k];
+    q.start = startV; q.gainRatio = gainRatio; q.years = R; q.yearRets = yr;
+    var simR = fireSimulate(q);
+    for (var j = 0; j < simR.rows.length; j++) path.push(simR.rows[j].endV);
+    survived = !simR.depletedYear;
+    depletedYear = simR.depletedYear;
+    finalV = simR.endNominal;
+  } else {
+    finalV = acc.v; invested = acc.invested;
+    survived = finalV >= invested;
+  }
+  var peak = 0, maxDD = 0, bottomYear = 0, bottomVal = path[0] || 0;
+  for (var t = 0; t < path.length; t++) {
+    var val = path[t];
+    if (val > peak) peak = val;
+    if (peak > 0) {
+      var dd = val / peak - 1;
+      if (dd < maxDD) { maxDD = dd; bottomYear = t; bottomVal = val; }
+    }
+  }
+  return { path: path, survived: survived, depletedYear: depletedYear, finalV: finalV, invested: invested, maxDD: maxDD, bottomYear: bottomYear, bottomVal: bottomVal };
+}
+
+function mcDeterministic(ctx) {
+  var H = mcHorizon(ctx), mrs = new Array(H * 12);
+  var rm = Math.pow(1 + ctx.retAnnual, 1 / 12) - 1;
+  for (var i = 0; i < mrs.length; i++) mrs[i] = rm;
+  return mcTrial(mrs, ctx);
+}
+
+function mcRun(ctx) {
+  var rng = mulberry32(ctx.seed);
+  var H = mcHorizon(ctx);
+  var totalMonths = H * 12;
+  var nTrials = ctx.nTrials || 1000;
+  var i, y;
+  var finals = new Array(nTrials), survives = 0;
+  var sample = new Array(H + 1);
+  for (y = 0; y <= H; y++) sample[y] = new Array(nTrials);
+  var pickRng = mulberry32((ctx.seed ^ 0x9E3779B9) >>> 0);
+  var pickIdx = Math.floor(pickRng() * nTrials);
+  var paths = new Array(nTrials);
+  for (i = 0; i < nTrials; i++) {
+    var mr = mcGenMonths(rng, ctx.hist, ctx.dist, ctx.retAnnual, totalMonths);
+    var tr = mcTrial(mr, ctx);
+    paths[i] = tr.path;
+    finals[i] = tr.finalV;
+    if (tr.survived) survives++;
+    for (y = 0; y <= H; y++) sample[y][i] = tr.path[y] != null ? tr.path[y] : 0;
+  }
+  var p10 = [], p25 = [], p50 = [], p75 = [], p90 = [];
+  for (y = 0; y <= H; y++) {
+    var arr = sample[y].slice().sort(function (a, b) { return a - b; });
+    p10.push(quantileSorted(arr, 0.10));
+    p25.push(quantileSorted(arr, 0.25));
+    p50.push(quantileSorted(arr, 0.50));
+    p75.push(quantileSorted(arr, 0.75));
+    p90.push(quantileSorted(arr, 0.90));
+  }
+  finals.sort(function (a, b) { return a - b; });
+  var det = mcDeterministic(ctx);
+  return {
+    mode: ctx.mode, dist: ctx.dist, seed: ctx.seed, nTrials: nTrials,
+    years: ctx.years, accumYears: ctx.mode === 'accum' ? ctx.years : ctx.accumYears,
+    retireYears: ctx.mode === 'accum' ? 0 : ctx.years, H: H,
+    retAnnual: ctx.retAnnual, volAnnual: ctx.hist ? ctx.hist.volAnnual : null,
+    histStartYm: ctx.hist ? ctx.hist.startYm : null, histMonths: ctx.hist ? ctx.hist.nMonths : 0, histCagr: ctx.hist ? ctx.hist.cagr : null,
+    p10: p10, p25: p25, p50: p50, p75: p75, p90: p90,
+    detPath: det.path, randPath: paths[pickIdx],
+    survivePct: survives / nTrials, surviveCount: survives,
+    p10Final: quantileSorted(finals, 0.10), p50Final: quantileSorted(finals, 0.50), p90Final: quantileSorted(finals, 0.90),
+    crash: null
+  };
+}
+
+/* One random/synthetic crash path: a −20% ~ −45% drawdown block inside the first 1~5 years. */
+function mcCrash(ctx, seed) {
+  var rng = mulberry32(seed);
+  var H = mcHorizon(ctx), totalMonths = H * 12;
+  if (totalMonths < 24) return null;
+  var mr = mcGenMonths(rng, ctx.hist, ctx.dist, ctx.retAnnual, totalMonths);
+  var cMin = 6, cMax = Math.min(59, totalMonths - 12);
+  if (cMax < cMin) { cMin = 0; cMax = Math.max(0, totalMonths - 12); }
+  var c = cMin + Math.floor(rng() * Math.max(1, cMax - cMin + 1));
+  var D = 0.20 + rng() * 0.25;
+  var dur = 6 + Math.floor(rng() * 13);
+  if (c + dur > totalMonths) dur = Math.max(3, totalMonths - c);
+  var usedReal = false, realLabel = '';
+  var hist = ctx.hist;
+  if (hist && hist.episodes && hist.episodes.length && rng() < 0.5) {
+    var ep = hist.episodes[Math.floor(rng() * hist.episodes.length)];
+    var L = Math.min(ep.rets.length, totalMonths - c);
+    for (var j = 0; j < L; j++) mr[c + j] = ep.rets[j];
+    usedReal = true; realLabel = ep.startYm + ' 실측 ' + Math.round(ep.depth * 100) + '%'; D = ep.depth; dur = L;
+  } else {
+    var zs = [], sumz = 0, i;
+    for (i = 0; i < dur; i++) { var z = normRand(rng) * 0.055; zs.push(z); sumz += z; }
+    var targetLog = Math.log(1 - D);
+    var base = (targetLog - sumz) / dur;
+    for (i = 0; i < dur; i++) {
+      var r = Math.exp(base + zs[i]) - 1;
+      if (r < -0.32) r = -0.32; if (r > 0.20) r = 0.20;
+      mr[c + i] = r;
+    }
+  }
+  var tr = mcTrial(mr, ctx);
+  return {
+    path: tr.path, survived: tr.survived, depletedYear: tr.depletedYear, finalV: tr.finalV,
+    maxDD: tr.maxDD, bottomYear: tr.bottomYear, bottomVal: tr.bottomVal,
+    startMonth: c, startYear: Math.floor(c / 12) + 1, depth: D, dur: dur, usedReal: usedReal, realLabel: realLabel, seed: seed
+  };
+}
+
+/* ===================== SEOUL APARTMENT LEVERAGE VS ETF (pure, KRW) ===================== */
+var KB_GROWTH = (function () {
+  var out = { long: 0.055, recent: 0.046, longRange: '1986-01~2026-12', recentRange: '2012-01~2026-12' };
+  if (!APT_BENCH || !APT_BENCH.dates || !APT_BENCH.values) return out;
+  function cg(a, b) {
+    var i0 = APT_BENCH.dates.indexOf(a), i1 = APT_BENCH.dates.indexOf(b);
+    if (i0 < 0 || i1 < 0 || i1 <= i0) return null;
+    return Math.pow(APT_BENCH.values[i1] / APT_BENCH.values[i0], 12 / (i1 - i0)) - 1;
+  }
+  var l = cg('1986-01', '2026-12'), r = cg('2012-01', '2026-12');
+  if (l != null) out.long = l;
+  if (r != null) out.recent = r;
+  return out;
+})();
+
+/* o = { price, mode:'mortgage'|'jeonse', ltv%, rate%, termYears, jeonseRatio%, acqPct%, firstHome,
+         holdingPct%, rentMonthly, rentalIncomeMonthly, apprec, etfRet, years, inflation,
+         houseTax:'exempt'|'general', sellPct% }
+   Returns monthly-simulated yearly snapshots (KRW) for 0..max(30, years). */
+function aptCalc(o) {
+  var maxYears = Math.max(30, o.years || 15);
+  var price = o.price, g = o.apprec, infl = o.inflation, etfRet = o.etfRet;
+  var rm = o.rate / 100 / 12;
+  var acqCost = price * o.acqPct / 100;
+  if (o.firstHome) acqCost = Math.max(0, acqCost - 3000000);
+  var L0 = 0, M = 0, nPay = 0, D = 0;
+  if (o.mode === 'mortgage') {
+    L0 = price * o.ltv / 100;
+    nPay = Math.round((o.termYears || 30) * 12);
+    M = (L0 > 0 && rm > 0 && nPay > 0) ? L0 * rm / (1 - Math.pow(1 + rm, -nPay)) : (nPay > 0 ? L0 / nPay : 0);
+  } else {
+    D = price * o.jeonseRatio / 100;
+    L0 = D;
+  }
+  var E0 = (price - L0) + acqCost;
+  function loanAt(month) {
+    if (o.mode === 'mortgage') {
+      if (month >= nPay) return 0;
+      var bal = rm > 0 ? L0 * Math.pow(1 + rm, month) - M * (Math.pow(1 + rm, month) - 1) / rm : L0 - M * month;
+      return Math.max(0, bal);
+    }
+    return D;
+  }
+  function debtServiceAt(month) {
+    if (o.mode === 'mortgage') return month <= nPay ? M : 0;
+    return D * rm;
+  }
+  var rEtfM = Math.pow(1 + etfRet, 1 / 12) - 1;
+  var V = E0, invested = E0;
+  var snaps = [];
+  function snapshot(t) {
+    var P = price * Math.pow(1 + g, t);
+    var loan = loanAt(t * 12);
+    var sell = P * (o.sellPct || 0.5) / 100;
+    var hTax = 0;
+    if (o.houseTax === 'exempt') {
+      if (P > 1.2e9) {
+        var ratio = P > 0 ? Math.max(0, P - price) / P : 0;
+        hTax = 0.22 * Math.max(0, (P - 1.2e9) * ratio - 2500000);
+      }
+    } else {
+      hTax = 0.22 * Math.max(0, P - price - acqCost - 2500000);
+    }
+    var aptNet = P - loan - sell - hTax;
+    var eTax = 0.22 * Math.max(0, V - invested - 2500000);
+    snaps.push({ t: t, housePrice: P, loanBal: loan, aptNet: aptNet, etfGross: V, etfTax: eTax, etfNet: V - eTax, houseTax: hTax, sellCost: sell, invested: invested });
+  }
+  snapshot(0);
+  var totalMonths = maxYears * 12;
+  for (var m = 1; m <= totalMonths; m++) {
+    V = V * (1 + rEtfM);
+    var Pmonth = price * Math.pow(1 + g, (m - 0.5) / 12);
+    var holdM = (o.holdingPct / 100) * Pmonth / 12;
+    var ds = debtServiceAt(m);
+    var growth = Math.pow(1 + infl, (m - 1) / 12);
+    var rentM = (o.rentMonthly || 0) * growth;
+    var rentalM = (o.rentalIncomeMonthly || 0) * growth;
+    var benefit = (o.mode === 'mortgage') ? rentM : rentalM;
+    var outlay = ds + holdM - benefit;
+    V += outlay;
+    if (V < 0) V = 0;
+    invested += outlay;
+    if (m % 12 === 0) snapshot(m / 12);
+  }
+  var cross = null;
+  for (var s = 1; s < snaps.length; s++) {
+    var a0 = snaps[s - 1].aptNet - snaps[s - 1].etfNet, a1 = snaps[s].aptNet - snaps[s].etfNet;
+    if (a0 === 0) { cross = { year: snaps[s - 1].t, from: a1 >= 0 ? 'etf' : 'apt', to: a1 >= 0 ? 'apt' : 'etf', exactYear: snaps[s - 1].t }; break; }
+    if ((a0 < 0 && a1 >= 0) || (a0 > 0 && a1 <= 0)) {
+      var frac = Math.abs(a0) / (Math.abs(a0) + Math.abs(a1) + 1e-9);
+      var yr = snaps[s - 1].t + frac;
+      cross = { year: yr, from: a0 < 0 ? 'etf' : 'apt', to: a1 < 0 ? 'etf' : 'apt', exactYear: Math.round(yr) };
+      break;
+    }
+  }
+  return { snaps: snaps, cross: cross, E0: E0, L0: L0, acqCost: acqCost, M: M, D: D, maxYears: maxYears };
 }
 /* ===================== CORE END ===================== */
 
@@ -1961,7 +2631,13 @@ var state = {
   fireStart: null, fireGain: null, fireYears: 30, fireRet: 7.0, fireRetSrc: 'custom',
   fireDgr: 5.0, fireDgrSrc: 'custom', firePersons: 1, fireCapTaxOn: true,
   fireMarg: 0.165, fireRefund: 0, fireHealthOn: true, fireDepOn: false, fireProp: 0,
-  fireHousing: 0, firePensionFrom: 15, firePension: 0
+  fireHousing: 0, firePensionFrom: 15, firePension: 0,
+  divTaxOn: false, riskShare: 50,
+  mcMode: 'fire', mcDist: 'bootstrap', mcSeed: 20270102, mcAccumYears: 10,
+  aptPriceEok: 8, aptMode: 'mortgage', aptLtv: 60, aptRate: 4.2, aptTerm: 30, aptJeonseRatio: 60,
+  aptAcqPct: 2.5, aptFirstHome: false, aptHoldingPct: 0.4, aptRentMan: 150, aptRentIncomeMan: 0,
+  aptApprecMode: 'long', aptApprecCustom: 5.0, aptHouseTax: 'exempt',
+  etfRetMode: 'cagr', etfRet: 8.0, aptYears: 15
 };
 
 var CATS = [
@@ -2075,6 +2751,54 @@ function loadState() {
   if (isFinite(fpf)) state.firePensionFrom = Math.min(40, Math.max(1, fpf));
   var fpe = parseFloat(lsGet('firePension'));
   if (isFinite(fpe)) state.firePension = Math.max(0, fpe);
+  /* v4: dividend tax, risk scrub, Monte Carlo, real estate */
+  var dt = lsGet('divTax');
+  if (dt === '0' || dt === '1') state.divTaxOn = dt === '1';
+  var rs = parseFloat(lsGet('riskShare'));
+  if (isFinite(rs)) state.riskShare = Math.min(100, Math.max(0, Math.round(rs / 5) * 5));
+  var mcm = lsGet('mcMode');
+  if (mcm === 'fire' || mcm === 'both' || mcm === 'accum') state.mcMode = mcm;
+  var mcd = lsGet('mcDist');
+  if (mcd === 'conservative' || mcd === 'bootstrap') state.mcDist = mcd;
+  var mcs = parseInt(lsGet('mcSeed'), 10);
+  if (isFinite(mcs)) state.mcSeed = mcs;
+  var mca = parseInt(lsGet('mcAccumYears'), 10);
+  if (isFinite(mca)) state.mcAccumYears = Math.min(30, Math.max(1, mca));
+  var ap = parseFloat(lsGet('aptPriceEok'));
+  if (isFinite(ap)) state.aptPriceEok = Math.min(25, Math.max(3, ap));
+  var am = lsGet('aptMode');
+  if (am === 'mortgage' || am === 'jeonse') state.aptMode = am;
+  var al = parseFloat(lsGet('aptLtv'));
+  if (isFinite(al)) state.aptLtv = Math.min(70, Math.max(0, al));
+  var ar = parseFloat(lsGet('aptRate'));
+  if (isFinite(ar)) state.aptRate = Math.min(15, Math.max(0, ar));
+  var at = parseInt(lsGet('aptTerm'), 10);
+  if (at === 20 || at === 30 || at === 40) state.aptTerm = at;
+  var aj = parseFloat(lsGet('aptJeonseRatio'));
+  if (isFinite(aj)) state.aptJeonseRatio = Math.min(80, Math.max(30, aj));
+  var aaq = parseFloat(lsGet('aptAcqPct'));
+  if (isFinite(aaq)) state.aptAcqPct = Math.min(10, Math.max(0, aaq));
+  var afh = lsGet('aptFirstHome');
+  if (afh === '0' || afh === '1') state.aptFirstHome = afh === '1';
+  var ahp = parseFloat(lsGet('aptHoldingPct'));
+  if (isFinite(ahp)) state.aptHoldingPct = Math.min(5, Math.max(0, ahp));
+  var arm = parseFloat(lsGet('aptRentMan'));
+  if (isFinite(arm)) state.aptRentMan = Math.max(0, arm);
+  var ari = parseFloat(lsGet('aptRentIncomeMan'));
+  if (isFinite(ari)) state.aptRentIncomeMan = Math.max(0, ari);
+  var aam = lsGet('aptApprecMode');
+  if (aam === 'long' || aam === 'recent' || aam === 'custom') state.aptApprecMode = aam;
+  var aac = parseFloat(lsGet('aptApprecCustom'));
+  if (isFinite(aac)) state.aptApprecCustom = Math.min(10, Math.max(0, aac));
+  var aht = lsGet('aptHouseTax');
+  if (aht === 'exempt' || aht === 'general') state.aptHouseTax = aht;
+  var erm = lsGet('etfRetMode');
+  if (erm === 'cagr' || erm === '8' || erm === 'custom') state.etfRetMode = erm;
+  var er = parseFloat(lsGet('etfRet'));
+  if (isFinite(er)) state.etfRet = Math.min(16, Math.max(3, er));
+  var ay = parseInt(lsGet('aptYears'), 10);
+  if (isFinite(ay)) state.aptYears = Math.min(30, Math.max(5, ay));
+  DIV_TAX_ON = !!state.divTaxOn;
 }
 
 /* ---------- period helper ---------- */
@@ -2320,6 +3044,8 @@ function syncToggles() {
   var monthlyMode = state.mode === 'dca' || state.mode === 'both';
   $id('realSw').setAttribute('aria-checked', state.realView ? 'true' : 'false');
   $id('gainTaxSw').setAttribute('aria-checked', state.gainsTax ? 'true' : 'false');
+  var dts = $id('divTaxSw');
+  if (dts) dts.setAttribute('aria-checked', state.divTaxOn ? 'true' : 'false');
   var dsw = $id('dcaStepSw');
   dsw.disabled = !monthlyMode;
   dsw.setAttribute('aria-checked', (monthlyMode && state.dcaStepOn) ? 'true' : 'false');
@@ -2346,6 +3072,19 @@ function updateProxyText() {
 }
 
 /* ---------- render: hero ---------- */
+var lastDivCmp = null;
+function withAdjSeries(map, fn) {
+  var saved = EFF_ADJ; EFF_ADJ = map;
+  try { return fn(); } finally { EFF_ADJ = saved; }
+}
+function computeDivTaxCmp(allocs, s, e, mainAmt, fxArg, monthly, stepRate) {
+  if (!ADJ_PRE || !ADJ_TAX || !allocs || !allocs.length) return null;
+  try {
+    var pre = withAdjSeries(ADJ_PRE, function () { return analyze(allocs, s, e, state.rebal, state.mode, mainAmt, fxArg, monthly, stepRate); });
+    var post = withAdjSeries(ADJ_TAX, function () { return analyze(allocs, s, e, state.rebal, state.mode, mainAmt, fxArg, monthly, stepRate); });
+    return { pre: pre, post: post };
+  } catch (err) { return null; }
+}
 function renderHero(res, s, e) {
   var krw = curMode() === 'krw';
   var fx = fxSummary(s, e);
@@ -2356,7 +3095,7 @@ function renderHero(res, s, e) {
   $id('hSub').textContent = (krw && fx)
     ? ('실제 월별 USD/KRW 반영 · 시작 ' + commas(Math.round(fx.f0)) + '원 → 종료 ' + commas(Math.round(fx.f1)) + '원 (' + (fx.chg >= 0 ? '환차익 ' : '환차손 ') + pctSigned(fx.chg, 1) + ')')
     : '달러 기준 (환헤지 근사 · 환율 변동 제외)';
-  $id('hChip').textContent = modeLabel() + ' · ' + (krw ? '원화 환노출' : '달러 기준') + ' · ' + ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (state.rebal ? '연 리밸런싱' : '매수 후 보유');
+  $id('hChip').textContent = modeLabel() + ' · ' + (krw ? '원화 환노출' : '달러 기준') + ' · ' + ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (state.rebal ? '연 리밸런싱' : '매수 후 보유') + ' · ' + (state.divTaxOn ? '세후 배당(15%)' : '세전 배당');
   $id('hInv').textContent = fmtMoney(res.invested, true);
   $id('hRet').textContent = pctSigned(res.totalRet, 1);
   $id('hCagr').textContent = pct(res.cagr, 2);
@@ -2384,10 +3123,22 @@ function renderHero(res, s, e) {
     if (state.realView) txTxt += '<br><span>세후 실질 ' + fmtMoney(realValue(ti.afterTax, yrs, state.inflation)) + ' (오늘 구매력)</span>';
     taxEl.innerHTML = txTxt;
   } else { taxEl.hidden = true; taxEl.innerHTML = ''; }
+  var dEl = $id('hDivTax');
+  if (dEl) {
+    if (lastDivCmp) {
+      var pre = lastDivCmp.pre, post = lastDivCmp.post;
+      var diffFinal = post.finalVal - pre.finalVal;
+      var diffCagr = post.cagr - pre.cagr;
+      dEl.hidden = false;
+      dEl.innerHTML = (state.divTaxOn ? '<b>세후 배당(15% 차감) 적용 중</b> · ' : '배당세 15% 차감 시(세후) ') +
+        '최종 <b>' + fmtMoney(post.finalVal) + '</b> <span>세전 ' + fmtMoney(pre.finalVal) + ' 대비 ' + (diffFinal >= 0 ? '+' : '') + fmtMoney(diffFinal) + ' (' + pctSigned(pre.finalVal ? diffFinal / pre.finalVal : 0, 1) + ')</span>' +
+        '<br><span>CAGR ' + pct(post.cagr, 2) + ' vs 세전 ' + pct(pre.cagr, 2) + ' (' + (diffCagr >= 0 ? '+' : '') + commas(diffCagr * 100, 2) + '%p) · 매월 배당수익률 × 15%를 재투자 수익에서 차감하는 근사</span>';
+    } else { dEl.hidden = true; dEl.innerHTML = ''; }
+  }
   $id('hNote').textContent = flowNote +
     '샤프 = (연평균 수익률 − 무위험 4%) ÷ 연변동성. ' +
     (krw ? '원화 환노출 기준: 매월 실제 USD/KRW 환율로 환산·평가.' : '달러 기준: 환율 변동 제외(환헤지 근사).') +
-    ' 평가금액은 배당 재투자 Total Return 기준.' +
+    ' 평가금액은 배당 재투자 Total Return 기준(' + (state.divTaxOn ? '배당세 15% 차감 세후' : '세전 Yahoo adjclose') + ').' +
     ((state.realView || state.gainsTax) ? ' 실질 가치 = 명목 ÷ (1+인플레이션)^(' + yrs.toFixed(1) + '년). 양도세는 최종 평가액 기준 일시 전량 매도 가정 근사치이며 ISA/연금저축 과세이연·분할매도(연 250만 원 반복공제) 시 세금이 크게 줄어듭니다.' : '');
 }
 
@@ -2529,6 +3280,13 @@ function renderAptCompare(res, aptRes, s, e, amount, fxArg, monthly, step) {
 }
 
 /* ---------- render: return-risk curve ---------- */
+var riskSelCtl = null;
+function riskSetShare(sh, fromUser) {
+  sh = Math.max(0, Math.min(100, Math.round(sh / 5) * 5));
+  if (fromUser) lsSet('riskShare', sh);
+  state.riskShare = sh;
+  if (riskSelCtl) riskSelCtl.update(sh);
+}
 function renderRisk(curve) {
   var box = $id('riskSvg');
   var tip = $id('riskTip');
@@ -2541,6 +3299,8 @@ function renderRisk(curve) {
     $id('riskPairNote').textContent = '';
     tbl.innerHTML = '';
     tip.style.opacity = '0';
+    if (riskSelCtl) riskSelCtl = null;
+    var rsw = $id('riskScrubWrap'); if (rsw) rsw.hidden = true;
     return;
   }
   var A = curve.A, B = curve.B;
@@ -2572,6 +3332,39 @@ function renderRisk(curve) {
   var X = function (v) { return mL + (v - ax.lo) / (ax.hi - ax.lo) * iw; };
   var Y = function (v) { return mT + ih - (v - ay.lo) / (ay.hi - ay.lo) * ih; };
   var p = [];
+  /* ---- weight scrub bar: interpolate along the A:B curve (5% steps) ---- */
+  function riskInterp(sh) {
+    var g = Math.max(0, Math.min(1, sh / 100));
+    var t = g * 10;
+    var idx = Math.floor(t + 1e-9);
+    var frac = t - idx;
+    if (idx >= 10) { idx = 10; frac = 0; }
+    var q0 = curve.points[idx], q1 = curve.points[Math.min(10, idx + 1)];
+    var mix = function (a, b) { return a + (b - a) * frac; };
+    var s0 = q0.sharpe == null ? 0 : q0.sharpe, s1 = q1.sharpe == null ? s0 : q1.sharpe;
+    return { xp: mix(q0.x, q1.x) * 100, yp: mix(q0.y, q1.y) * 100, mdd: mix(q0.mdd, q1.mdd), sharpe: mix(s0, s1) };
+  }
+  function riskMarkerUpdate(sh) {
+    var ip = riskInterp(sh);
+    var cx = X(ip.xp), cy = Y(ip.yp);
+    var xh = box.querySelector('#riskXh'), dot = box.querySelector('#riskDot'), lab = box.querySelector('#riskLab');
+    if (xh) { xh.setAttribute('x1', cx.toFixed(1)); xh.setAttribute('x2', cx.toFixed(1)); }
+    if (dot) { dot.setAttribute('cx', cx.toFixed(1)); dot.setAttribute('cy', cy.toFixed(1)); }
+    if (lab) {
+      var tx = Math.max(mL + 54, Math.min(mL + iw - 54, cx));
+      var ty = cy > mT + 30 ? cy - 13 : cy + 24;
+      lab.setAttribute('x', tx.toFixed(1)); lab.setAttribute('y', ty.toFixed(1));
+      lab.textContent = A + ' ' + Math.round(sh) + '% : ' + B + ' ' + Math.round(100 - sh) + '%';
+    }
+    var ro = $id('riskReadout');
+    if (ro) {
+      ro.innerHTML = '<b>' + A + ' ' + Math.round(sh) + '% : ' + B + ' ' + Math.round(100 - sh) + '%</b> <span class="ro-dim">·</span> CAGR <b>' + pct(ip.yp / 100, 2) + '</b> <span class="ro-dim">·</span> 변동성 <b>' + pct(ip.xp / 100, 2) + '</b> <span class="ro-dim">·</span> 샤프 <b>' + commas(ip.sharpe, 2) + '</b> <span class="ro-dim">·</span> MDD <b>' + pct(ip.mdd, 2) + '</b>';
+    }
+    var sl = $id('riskShare'); if (sl && Number(sl.value) !== sh) sl.value = sh;
+    var la = $id('riskLabA'), lb = $id('riskLabB');
+    if (la) la.innerHTML = A + ' <b>' + Math.round(sh) + '%</b>';
+    if (lb) lb.innerHTML = B + ' <b>' + Math.round(100 - sh) + '%</b>';
+  }
   var decX = ax.step < 1 ? 1 : 0, decY = ay.step < 1 ? 1 : 0;
   ay.ticks.forEach(function (tv) {
     var yy = Y(tv);
@@ -2672,7 +3465,16 @@ function renderRisk(curve) {
     '<span class="lg"><i class="dot-etf"></i>전체 ETF ' + scatter.length + '종 (단일 100%)</span>' +
     (aptPt ? '<span class="lg"><i class="dot-apt"></i>서울APT(아파트 지수) <b style="color:var(--text);font-weight:700">CAGR ' + pct(aptPt.y / 100, 1) + ' · 변동성 ' + pct(aptPt.x / 100, 1) + '</b></span>' : '');
 
+  var msh = Math.max(0, Math.min(100, Math.round(state.riskShare / 5) * 5));
+  var mip = riskInterp(msh);
+  var mcx = X(mip.xp), mcy = Y(mip.yp);
+  p.push('<line id="riskXh" x1="' + mcx.toFixed(1) + '" x2="' + mcx.toFixed(1) + '" y1="' + mT + '" y2="' + (mT + ih) + '" stroke="var(--key)" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity=".55"/>');
+  p.push('<text id="riskLab" x="' + Math.max(mL + 54, Math.min(mL + iw - 54, mcx)).toFixed(1) + '" y="' + (mcy > mT + 30 ? mcy - 13 : mcy + 24).toFixed(1) + '" text-anchor="middle" style="font-size:11px;font-weight:800;fill:var(--key);paint-order:stroke;stroke:var(--card);stroke-width:3px">' + A + ' ' + msh + '% : ' + B + ' ' + (100 - msh) + '%</text>');
+  p.push('<circle id="riskDot" cx="' + mcx.toFixed(1) + '" cy="' + mcy.toFixed(1) + '" r="6.5" fill="var(--key)" stroke="var(--card)" stroke-width="2.5"/>');
   box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" role="img" aria-label="' + A + ' ' + B + ' 비중별 Return Risk Profile 커브와 전체 ETF 분포">' + p.join('') + '</svg>';
+  $id('riskScrubWrap').hidden = false;
+  riskSelCtl = { update: riskMarkerUpdate };
+  riskMarkerUpdate(msh);
   var svg = box.firstChild;
   function showRiskTip(ev) {
     var r = box.getBoundingClientRect();
@@ -2689,6 +3491,7 @@ function renderRisk(curve) {
       if (sc < bs) { bs = sc; best = hits[i]; }
     }
     if (!best) { tip.style.opacity = '0'; return; }
+    if (best.kind === 'curve') riskSetShare(Math.round(best.q.g * 100), false);
     var html;
     if (best.kind === 'me') {
       html = '<b>내 포트폴리오</b><br>CAGR ' + pct(me.y / 100, 1) + ' · 변동성 ' + pct(me.x / 100, 1) +
@@ -2767,40 +3570,59 @@ function renderRoll(roll, s, e) {
     (curStepRate() > 0 ? ' · 월 적립금 매년 +' + state.inflation.toFixed(1) + '% 물가 연동 증액 반영' : '');
   setCap('rollCap', rollCapTxt);
 
-  var w = Math.max(280, Math.floor(box.clientWidth || 340));
-  var H = 164;
-  var mL = 14, mR = 14, mT = 22, mB = 22;
-  var iw = w - mL - mR;
   var q = roll.q;
+  var multOf = function (v) {
+    if (state.rollMetric === 'cum') return 1 + v;
+    if (state.mode === 'lump') return Math.pow(1 + v, roll.years);
+    return null;
+  };
+  /* 1) key number cards on top — 5 cards (2 rows on mobile), big readable type */
+  var tiles = [['최악', q.min], ['하위 25%', q.q1], ['중위값', q.med], ['상위 25%', q.q3], ['최고', q.max]];
+  stats.innerHTML = tiles.map(function (tile) {
+    var mm = multOf(tile[1]);
+    return '<div class="st"><div class="st-l">' + tile[0] + '</div><div class="st-v">' + fmtV(tile[1]) + '</div>' + (mm != null ? '<div class="st-s">×' + mm.toFixed(2) + '</div>' : '') + '</div>';
+  }).join('');
+
+  /* 2) large full-width single-column box plot (height 256, generous labels, no overlap) */
+  var w = Math.max(300, Math.floor(box.clientWidth || 340));
+  var H = 256;
+  var mL = 24, mR = 24, mT = 50, mB = 46;
+  var iw = w - mL - mR;
   var lo = q.min * 100, hi = q.max * 100;
   if (hi - lo < 0.2) { lo -= 0.5; hi += 0.5; }
-  var pad = (hi - lo) * 0.10;
+  var pad = Math.max(0.4, (hi - lo) * 0.10);
   var ax = niceAxis(lo - pad, hi + pad, 4);
   var X = function (v) { return mL + (v - ax.lo) / (ax.hi - ax.lo) * iw; };
   var p = [];
   var dec = ax.step < 1 ? 1 : 0;
+  var yTop = 24, yBot = H - mB;
   ax.ticks.forEach(function (tv) {
     var xx = X(tv);
-    p.push('<line class="grid" x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="20" y2="' + (H - 26) + '"/>');
-    p.push('<text class="ax" x="' + xx.toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + commas(tv, dec) + '%</text>');
+    p.push('<line class="grid" x1="' + xx.toFixed(1) + '" x2="' + xx.toFixed(1) + '" y1="' + yTop + '" y2="' + yBot + '"/>');
+    p.push('<text class="ax" x="' + xx.toFixed(1) + '" y="' + (H - 14) + '" text-anchor="middle" style="font-size:12px;font-weight:600">' + commas(tv, dec) + '%</text>');
   });
-  var yDots = mT + 6;
+  /* all rolling windows as faint dots on a top strip */
+  var yDots = 30, nPts = roll.points.length;
   roll.points.forEach(function (pt, i) {
-    p.push('<circle cx="' + X(pt.v * 100).toFixed(1) + '" cy="' + (yDots + ((i % 3) - 1) * 2.2).toFixed(1) + '" r="1.4" fill="var(--accent)" fill-opacity=".28"/>');
+    var jit = nPts > 1 ? ((i % 3) - 1) * 3.4 : 0;
+    p.push('<circle cx="' + X(pt.v * 100).toFixed(1) + '" cy="' + (yDots + jit).toFixed(1) + '" r="2.1" fill="var(--accent)" fill-opacity=".30"/>');
   });
-  var yBox = mT + 28, boxH = 44, yMid = yBox + boxH / 2;
-  p.push('<line x1="' + X(q.min * 100).toFixed(1) + '" x2="' + X(q.max * 100).toFixed(1) + '" y1="' + yMid + '" y2="' + yMid + '" stroke="var(--quiet)" stroke-width="1.4"/>');
-  p.push('<line x1="' + X(q.min * 100).toFixed(1) + '" x2="' + X(q.min * 100).toFixed(1) + '" y1="' + (yMid - 7) + '" y2="' + (yMid + 7) + '" stroke="var(--quiet)" stroke-width="1.4"/>');
-  p.push('<line x1="' + X(q.max * 100).toFixed(1) + '" x2="' + X(q.max * 100).toFixed(1) + '" y1="' + (yMid - 7) + '" y2="' + (yMid + 7) + '" stroke="var(--quiet)" stroke-width="1.4"/>');
+  var yBox = 98, boxH = 86, yMid = yBox + boxH / 2;
+  var xMin = X(q.min * 100), xMax = X(q.max * 100);
+  p.push('<line x1="' + xMin.toFixed(1) + '" x2="' + xMax.toFixed(1) + '" y1="' + yMid + '" y2="' + yMid + '" stroke="var(--quiet)" stroke-width="2"/>');
+  p.push('<line x1="' + xMin.toFixed(1) + '" x2="' + xMin.toFixed(1) + '" y1="' + (yMid - 13) + '" y2="' + (yMid + 13) + '" stroke="var(--quiet)" stroke-width="2"/>');
+  p.push('<line x1="' + xMax.toFixed(1) + '" x2="' + xMax.toFixed(1) + '" y1="' + (yMid - 13) + '" y2="' + (yMid + 13) + '" stroke="var(--quiet)" stroke-width="2"/>');
   var bx1 = X(q.q1 * 100), bx2 = X(q.q3 * 100);
-  p.push('<rect x="' + bx1.toFixed(1) + '" y="' + yBox + '" width="' + Math.max(3, bx2 - bx1).toFixed(1) + '" height="' + boxH + '" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>');
+  if (bx2 - bx1 < 6) { var midB = (bx1 + bx2) / 2; bx1 = midB - 3; bx2 = midB + 3; }
+  p.push('<rect x="' + bx1.toFixed(1) + '" y="' + yBox + '" width="' + (bx2 - bx1).toFixed(1) + '" height="' + boxH + '" rx="14" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>');
   var mx = X(q.med * 100);
-  p.push('<line x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + yBox + '" y2="' + (yBox + boxH) + '" stroke="var(--accent)" stroke-width="3"/>');
-  var lx = Math.max(50, Math.min(w - 50, mx));
-  p.push('<text x="' + lx.toFixed(1) + '" y="15" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--accent)">중위 ' + fmtV(q.med) + '</text>');
-  if (roll.n > 1) {
-    p.push('<text class="ax" x="' + X(q.min * 100).toFixed(1) + '" y="' + (yBox + boxH + 16) + '" text-anchor="start">최소 ' + fmtV(q.min) + '</text>');
-    p.push('<text class="ax" x="' + X(q.max * 100).toFixed(1) + '" y="' + (yBox + boxH + 16) + '" text-anchor="end">최대 ' + fmtV(q.max) + '</text>');
+  p.push('<line x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="' + (yBox + 4) + '" y2="' + (yBox + boxH - 4) + '" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round"/>');
+  var lx = Math.max(mL + 62, Math.min(w - mL - 62, mx));
+  p.push('<text x="' + lx.toFixed(1) + '" y="72" text-anchor="middle" style="font-size:15px;font-weight:800;fill:var(--accent)">중위 ' + fmtV(q.med) + '</text>');
+  p.push('<line x1="' + mx.toFixed(1) + '" x2="' + mx.toFixed(1) + '" y1="78" y2="' + (yBox - 1) + '" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity=".6"/>');
+  if (xMax - xMin > 96) {
+    p.push('<text class="ax" x="' + xMin.toFixed(1) + '" y="' + (yBox + boxH + 20) + '" text-anchor="start" style="font-size:11.5px;font-weight:600">최악 ' + fmtV(q.min) + '</text>');
+    p.push('<text class="ax" x="' + xMax.toFixed(1) + '" y="' + (yBox + boxH + 20) + '" text-anchor="end" style="font-size:11.5px;font-weight:600">최고 ' + fmtV(q.max) + '</text>');
   }
   box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" role="img" aria-label="롤링 수익률 박스 플롯">' + p.join('') + '</svg>';
 
@@ -2824,23 +3646,13 @@ function renderRoll(roll, s, e) {
   svg.addEventListener('pointerdown', showRollTip);
   svg.addEventListener('pointerleave', function () { tip.style.opacity = '0'; });
 
-  var multOf = function (v) {
-    if (state.rollMetric === 'cum') return 1 + v;
-    if (state.mode === 'lump') return Math.pow(1 + v, roll.years);
-    return null;
-  };
-  var tiles = [['최댓값', q.max], ['상위 25%', q.q3], ['중위값', q.med], ['하위 25%', q.q1], ['최솟값', q.min]];
-  stats.innerHTML = tiles.map(function (tile) {
-    var mm = multOf(tile[1]);
-    return '<div class="st"><div class="st-l">' + tile[0] + '</div><div class="st-v">' + fmtV(tile[1]) + '</div>' + (mm != null ? '<div class="st-s">×' + mm.toFixed(2) + '</div>' : '') + '</div>';
-  }).join('');
   var note = '최고 구간 ' + ymStr(roll.best.s) + '~' + ymStr(roll.best.e) + ' ' + fmtV(roll.best.v) + ' · 최저 구간 ' + ymStr(roll.worst.s) + '~' + ymStr(roll.worst.e) + ' ' + fmtV(roll.worst.v);
   if (state.rollMetric === 'cum') note += ' · ×배수는 투자원금 대비 최종 배수';
   else if (state.mode === 'dca') note += ' · 적립식은 실제 납입 시점별 IRR(연환산)';
   else if (state.mode === 'both') note += ' · 거치+적립은 구간 시작월 거치금 + 다음 달부터 매월 적립 기준의 IRR(연환산)';
   if (curStepRate() > 0) note += ' · 물가 연동 월 납입금 증액 반영';
   if (roll.n === 1) note += ' · 선택 기간 전체가 한 구간이라 분포를 보려면 10년보다 긴 기간을 선택하세요';
-  $id('rollNote').textContent = note;
+  $id('rollNote').textContent = note + ' · 아래 그래프의 점·박스를 탭하면 구간을 보여줍니다.';
 }
 
 /* ---------- render: MDD underwater ---------- */
@@ -3074,6 +3886,8 @@ function renderFireEmpty(msg) {
   $id('fireHealthDetail').textContent = state.fireHealthOn ? '파이어 시작 자산을 설정하면 첫해 건보료를 계산합니다.' : '건강보험료 반영이 꺼져 있습니다.';
   $id('fireDgrWarn').hidden = true;
   $id('fireBasisNote').textContent = FIRE_BASIS;
+  mcCtxLast = null; lastMc = null;
+  if (typeof renderMcEmpty === 'function') renderMcEmpty(msg);
 }
 
 function healthDetailHtml(h, p, row) {
@@ -3454,6 +4268,10 @@ function recomputeFire() {
   renderFireFlow(sim, p);
   renderFireCompare(p);
   renderFireDetail(sim);
+  /* ---- v4: Monte Carlo section (only runs while the FIRE tab is visible) ---- */
+  try { mcCtxLast = buildMcCtx(p); } catch (e) { mcCtxLast = null; }
+  if (activeTab === 'fire') { recomputeMc(); } else { lastMc = null; }
+  updateCtxBars();
 }
 
 /* ---------- render: calendar-year return bars ---------- */
@@ -3758,6 +4576,7 @@ function renderEmpty(subMsg) {
   $id('hNote').textContent = '';
   $id('hReal').hidden = true; $id('hReal').innerHTML = '';
   $id('hTax').hidden = true; $id('hTax').innerHTML = '';
+  var hdt = $id('hDivTax'); if (hdt) { hdt.hidden = true; hdt.innerHTML = ''; }
   $id('realLegend').hidden = true;
   $id('aptLegend').hidden = true;
   $id('aptBlock').hidden = true;
@@ -3827,7 +4646,9 @@ function recompute() {
     renderCorr([], s0, e0, fxArg);
     updateContribNav([], s0, e0, null, amt, stepRate);
     lastCtx = { allocs: null, res: null, s: s0, e: e0, cagrKrw: null, priceCagrKrw: null };
+    lastDivCmp = null;
     recomputeFire();
+    if (typeof recomputeApt === 'function') recomputeApt();
     return;
   }
   var rng = effectiveRange(allocs);
@@ -3846,11 +4667,14 @@ function recompute() {
     renderCorr(allocs, s, e, fxArg);
     updateContribNav(allocs, s, e, null, amt, stepRate);
     lastCtx = { allocs: allocs, res: null, s: s, e: e, cagrKrw: cagrKrw, priceCagrKrw: priceCagrKrw };
+    lastDivCmp = null;
     recomputeFire();
+    if (typeof recomputeApt === 'function') recomputeApt();
     return;
   }
   var mainAmt = amt.main;
   var res = analyze(allocs, s, e, state.rebal, state.mode, mainAmt, fxArg, amt.monthly, stepRate);
+  lastDivCmp = computeDivTaxCmp(allocs, s, e, mainAmt, fxArg, amt.monthly, stepRate);
   renderFxInfo(s, e, res);
   renderHero(res, s, e);
   renderGrowth(res, s, e, mainAmt, fxArg, amt.monthly, stepRate);
@@ -3863,6 +4687,393 @@ function recompute() {
   updateContribNav(allocs, s, e, res, amt, stepRate);
   lastCtx = { allocs: allocs, res: res, s: s, e: e, cagrKrw: cagrKrw, priceCagrKrw: priceCagrKrw };
   recomputeFire();
+  if (typeof recomputeApt === 'function') recomputeApt();
+}
+
+/* ---------- render: Monte Carlo (tab 2) ---------- */
+var lastMc = null;
+var mcCtxLast = null;
+var mcCrashSeq = 0;
+
+function fmtAxisKRW(v) {
+  if (Math.abs(v) < 1e-9) return '0';
+  var a = Math.abs(v);
+  if (a >= 1e8) return trimNum(v / 1e8) + '억';
+  if (a >= 1e4) return trimNum(v / 1e4) + '만';
+  return trimNum(v);
+}
+function mcContribKrw() {
+  var amt = effectiveAmounts();
+  var mult = curMode() === 'krw' ? 1 : (lastCtx ? fxAt(lastCtx.e) : 1);
+  return { init: amt.init * mult, monthly: amt.monthly * mult, step: curStepRate(), mode: state.mode };
+}
+function buildMcCtx(p) {
+  var allocs = lastCtx ? lastCtx.allocs : null;
+  if (!allocs || !allocs.length || !p) return null;
+  var hist = null;
+  try { hist = portfolioHistory(allocs); } catch (e) { hist = null; }
+  if (!hist) return null;
+  return {
+    mode: state.mcMode, years: p.years, accumYears: state.mcAccumYears,
+    contrib: mcContribKrw(), pBase: p, retAnnual: p.ret, dist: state.mcDist,
+    hist: hist, seed: state.mcSeed, nTrials: 1000
+  };
+}
+function refreshMcCtx() {
+  if (!mcCtxLast) return;
+  mcCtxLast.mode = state.mcMode;
+  mcCtxLast.accumYears = state.mcAccumYears;
+  mcCtxLast.dist = state.mcDist;
+  mcCtxLast.seed = state.mcSeed;
+  mcCtxLast.contrib = mcContribKrw();
+}
+function renderMcEmpty(msg) {
+  lastMc = null;
+  var seedEl = $id('mcSeedTxt'); if (seedEl) seedEl.textContent = '—';
+  var capEl = $id('mcCap'); if (capEl) capEl.textContent = '탭 1에서 ETF 비중과 금액을 설정하면 몬테카를로가 실행됩니다.';
+  var st = $id('mcStats'); if (st) st.innerHTML = '';
+  var svg = $id('mcSvg'); if (svg) svg.innerHTML = '<p class="cap" style="padding:16px 0">' + escHtml(msg || '시뮬레이션할 데이터가 없습니다.') + '</p>';
+  var tip = $id('mcTip'); if (tip) tip.style.opacity = '0';
+  var cb = $id('mcCrashBox'); if (cb) cb.hidden = true;
+  var nt = $id('mcNote'); if (nt) nt.textContent = '';
+  var dn = $id('mcDistNote'); if (dn) dn.textContent = '—';
+  var lgc = $id('mcLgCrash'); if (lgc) lgc.hidden = true;
+}
+function recomputeMc() {
+  if (!mcCtxLast) { renderMcEmpty('탭 1에서 포트폴리오를 설정하면 몬테카를로가 실행됩니다.'); return; }
+  var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+  var mc = mcRun(mcCtxLast);
+  mc.ms = ((window.performance && performance.now) ? performance.now() : Date.now()) - t0;
+  lastMc = mc;
+  state.mcSeed = mcCtxLast.seed;
+  lsSet('mcSeed', state.mcSeed);
+  renderMc(mc);
+}
+
+function renderMc(mc) {
+  if (!mc) return;
+  /* ---- sync controls ---- */
+  document.querySelectorAll('#mcModeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.mc === state.mcMode); });
+  document.querySelectorAll('#mcDistSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.dist === state.mcDist); });
+  $id('mcAccumRow').style.display = (state.mcMode === 'both') ? '' : 'none';
+  $id('mcAccumVal').textContent = state.mcAccumYears + '년';
+  $id('mcAccum').value = state.mcAccumYears;
+  $id('mcSeedTxt').textContent = state.mcSeed;
+  var modeTxt = mc.mode === 'fire' ? ('파이어 이후 ' + mc.years + '년 인출')
+    : (mc.mode === 'both' ? ('2027년부터 ' + mc.accumYears + '년 적립 → 파이어 ' + mc.years + '년') : ('2027년부터 ' + mc.years + '년 적립 후 투자(은퇴 인출 없음)'));
+  var distTxt = mc.dist === 'bootstrap'
+    ? ('과거 실측 12개월 블록 부트스트랩 · ' + mc.histStartYm + '~2026-12 ' + mc.histMonths + '개월 · 실측 CAGR ' + pct(mc.histCagr, 1) + ' · 변동성 ' + pct(mc.volAnnual, 1))
+    : ('보수적 하향 조정 · 기대 명목 ' + pct(mc.retAnnual, 1) + ' · 과거 실측 변동성 ' + pct(mc.volAnnual, 1));
+  $id('mcCap').textContent = modeTxt + ' · ' + distTxt + ' · 1,000회' + (mc.ms != null ? ' · ' + Math.max(1, Math.round(mc.ms)) + 'ms' : '');
+  $id('mcDistNote').textContent = mc.dist === 'bootstrap'
+    ? ('실제 월별 수익률(' + mc.histStartYm + '~2026-12, ' + mc.histMonths + '개월)을 12개월 블록 단위로 무작위 재추출해 경로를 만듭니다. 2008·2022 같은 급락 블록이 자연스럽게 포함됩니다.')
+    : ('보수적 하향 조정: 기대 명목 수익률을 탭 2 슬라이더 값(' + pct(mc.retAnnual, 1) + ')으로 두고, 월 로그수익률을 과거 실측 연변동성(' + pct(mc.volAnnual, 1) + ')의 정규분포로 뽑습니다.');
+
+  /* ---- metric chips ---- */
+  var survLabel = mc.mode === 'accum' ? '원금 이상 확률' : '생존 확률';
+  var survSub = mc.mode === 'accum' ? (mc.surviveCount + '/' + mc.nTrials + '회 원금 이상') : (mc.surviveCount + '/' + mc.nTrials + '회 고갈 없음');
+  var tiles = [
+    [survLabel, commas(mc.survivePct * 100, 1) + '%', survSub],
+    ['중위(P50) 최종자산', fmtKRW(Math.round(mc.p50Final), true), mc.nTrials.toLocaleString('ko-KR') + '회 중앙값'],
+    ['하위 10%(P10)', fmtKRW(Math.round(mc.p10Final), true), '최악권'],
+    ['상위 10%(P90)', fmtKRW(Math.round(mc.p90Final), true), '최선권']
+  ];
+  $id('mcStats').innerHTML = tiles.map(function (t) {
+    return '<div class="st"><div class="st-l">' + t[0] + '</div><div class="st-v">' + t[1] + '</div><div class="st-s">' + t[2] + '</div></div>';
+  }).join('');
+
+  /* ---- fan chart ---- */
+  var box = $id('mcSvg'), tip = $id('mcTip');
+  var w = Math.max(290, Math.floor(box.clientWidth || 340));
+  var H = 268, mL = 52, mR = 12, mT = 20, mB = 28;
+  var iw = w - mL - mR, ih = H - mT - mB;
+  var HH = mc.H, n = HH + 1;
+  var maxV = 0, i;
+  for (i = 0; i < n; i++) {
+    maxV = Math.max(maxV, mc.p90[i] || 0, mc.detPath[i] || 0, (mc.randPath && mc.randPath[i]) || 0);
+    if (mc.crash && mc.crash.path) maxV = Math.max(maxV, mc.crash.path[i] || 0);
+  }
+  if (!(maxV > 0)) maxV = 1;
+  var ay = niceAxis(0, maxV, 4), yMax = ay.hi;
+  var X = function (k) { return mL + (HH ? k / HH * iw : 0); };
+  var Y = function (v) { return mT + ih - (Math.max(0, v) / yMax) * ih; };
+  var p = [];
+  ay.ticks.forEach(function (tv) {
+    var yy = Y(tv);
+    p.push('<line class="grid" x1="' + mL + '" x2="' + (mL + iw) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"/>');
+    p.push('<text class="ax" x="' + (mL - 6) + '" y="' + (yy + 3.8).toFixed(1) + '" text-anchor="end">' + fmtAxisKRW(tv) + '</text>');
+  });
+  var step = fireTickStep(HH), ticks = [];
+  for (var tk = 0; tk <= HH; tk += step) ticks.push(tk);
+  if (ticks[ticks.length - 1] !== HH) {
+    if (HH - ticks[ticks.length - 1] < step * 0.6) ticks.pop();
+    ticks.push(HH);
+  }
+  ticks.forEach(function (k, idx) {
+    var anchor = idx === 0 ? 'start' : (k === HH ? 'end' : 'middle');
+    p.push('<text class="ax" x="' + X(k).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '">' + (k === 0 ? '2027' : k + '년') + '</text>');
+  });
+  function bandPath(hiArr, loArr) {
+    var d = '';
+    for (var k = 0; k <= HH; k++) d += (k ? 'L' : 'M') + X(k).toFixed(1) + ' ' + Y(hiArr[k]).toFixed(1);
+    for (var k2 = HH; k2 >= 0; k2--) d += 'L' + X(k2).toFixed(1) + ' ' + Y(loArr[k2]).toFixed(1);
+    return d + 'Z';
+  }
+  p.push('<path d="' + bandPath(mc.p90, mc.p10) + '" fill="var(--accent)" fill-opacity=".13" stroke="none"/>');
+  p.push('<path d="' + bandPath(mc.p75, mc.p25) + '" fill="var(--accent)" fill-opacity=".22" stroke="none"/>');
+  p.push('<path d="' + linePath(mc.p50, X, Y) + '" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>');
+  p.push('<path d="' + linePath(mc.detPath, X, Y) + '" fill="none" stroke="var(--quiet)" stroke-width="1.7" stroke-dasharray="5 4" stroke-linejoin="round"/>');
+  if (mc.randPath) p.push('<path d="' + linePath(mc.randPath, X, Y) + '" fill="none" stroke="var(--warn)" stroke-width="1.5" stroke-opacity=".8" stroke-linejoin="round"/>');
+  if (mc.crash && mc.crash.path) p.push('<path d="' + linePath(mc.crash.path, X, Y) + '" fill="none" stroke="var(--danger)" stroke-width="2.6" stroke-linejoin="round"/>');
+  if (mc.mode === 'both' && mc.accumYears > 0 && mc.accumYears < HH) {
+    var rx = X(mc.accumYears);
+    p.push('<line x1="' + rx.toFixed(1) + '" x2="' + rx.toFixed(1) + '" y1="' + mT + '" y2="' + (mT + ih) + '" stroke="var(--good)" stroke-width="1.2" stroke-dasharray="4 3"/>');
+    p.push('<text x="' + (rx - 4).toFixed(1) + '" y="' + (mT + 10) + '" text-anchor="end" style="font-size:10px;font-weight:700;fill:var(--good)">은퇴 ' + mc.accumYears + '년차</text>');
+  }
+  box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" role="img" aria-label="2027년부터 몬테카를로 백분위 팬 차트">' + p.join('') + '</svg>';
+  var svg = box.firstChild;
+  function showMcTip(ev) {
+    var rr = box.getBoundingClientRect();
+    var px = (ev.clientX - rr.left) / rr.width * w;
+    var k = Math.round((px - mL) / iw * HH);
+    k = Math.max(0, Math.min(HH, k));
+    var html = '<b>' + (k === 0 ? '2027년 시작' : '20' + (27 + k) + '년 · ' + k + '년차') + '</b><br>' +
+      'P90 ' + fmtKRW(Math.round(mc.p90[k]), true) + ' · P50 ' + fmtKRW(Math.round(mc.p50[k]), true) + ' · P10 ' + fmtKRW(Math.round(mc.p10[k]), true) +
+      '<br>결정론적 ' + fmtKRW(Math.round(mc.detPath[k] || 0), true) +
+      (mc.crash && mc.crash.path ? '<br><span style="color:var(--danger);font-weight:700">🎲 하락장 경로 ' + fmtKRW(Math.round(mc.crash.path[k] || 0), true) + '</span>' : (mc.randPath ? '<br>랜덤 1회 ' + fmtKRW(Math.round(mc.randPath[k] || 0), true) : ''));
+    tip.innerHTML = html;
+    tip.style.opacity = '1';
+    var half = Math.min(tip.offsetWidth, rr.width) / 2 + 2;
+    tip.style.left = Math.max(half, Math.min(rr.width - half, X(k) / w * rr.width)) + 'px';
+    var topCss = Y(Math.max(mc.p90[k] || 0, mc.detPath[k] || 0)) / H * rr.height;
+    if (topCss < 110) { tip.style.top = (Math.min(rr.height * 0.55, topCss + 14)) + 'px'; tip.style.transform = 'translate(-50%, 0)'; }
+    else { tip.style.top = (topCss - 10) + 'px'; tip.style.transform = 'translate(-50%, -100%)'; }
+  }
+  svg.addEventListener('pointermove', showMcTip);
+  svg.addEventListener('pointerdown', showMcTip);
+  svg.addEventListener('pointerleave', function () { tip.style.opacity = '0'; });
+
+  /* ---- crash box & legend ---- */
+  var lgc = $id('mcLgCrash'); if (lgc) lgc.hidden = !mc.crash;
+  var cb = $id('mcCrashBox');
+  if (mc.crash) {
+    var c = mc.crash;
+    cb.hidden = false;
+    var crashDesc = (c.usedReal ? ('실측 하락장 블록(' + c.realLabel + ')') : '합성 하락장') + ' · ' + c.startYear + '년차 시작 · ' + c.dur + '개월 · 충격 −' + Math.round(c.depth * 100) + '%';
+    var survivedTxt = mc.mode === 'accum'
+      ? (c.survived ? '원금 이상 유지' : '원금 미달')
+      : (c.survived ? '고갈 없음 (생존)' : (c.depletedYear + '년차 고갈'));
+    var bottomTxt = c.bottomYear > 0 ? (c.bottomYear + '년차 바닥 (연말자산 고점 대비 ' + pct(c.maxDD, 1) + ', 자산 ' + fmtKRW(Math.round(c.bottomVal), true) + ')') : '바닥 없음';
+    cb.innerHTML = '<b>🎲 랜덤 하락장 시나리오</b> · ' + escHtml(crashDesc) + '<br>' + bottomTxt + ' · <b>' + survivedTxt + '</b> · 최종자산 ' + fmtKRW(Math.round(c.finalV), true);
+  } else { cb.hidden = true; cb.innerHTML = ''; }
+
+  $id('mcNote').textContent = '과거 실제 월별 수익률(현재 포트폴리오 · 원화 환노출 · 연 1회 리밸런싱, ' + mc.histStartYm + '~2026-12 ' + mc.histMonths + '개월)의 변동성·블록 분포에서 뽑은 참고 시뮬레이션입니다. 결정론적 경로는 탭 2의 기대수익률(' + pct(mc.retAnnual, 1) + ') 고정 기준이며 부트스트랩 분포의 평균과 다를 수 있습니다. 2027년 기준 세금·건보료·DGR·SWR·물가상승률은 위 파이어 설정을 그대로 적용하며, 미래 수익을 보장하지 않습니다.';
+}
+
+/* ---------- render: tab 3 real estate leverage vs ETF ---------- */
+var lastApt = null;
+var pendingApt = false;
+function scheduleApt() {
+  if (pendingApt) return;
+  pendingApt = true;
+  requestAnimationFrame(function () { pendingApt = false; recomputeApt(); });
+}
+function ctxPortfolioLabel(allocs) {
+  if (!allocs || !allocs.length) return '포트폴리오 없음';
+  return allocs.map(function (a) { return a.t + Math.round(a.w * 100); }).join('·');
+}
+function ctxWeightedYield(allocs) {
+  var s = 0;
+  (allocs || []).forEach(function (a) { s += a.w * (DATA[a.t].trailingYield || 0); });
+  return s;
+}
+function ctxDivLabel() { return state.divTaxOn ? '세후 배당(15%)' : '세전 배당'; }
+function updateCtxBars() {
+  var ft = $id('fireCtxTxt');
+  if (ft) {
+    if (lastCtx && lastCtx.res) {
+      var r = lastCtx.res;
+      var gain = r.finalVal > 0 ? (r.finalVal - r.invested) / r.finalVal : 0;
+      ft.innerHTML = '<b>① 백테스트</b> → ' + escHtml(ctxPortfolioLabel(lastCtx.allocs)) + ' · ' + escHtml(fmtKRW(Math.round(r.finalVal), true)) + ' · 차익 ' + pct(gain, 1) + ' · 가중배당 ' + commas(ctxWeightedYield(lastCtx.allocs), 2) + '% · ' + ctxDivLabel();
+    } else ft.textContent = '① 백테스트에서 포트폴리오를 설정하면 결과가 이어집니다';
+  }
+  var at = $id('aptCtxTxt');
+  if (at) {
+    var cagrTxt = (lastCtx && lastCtx.cagrKrw != null) ? (' · 실측 CAGR ' + pct(lastCtx.cagrKrw, 1)) : '';
+    at.innerHTML = '<b>①·②</b> → ' + escHtml(ctxPortfolioLabel(lastCtx ? lastCtx.allocs : [])) + ' · ' + ctxDivLabel() + ' · 물가 ' + state.inflation.toFixed(1) + '%' + cagrTxt + ' → 집 vs ETF';
+  }
+}
+function aptEffectiveApprec() {
+  if (state.aptApprecMode === 'long') return { r: KB_GROWTH.long, src: 'long' };
+  if (state.aptApprecMode === 'recent') return { r: KB_GROWTH.recent, src: 'recent' };
+  return { r: state.aptApprecCustom / 100, src: 'custom' };
+}
+function aptEffectiveEtfRet() {
+  if (state.etfRetMode === 'cagr' && lastCtx && lastCtx.cagrKrw != null) return { r: lastCtx.cagrKrw, src: 'cagr' };
+  if (state.etfRetMode === '8') return { r: 0.08, src: '8' };
+  return { r: state.etfRet / 100, src: 'custom' };
+}
+function recomputeApt() {
+  var box = $id('aptSvg');
+  if (!box) return;
+  updateCtxBars();
+  var price = state.aptPriceEok * 1e8;
+  var ap = aptEffectiveApprec(), er = aptEffectiveEtfRet();
+  var o = {
+    price: price, mode: state.aptMode, ltv: state.aptLtv, rate: state.aptRate, termYears: state.aptTerm, jeonseRatio: state.aptJeonseRatio,
+    acqPct: state.aptAcqPct, firstHome: state.aptFirstHome, holdingPct: state.aptHoldingPct,
+    rentMonthly: state.aptRentMan * 10000, rentalIncomeMonthly: state.aptRentIncomeMan * 10000,
+    apprec: ap.r, etfRet: er.r, years: state.aptYears, inflation: state.inflation / 100,
+    houseTax: state.aptHouseTax, sellPct: 0.5
+  };
+  var r = aptCalc(o);
+  lastApt = { r: r, o: o, ap: ap, er: er };
+
+  /* ---- sync controls ---- */
+  $id('aptPriceVal').textContent = fmtKRW(Math.round(price), true) + ' 원';
+  $id('aptPriceRng').value = state.aptPriceEok;
+  setValSafe($id('aptPrice'), state.aptPriceEok);
+  document.querySelectorAll('#aptModeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.am === state.aptMode); });
+  $id('aptMortBox').hidden = state.aptMode !== 'mortgage';
+  $id('aptJeonseBox').hidden = state.aptMode !== 'jeonse';
+  $id('aptRentField').hidden = state.aptMode !== 'mortgage';
+  $id('aptLtvVal').textContent = state.aptLtv + '%';
+  $id('aptLtv').value = state.aptLtv;
+  setValSafe($id('aptRate'), state.aptRate);
+  $id('aptTerm').value = String(state.aptTerm);
+  $id('aptJeonseVal').textContent = state.aptJeonseRatio + '%';
+  $id('aptJeonse').value = state.aptJeonseRatio;
+  setValSafe($id('aptRent'), state.aptRentMan);
+  setValSafe($id('aptRentIncome'), state.aptRentIncomeMan);
+  setValSafe($id('aptAcqPct'), state.aptAcqPct);
+  setValSafe($id('aptHoldingPct'), state.aptHoldingPct);
+  $id('aptFirstSw').setAttribute('aria-checked', state.aptFirstHome ? 'true' : 'false');
+  $id('aptApprecVal').textContent = pct(ap.r, 2);
+  $id('aptApprecRange').value = (ap.r * 100).toFixed(1);
+  document.querySelectorAll('#aptApprecChips .chip').forEach(function (b) { b.classList.toggle('on', b.dataset.amode === state.aptApprecMode); });
+  $id('aptApprecNote').textContent = 'KB부동산 서울 아파트 매매가격지수 실측: 장기(' + KB_GROWTH.longRange + ') ' + pct(KB_GROWTH.long, 2) + ' · 최근(' + KB_GROWTH.recentRange + ') ' + pct(KB_GROWTH.recent, 2) + '. 지금 선택: ' + pct(ap.r, 2) + (ap.src === 'custom' ? ' (직접 입력)' : '');
+  document.querySelectorAll('#aptHouseTaxSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.ht === state.aptHouseTax); });
+  $id('etfRetVal').textContent = pct(er.r, 2);
+  $id('etfRetRange').value = (er.r * 100).toFixed(1);
+  var cagrAvail = lastCtx && lastCtx.cagrKrw != null;
+  var cgChip = $id('etfCagrChip');
+  if (cgChip) cgChip.textContent = cagrAvail ? ('탭 1 CAGR ' + pct(lastCtx.cagrKrw, 2)) : '탭 1 CAGR 연동';
+  document.querySelectorAll('#etfRetChips .chip').forEach(function (b) {
+    var m = b.dataset.etfmode;
+    b.classList.toggle('on', (m === 'cagr' && er.src === 'cagr') || (m === '8' && er.src === '8'));
+  });
+  $id('etfRetNote').textContent = er.src === 'cagr'
+    ? ('탭 1 포트폴리오(' + ctxPortfolioLabel(lastCtx ? lastCtx.allocs : []) + ')의 실측 CAGR ' + pct(er.r, 2) + ' — ' + (state.divTaxOn ? '배당세 15% 차감 세후' : '세전 배당 재투자') + ' 기준(탭 1 기간·통화 연동).')
+    : (er.src === '8' ? '보수적 연 8% 가정.' : '직접 입력 연 ' + pct(er.r, 2) + '.');
+  $id('aptYearsVal').textContent = state.aptYears + '년';
+  $id('aptYears').value = state.aptYears;
+  $id('aptInflVal').textContent = state.inflation.toFixed(1) + '%';
+  $id('aptInfl').value = state.inflation;
+
+  /* ---- hero ---- */
+  var N = state.aptYears;
+  var sn = r.snaps[N];
+  var diff = sn.aptNet - sn.etfNet;
+  var aptWin = diff >= 0;
+  $id('ahLab').textContent = N + '년 뒤 순자산 승자';
+  var wEl = $id('ahWinner');
+  wEl.textContent = (aptWin ? '🏠 아파트 승' : '📈 ETF 승') + ' · ' + (aptWin ? '+' : '−') + fmtKRW(Math.abs(Math.round(diff)), true);
+  wEl.classList.toggle('sm', wEl.textContent.length >= 10 || true);
+  $id('ahSub').textContent = N + '년 뒤 순자산 · 아파트 ' + fmtKRW(Math.round(sn.aptNet), true) + ' vs ETF 세후 ' + fmtKRW(Math.round(sn.etfNet), true);
+  var chipTxt = '매매가 ' + state.aptPriceEok + '억 · ' + (state.aptMode === 'mortgage' ? ('주담대 LTV ' + state.aptLtv + '% · 금리 ' + state.aptRate + '% · ' + state.aptTerm + '년') : ('전세가율 ' + state.aptJeonseRatio + '% · 금리 ' + state.aptRate + '% 이자만')) +
+    ' · 상승률 ' + pct(ap.r, 2) + '(' + (ap.src === 'long' ? 'KB 장기' : ap.src === 'recent' ? 'KB 최근' : '직접') + ')' +
+    ' · ETF ' + pct(er.r, 2) + '(' + (er.src === 'cagr' ? '탭 1 CAGR' : er.src === '8' ? '보수 8%' : '직접') + ')' + ' · ' + N + '년';
+  $id('ahChip').textContent = chipTxt;
+  $id('ahApt').textContent = fmtKRW(Math.round(sn.aptNet), true);
+  $id('ahEtf').textContent = fmtKRW(Math.round(sn.etfNet), true);
+  $id('ahDiff').textContent = (aptWin ? '+' : '−') + trimNum(Math.abs(diff) / 1e8) + '억';
+  $id('ahDiff').style.color = aptWin ? 'var(--apt)' : 'var(--accent)';
+  $id('ahHouse').textContent = fmtKRW(Math.round(sn.housePrice), true);
+  $id('ahLoan').textContent = fmtKRW(Math.round(sn.loanBal), true);
+  $id('ahGross').textContent = fmtKRW(Math.round(sn.etfGross), true);
+  var acqTxt = o.mode === 'mortgage' ? (' (계약금 ' + fmtKRW(Math.round(price - r.L0)) + ' + 취득부대비 ' + fmtKRW(Math.round(r.acqCost)) + ')') : (' (갭 ' + fmtKRW(Math.round(price - r.D)) + ' + 취득부대비 ' + fmtKRW(Math.round(r.acqCost)) + ')');
+  $id('ahNote').textContent = '자기자본 ' + fmtKRW(Math.round(r.E0)) + acqTxt + '을 ETF에 같은 날 거치 투자하고, 매달 [대출 원리금·이자 + 보유세/수선 − 주거 편익] 차액을 ETF에 추가 적립(음수면 인출)한 세후 순자산 비교입니다. · ETF 수익률: ' +
+    (er.src === 'cagr' ? ('탭 1 포트폴리오 실측 CAGR ' + pct(er.r, 2) + ' (' + (state.divTaxOn ? '세후' : '세전') + ')') : (er.src === '8' ? '보수 연 8%' : '직접 입력 연 ' + pct(er.r, 2))) + ' · 아파트 상승률 ' + pct(ap.r, 2) + ' · 물가 ' + state.inflation.toFixed(1) + '%';
+
+  /* ---- net-worth chart ---- */
+  var snaps = r.snaps.slice(0, N + 1);
+  var w = Math.max(290, Math.floor(box.clientWidth || 340));
+  var H = 276, mL = 52, mR = 12, mT = 16, mB = 26;
+  var iw = w - mL - mR, ih = H - mT - mB;
+  var maxV = 0, i;
+  for (i = 0; i < snaps.length; i++) {
+    maxV = Math.max(maxV, snaps[i].aptNet, snaps[i].housePrice, snaps[i].etfNet, snaps[i].loanBal);
+  }
+  if (!(maxV > 0)) maxV = 1;
+  var ay = niceAxis(0, maxV, 4), yMax = ay.hi;
+  var X = function (k) { return mL + (N ? k / N * iw : 0); };
+  var Y = function (v) { return mT + ih - (Math.max(0, v) / yMax) * ih; };
+  var p = [];
+  ay.ticks.forEach(function (tv) {
+    var yy = Y(tv);
+    p.push('<line class="grid" x1="' + mL + '" x2="' + (mL + iw) + '" y1="' + yy.toFixed(1) + '" y2="' + yy.toFixed(1) + '"/>');
+    p.push('<text class="ax" x="' + (mL - 6) + '" y="' + (yy + 3.8).toFixed(1) + '" text-anchor="end">' + fmtAxisKRW(tv) + '</text>');
+  });
+  var stepY = 1, cands = [1, 2, 5, 10];
+  for (var ci = 0; ci < cands.length; ci++) { if (N / cands[ci] <= 6) { stepY = cands[ci]; break; } stepY = cands[ci]; }
+  for (var kY = 0; kY <= N; kY += stepY) {
+    var anchor = kY === 0 ? 'start' : (kY === N ? 'end' : 'middle');
+    p.push('<text class="ax" x="' + X(kY).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '">' + (kY === 0 ? '지금' : kY + '년') + '</text>');
+  }
+  var arrHouse = snaps.map(function (s) { return s.housePrice; });
+  var arrLoan = snaps.map(function (s) { return s.loanBal; });
+  var arrApt = snaps.map(function (s) { return s.aptNet; });
+  var arrEtf = snaps.map(function (s) { return s.etfNet; });
+  p.push('<path d="' + linePath(arrLoan, X, Y) + '" fill="none" stroke="var(--faint)" stroke-width="1.5" stroke-dasharray="2 4"/>');
+  p.push('<path d="' + linePath(arrHouse, X, Y) + '" fill="none" stroke="var(--apt)" stroke-width="1.7" stroke-dasharray="6 4" stroke-opacity=".8"/>');
+  p.push('<path d="' + linePath(arrEtf, X, Y) + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linejoin="round"/>');
+  p.push('<path d="' + linePath(arrApt, X, Y) + '" fill="none" stroke="var(--apt)" stroke-width="2.5" stroke-linejoin="round"/>');
+  var cr = r.cross;
+  if (cr && cr.year <= N) {
+    var cx = X(cr.year);
+    var ca = arrApt[Math.floor(cr.year)] + (arrApt[Math.min(N, Math.floor(cr.year) + 1)] - arrApt[Math.floor(cr.year)]) * (cr.year - Math.floor(cr.year));
+    var cy = Y(ca);
+    p.push('<line x1="' + cx.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y1="' + mT + '" y2="' + (mT + ih) + '" stroke="var(--key)" stroke-width="1.2" stroke-dasharray="4 3" stroke-opacity=".5"/>');
+    p.push('<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="var(--key)" stroke="var(--card)" stroke-width="2.2"/>');
+    var lbX = Math.max(mL + 48, Math.min(mL + iw - 48, cx));
+    p.push('<text x="' + lbX.toFixed(1) + '" y="' + Math.max(mT + 12, cy - 12).toFixed(1) + '" text-anchor="middle" style="font-size:11px;font-weight:800;fill:var(--key);paint-order:stroke;stroke:var(--card);stroke-width:3px">손익분기 ' + commas(cr.year, 1) + '년</text>');
+  }
+  p.push('<circle cx="' + X(N).toFixed(1) + '" cy="' + Y(sn.aptNet).toFixed(1) + '" r="3.6" fill="var(--apt)"/>');
+  p.push('<circle cx="' + X(N).toFixed(1) + '" cy="' + Y(sn.etfNet).toFixed(1) + '" r="3.6" fill="var(--accent)"/>');
+  box.innerHTML = '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" role="img" aria-label="아파트 순자산과 ETF 세후 순자산 추이 그래프">' + p.join('') + '</svg>';
+  var svg = box.firstChild, tip = $id('aptTip');
+  function showAptTip(ev) {
+    var rr = box.getBoundingClientRect();
+    var px = (ev.clientX - rr.left) / rr.width * w;
+    var k = Math.round((px - mL) / iw * N);
+    k = Math.max(0, Math.min(N, k));
+    var q = snaps[k];
+    tip.innerHTML = '<b>' + (k === 0 ? '지금 (0년)' : k + '년 뒤 (' + (2027 + k) + '년)') + '</b><br>아파트 순자산 ' + fmtKRW(Math.round(q.aptNet)) +
+      '<br>집값 ' + fmtKRW(Math.round(q.housePrice)) + ' · 대출 ' + fmtKRW(Math.round(q.loanBal)) +
+      '<br>ETF 세후 ' + fmtKRW(Math.round(q.etfNet)) + ' <span style="color:var(--quiet)">(세전 ' + fmtKRW(Math.round(q.etfGross)) + ')</span>';
+    tip.style.opacity = '1';
+    var half = Math.min(tip.offsetWidth, rr.width) / 2 + 2;
+    tip.style.left = Math.max(half, Math.min(rr.width - half, X(k) / w * rr.width)) + 'px';
+    var topCss = Y(Math.max(q.aptNet, q.etfNet)) / H * rr.height;
+    if (topCss < 110) { tip.style.top = (Math.min(rr.height * 0.6, topCss + 14)) + 'px'; tip.style.transform = 'translate(-50%, 0)'; }
+    else { tip.style.top = (topCss - 10) + 'px'; tip.style.transform = 'translate(-50%, -100%)'; }
+  }
+  svg.addEventListener('pointermove', showAptTip);
+  svg.addEventListener('pointerdown', showAptTip);
+  svg.addEventListener('pointerleave', function () { tip.style.opacity = '0'; });
+  $id('aptChartCap').textContent = N + '년 · ' + (state.aptMode === 'mortgage' ? ('주담대 LTV ' + state.aptLtv + '% · 금리 ' + state.aptRate + '% · ' + state.aptTerm + '년') : ('전세가율 ' + state.aptJeonseRatio + '% · 이자만')) + ' · 아파트 상승률 ' + pct(ap.r, 2) + ' · ETF ' + pct(er.r, 2) + ' · 원화(KRW)';
+  $id('aptTable').innerHTML = (function () {
+    var head = '<thead><tr><th>연차</th><th>투입 누적현금</th><th>아파트 집값</th><th>잔여대출</th><th>아파트 순자산</th><th>ETF 세후 순자산</th><th>격차(집−ETF)</th></tr></thead>';
+    var rows = [5, 10, 15, 20, 30].map(function (t) {
+      var s2 = r.snaps[t];
+      var g2 = s2.aptNet - s2.etfNet;
+      var cls = t === N ? ' class="now"' : '';
+      var dcls = g2 >= 0 ? 'win-apt' : 'win-etf';
+      return '<tr' + cls + '><td>' + t + '년</td><td>' + fmtKRW(Math.round(s2.invested), true) + '</td><td>' + fmtKRW(Math.round(s2.housePrice), true) + '</td><td>' + fmtKRW(Math.round(s2.loanBal), true) + '</td><td>' + fmtKRW(Math.round(s2.aptNet), true) + '</td><td>' + fmtKRW(Math.round(s2.etfNet), true) + '</td><td class="' + dcls + '">' + (g2 >= 0 ? '+' : '−') + fmtKRW(Math.abs(Math.round(g2)), true) + '</td></tr>';
+    }).join('');
+    return head + '<tbody>' + rows + '</tbody>';
+  })();
+  $id('aptNote').textContent = '가정: ' + (state.aptMode === 'mortgage' ? '주담대 원리금균등 상환' : '전세보증금(반환 부채)은 이자만 부담·원금 유지') + ' · 취득세+중개보수 ' + state.aptAcqPct + '%' + (state.aptFirstHome ? '(생애최초 300만 원 감면)' : '') + ' · 보유세+수선 연 ' + state.aptHoldingPct + '%(집값 기준) · 주거 편익 물가연동 · 매도비용 0.5% · 아파트 양도세 ' + (state.aptHouseTax === 'exempt' ? '1주택 비과세 간이(12억 초과분 과세)' : '일반과세 22% 간이') + ' · ETF 양도세 22%(연 250만 원 공제, 일시 매도 가정). 실제 양도세·대출 규제(DSR/스트레스 DSR)·전세금 변동·거래비용은 단순화된 참고치입니다.';
 }
 
 /* ---------- FIRE tab scheduler & switching ---------- */
@@ -3873,15 +5084,19 @@ function scheduleFire() {
   requestAnimationFrame(function () { pendingFire = false; recomputeFire(); });
 }
 var activeTab = 'backtest';
+var lastAptW = 0;
 function setTab(t, save) {
-  activeTab = (t === 'fire') ? 'fire' : 'backtest';
+  activeTab = (t === 'fire' || t === 'apt') ? t : 'backtest';
   if (save !== false) ssSet('activeTab', activeTab);
   $id('tabBacktest').hidden = activeTab !== 'backtest';
   $id('tabFire').hidden = activeTab !== 'fire';
+  $id('tabApt').hidden = activeTab !== 'apt';
   document.querySelectorAll('#tabNav button').forEach(function (b) {
     b.setAttribute('aria-selected', b.dataset.tab === activeTab ? 'true' : 'false');
   });
+  lastAptW = 0;
   if (activeTab === 'fire') recomputeFire();
+  else if (activeTab === 'apt') { recomputeFire(); recomputeApt(); }
   else recompute();
   try { window.scrollTo(0, 0); } catch (e) { }
 }
@@ -3983,6 +5198,7 @@ function bindEvents() {
     lsSet('riskA', a); lsSet('riskB', b);
     recompute();
   });
+  $id('riskShare').addEventListener('input', function () { riskSetShare(Number(this.value), true); });
   $id('rebalSw').addEventListener('click', function () {
     state.rebal = !state.rebal;
     lsSet('rebal', state.rebal ? '1' : '0');
@@ -4233,14 +5449,186 @@ function bindEvents() {
   });
   $id('firePensionFrom').addEventListener('blur', function () { this.value = state.firePensionFrom; });
 
+  /* --- v4: dividend tax toggle, context bars, next-step CTAs --- */
+  $id('divTaxSw').addEventListener('click', function () {
+    state.divTaxOn = !state.divTaxOn;
+    lsSet('divTax', state.divTaxOn ? '1' : '0');
+    DIV_TAX_ON = !!state.divTaxOn;
+    rebuildEffective(state.schdProxy);
+    syncToggles();
+    recompute();
+  });
+  $id('fireCtx').addEventListener('click', function () { setTab('backtest'); });
+  $id('aptCtx').addEventListener('click', function () { setTab('backtest'); });
+  $id('toApt').addEventListener('click', function () { setTab('apt'); });
+  $id('toBacktest').addEventListener('click', function () { setTab('backtest'); });
+
+  /* --- v4: Monte Carlo controls --- */
+  document.querySelectorAll('#mcModeSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mcMode = btn.dataset.mc;
+      lsSet('mcMode', state.mcMode);
+      refreshMcCtx();
+      recomputeMc();
+    });
+  });
+  document.querySelectorAll('#mcDistSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.mcDist = btn.dataset.dist;
+      lsSet('mcDist', state.mcDist);
+      refreshMcCtx();
+      recomputeMc();
+    });
+  });
+  $id('mcAccum').addEventListener('input', function () {
+    state.mcAccumYears = Math.min(30, Math.max(1, parseInt(this.value, 10) || 10));
+    lsSet('mcAccumYears', state.mcAccumYears);
+    refreshMcCtx();
+    recomputeMc();
+  });
+  $id('mcReroll').addEventListener('click', function () {
+    state.mcSeed = (Date.now() % 2147483646) + 1;
+    lsSet('mcSeed', state.mcSeed);
+    refreshMcCtx();
+    recomputeMc();
+  });
+  $id('mcCrash').addEventListener('click', function () {
+    if (!lastMc || !mcCtxLast) return;
+    mcCrashSeq++;
+    var sd = (((Date.now() & 0x7fffffff) ^ Math.imul(mcCrashSeq, 2654435761)) >>> 0) || 1;
+    refreshMcCtx();
+    lastMc.crash = mcCrash(mcCtxLast, sd);
+    renderMc(lastMc);
+  });
+
+  /* --- v4: tab 3 real-estate controls --- */
+  function aptNumInput(id, key, min, max) {
+    var el = $id(id);
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var v = parseFloat(this.value);
+      if (!isFinite(v)) return;
+      v = Math.min(max, Math.max(min, v));
+      state[key] = v; lsSet(key, v);
+      scheduleApt();
+    });
+    el.addEventListener('blur', function () { this.value = state[key]; });
+  }
+  $id('aptPriceRng').addEventListener('input', function () {
+    state.aptPriceEok = Math.min(25, Math.max(3, Number(this.value)));
+    lsSet('aptPriceEok', state.aptPriceEok);
+    scheduleApt();
+  });
+  aptNumInput('aptPrice', 'aptPriceEok', 3, 25);
+  document.querySelectorAll('#aptModeSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.aptMode = btn.dataset.am === 'jeonse' ? 'jeonse' : 'mortgage';
+      lsSet('aptMode', state.aptMode);
+      recomputeApt();
+    });
+  });
+  $id('aptLtv').addEventListener('input', function () {
+    state.aptLtv = Math.min(70, Math.max(0, Number(this.value)));
+    lsSet('aptLtv', state.aptLtv);
+    scheduleApt();
+  });
+  aptNumInput('aptRate', 'aptRate', 0, 15);
+  $id('aptTerm').addEventListener('change', function () {
+    state.aptTerm = parseInt(this.value, 10) || 30;
+    lsSet('aptTerm', state.aptTerm);
+    recomputeApt();
+  });
+  $id('aptJeonse').addEventListener('input', function () {
+    state.aptJeonseRatio = Math.min(80, Math.max(30, Number(this.value)));
+    lsSet('aptJeonseRatio', state.aptJeonseRatio);
+    scheduleApt();
+  });
+  aptNumInput('aptRent', 'aptRentMan', 0, 100000);
+  aptNumInput('aptRentIncome', 'aptRentIncomeMan', 0, 100000);
+  aptNumInput('aptAcqPct', 'aptAcqPct', 0, 10);
+  aptNumInput('aptHoldingPct', 'aptHoldingPct', 0, 5);
+  $id('aptFirstSw').addEventListener('click', function () {
+    state.aptFirstHome = !state.aptFirstHome;
+    lsSet('aptFirstHome', state.aptFirstHome ? '1' : '0');
+    recomputeApt();
+  });
+  $id('aptRentChips').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button');
+    if (!btn) return;
+    state.aptRentMan = Math.round(state.aptPriceEok * 1e8 * 0.022 / 12 / 10000);
+    lsSet('aptRentMan', state.aptRentMan);
+    recomputeApt();
+  });
+  $id('aptRentIncomeChips').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button');
+    if (!btn) return;
+    state.aptRentIncomeMan = Math.round(state.aptPriceEok * 1e8 * 0.022 / 12 / 10000);
+    lsSet('aptRentIncomeMan', state.aptRentIncomeMan);
+    recomputeApt();
+  });
+  document.querySelectorAll('#aptApprecChips .chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.aptApprecMode = btn.dataset.amode;
+      lsSet('aptApprecMode', state.aptApprecMode);
+      if (state.aptApprecMode === 'custom') {
+        var cur = aptEffectiveApprec().r;
+        state.aptApprecCustom = Math.round(cur * 1000) / 10;
+        lsSet('aptApprecCustom', state.aptApprecCustom);
+      }
+      recomputeApt();
+    });
+  });
+  $id('aptApprecRange').addEventListener('input', function () {
+    state.aptApprecMode = 'custom';
+    state.aptApprecCustom = Math.min(10, Math.max(0, Number(this.value)));
+    lsSet('aptApprecMode', 'custom'); lsSet('aptApprecCustom', state.aptApprecCustom);
+    scheduleApt();
+  });
+  document.querySelectorAll('#aptHouseTaxSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.aptHouseTax = btn.dataset.ht === 'general' ? 'general' : 'exempt';
+      lsSet('aptHouseTax', state.aptHouseTax);
+      recomputeApt();
+    });
+  });
+  document.querySelectorAll('#etfRetChips .chip').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var m = btn.dataset.etfmode;
+      state.etfRetMode = (m === 'cagr' || m === '8') ? m : 'custom';
+      if (state.etfRetMode === '8') { state.etfRet = 8; lsSet('etfRet', 8); }
+      lsSet('etfRetMode', state.etfRetMode);
+      recomputeApt();
+    });
+  });
+  $id('etfRetRange').addEventListener('input', function () {
+    state.etfRetMode = 'custom';
+    state.etfRet = Math.min(16, Math.max(3, Number(this.value)));
+    lsSet('etfRetMode', 'custom'); lsSet('etfRet', state.etfRet);
+    scheduleApt();
+  });
+  $id('aptYears').addEventListener('input', function () {
+    state.aptYears = Math.min(30, Math.max(5, parseInt(this.value, 10) || 15));
+    lsSet('aptYears', state.aptYears);
+    scheduleApt();
+  });
+  $id('aptInfl').addEventListener('input', function () {
+    state.inflation = Math.min(6, Math.max(0, Number(this.value)));
+    lsSet('inflation', state.inflation);
+    var el = $id('infRange'); if (el && document.activeElement !== el) el.value = state.inflation;
+    $id('infVal').textContent = state.inflation.toFixed(1) + '%';
+    $id('dcaStepLab').textContent = state.inflation.toFixed(1);
+    $id('aptInflVal').textContent = state.inflation.toFixed(1) + '%';
+    scheduleUpdate();
+  });
+
   var rzT = null, lastW = 0;
   window.addEventListener('resize', function () {
     clearTimeout(rzT);
     rzT = setTimeout(function () {
-      var cw = activeTab === 'fire' ? $id('fireAssetSvg').clientWidth : $id('growthSvg').clientWidth;
+      var cw = activeTab === 'fire' ? $id('fireAssetSvg').clientWidth : (activeTab === 'apt' ? $id('aptSvg').clientWidth : $id('growthSvg').clientWidth);
       if (cw !== lastW && cw > 0) {
         lastW = cw;
-        if (activeTab === 'fire') recomputeFire(); else recompute();
+        if (activeTab === 'fire') recomputeFire(); else if (activeTab === 'apt') recomputeApt(); else recompute();
       }
     }, 160);
   });
@@ -4263,7 +5651,7 @@ function bindEvents() {
   updateSum();
   recompute();
   var at = ssGet('activeTab');
-  activeTab = at === 'fire' ? 'fire' : 'backtest';
+  activeTab = (at === 'fire' || at === 'apt') ? at : 'backtest';
   setTab(activeTab, false);
   window.__etfAppReady = true;
 })();
