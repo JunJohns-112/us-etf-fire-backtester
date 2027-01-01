@@ -548,13 +548,14 @@
   @media (min-width: 920px) {
     .wrap {
       grid-template-columns: 392px minmax(0, 1fr);
-      grid-template-areas: "head head" "controls hero" "controls results";
+      grid-template-areas: "head head" "controls hero" "controls score" "controls results";
       align-items: start;
       padding: 22px 22px 44px;
       gap: 16px;
     }
     .head { grid-area: head; }
     .hero-card { grid-area: hero; padding: 22px 22px 20px; }
+    .score-card { grid-area: score; }
     .controls { grid-area: controls; }
     .results { grid-area: results; }
     .h-big { font-size: 42px; }
@@ -676,6 +677,80 @@
   .picked-row.flash { animation: pickflash 1.1s ease-out; }
   @keyframes pickflash { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
 
+  /* ---------- v6: portfolio composite score (10-member panel) ---------- */
+  .score-card {
+    --sc: var(--accent);
+    --sc-soft: var(--accent-soft);
+    border: 1.5px solid var(--sc);
+    background: linear-gradient(180deg, var(--sc-soft), var(--card) 130px);
+  }
+  .score-card[data-grade="S"] { --sc: #B45309; --sc-soft: rgba(180, 83, 9, .11); }
+  .score-card[data-grade="A"] { --sc: var(--accent); --sc-soft: var(--accent-soft); }
+  .score-card[data-grade="B"] { --sc: #047857; --sc-soft: rgba(4, 120, 87, .11); }
+  .score-card[data-grade="C"] { --sc: #C2410C; --sc-soft: rgba(194, 65, 12, .11); }
+  .score-card[data-grade="D"] { --sc: #DC2626; --sc-soft: var(--danger-soft); }
+  @media (prefers-color-scheme: dark) {
+    .score-card[data-grade="S"] { --sc: #FBBF24; --sc-soft: rgba(251, 191, 36, .12); }
+    .score-card[data-grade="B"] { --sc: #34D399; --sc-soft: rgba(52, 211, 153, .12); }
+    .score-card[data-grade="C"] { --sc: #FB923C; --sc-soft: rgba(251, 146, 60, .12); }
+  }
+  .score-head { align-items: flex-start; }
+  .score-norm-badge {
+    flex: 0 0 auto; margin-top: 2px; padding: 4px 9px; border-radius: 999px;
+    background: rgba(180, 83, 9, .14); color: var(--warn);
+    font-size: 10.5px; font-weight: 700; line-height: 1.4; text-align: right; max-width: 150px;
+  }
+  @media (prefers-color-scheme: dark) { .score-norm-badge { background: rgba(251, 191, 36, .16); } }
+  .score-norm-badge[hidden], .score-empty[hidden], #scoreBody[hidden] { display: none; }
+  .score-top { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .score-ring { flex: 0 0 auto; width: clamp(104px, 28vw, 128px); line-height: 0; color: var(--sc); }
+  .score-ring svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .score-ring .sc-ring-num { font-family: Pretendard, system-ui, sans-serif; font-size: 25px; font-weight: 800; fill: var(--text); letter-spacing: -.02em; }
+  .score-ring .sc-ring-sub { font-family: Pretendard, system-ui, sans-serif; font-size: 10.5px; font-weight: 600; fill: var(--quiet); }
+  .score-info { min-width: 0; flex: 1 1 auto; }
+  .score-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .score-grade {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border-radius: 13px; flex: 0 0 auto;
+    background: var(--sc); color: #FFFFFF; font-size: 22px; font-weight: 900; line-height: 1;
+  }
+  .score-grade-cap { font-size: 12px; font-weight: 700; color: var(--sc); white-space: nowrap; }
+  .score-verdict { margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.5; }
+  .score-verdict .sc-cue { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+  .score-rows { display: grid; gap: 9px; margin-top: 14px; }
+  .sc-row { min-width: 0; }
+  .sc-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .sc-name { min-width: 0; font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+  .sc-name .sc-raw { margin-left: 5px; font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; }
+  .sc-pts { flex: 0 0 auto; font-size: 11.5px; color: var(--quiet); white-space: nowrap; }
+  .sc-pts b { font-size: 13px; font-weight: 800; color: var(--text); }
+  .sc-bar { height: 8px; margin-top: 4px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+  .sc-bar i { display: block; height: 100%; border-radius: 999px; background: var(--sc); }
+  .sc-rule { margin-top: 2px; font-size: 10.5px; color: var(--quiet); line-height: 1.35; }
+  .sc-row.na .sc-name, .sc-row.na .sc-pts { color: var(--faint); }
+  .sc-row.na .sc-bar i { width: 0 !important; }
+  .score-note { margin-top: 10px; }
+  .score-details summary { font-size: 12.5px; }
+  .score-details summary span { white-space: normal; text-align: left; }
+  .score-panel-body { margin-top: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; font-size: 12px; line-height: 1.55; min-width: 0; }
+  .sp-block { min-width: 0; }
+  .sp-block > b { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 4px; }
+  .sp-scroll { overflow-x: auto; min-width: 0; -webkit-overflow-scrolling: touch; }
+  .sp-table { width: 100%; min-width: 380px; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; }
+  .sp-table th, .sp-table td { padding: 5px 4px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  .sp-table th { color: var(--quiet); font-weight: 600; }
+  .sp-table td { font-weight: 600; }
+  .sp-table th:first-child, .sp-table td:first-child { text-align: left; padding-left: 2px; white-space: normal; min-width: 92px; }
+  .sp-table td.w { font-weight: 800; color: var(--sc); }
+  .sp-table tr.total td { border-bottom: 0; font-weight: 800; }
+  .sp-list { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+  .sp-list li { line-height: 1.5; }
+  .sp-list b { font-weight: 800; }
+  .sp-list .who { color: var(--sc); font-weight: 800; }
+  .sp-note { color: var(--quiet); font-size: 11.5px; line-height: 1.55; }
+  .sp-note b { color: var(--text); font-weight: 700; }
+  .score-empty { padding: 10px 0 2px; }
+
 </style>
 </head>
 <body>
@@ -712,6 +787,86 @@
     <div class="h-tax" id="hDivTax" hidden></div>
     <div class="h-note" id="hNote"></div>
   </div>
+
+  <!-- 🏆 포트폴리오 종합 점수 (10인 위원회 합의 배점) -->
+  <section class="card score-card" id="scoreCard" data-grade="A" aria-labelledby="scoreTitle">
+    <div class="sec-head score-head">
+      <div>
+        <h2 id="scoreTitle">🏆 포트폴리오 종합 점수</h2>
+        <p class="cap" id="scoreSub">—</p>
+      </div>
+      <span class="score-norm-badge" id="scoreNormBadge" hidden></span>
+    </div>
+    <p class="score-empty cap" id="scoreEmpty" hidden>ETF를 1개 이상 담으면 점수가 계산됩니다.</p>
+    <div id="scoreBody" hidden>
+      <div class="score-top">
+        <div class="score-ring" id="scoreRing"></div>
+        <div class="score-info">
+          <div class="score-badge-row"><span class="score-grade" id="scoreGrade">—</span><span class="score-grade-cap" id="scoreGradeCap">—</span></div>
+          <p class="score-verdict" id="scoreVerdict">—</p>
+        </div>
+      </div>
+      <div class="score-rows" id="scoreRows"></div>
+      <p class="cap score-note" id="scoreNote"></p>
+    </div>
+    <details class="ratio-wrap score-details" id="scorePanel">
+      <summary><span>🧑‍⚖️ 10인 위원회 배점 합의 과정 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="score-panel-body" id="scorePanelBody">
+        <div class="sp-block">
+          <b>최종 배점표 — 10인 1인 1표 → 평균·중앙값 조율 → 합계 100점 확정</b>
+          <div class="sp-scroll">
+            <table class="sp-table">
+              <thead><tr><th>항목</th><th>배점</th><th>0점 기준</th><th>100점 기준</th></tr></thead>
+              <tbody>
+                <tr><td>① 샤프 비율 — 전체 변동성 효율</td><td class="w">16</td><td>0.00</td><td>0.95 이상</td></tr>
+                <tr><td>② 소르티노 비율 — 하방 변동성 효율</td><td class="w">16</td><td>0.00</td><td>1.60 이상</td></tr>
+                <tr><td>③ 칼마 비율 — 최악 낙폭 효율</td><td class="w">16</td><td>0.00</td><td>1.00 이상</td></tr>
+                <tr><td>④ Ulcer Index — 물림 고통(깊이×기간)</td><td class="w">17</td><td>14.0%</td><td>2.0% 이하</td></tr>
+                <tr><td>⑤ 10년 롤링 실질 CAGR 하위 25% — 시작 시점 안정성</td><td class="w">16</td><td>−1.5%</td><td>+13.0% 이상</td></tr>
+                <tr><td>⑥ 실질 CAGR — 물가 차감 절대 복리</td><td class="w">19</td><td>−1.5%</td><td>+13.0% 이상</td></tr>
+                <tr class="total"><td>합계</td><td class="w">100</td><td colspan="2">각 항목 0~100점 선형 매핑 후 0~100으로 상·하한 캡</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="sp-block">
+          <b>점수 산식 (월간 총수익률 계열 · 시간가중)</b>
+          <p class="sp-note">
+            <b>샤프</b> = (CAGR − 4%) ÷ 연변동성(월간 수익률 표본표준편차 × √12)<br>
+            <b>소르티노</b> = (CAGR − 4%) ÷ 하방편차 · 하방편차 = √(매월 min(월수익률 − 0.333%, 0)²의 평균) × √12<br>
+            <b>칼마</b> = CAGR ÷ |MDD| · <b>Ulcer Index</b> = √(월간 낙폭²의 평균) × 100(%p)<br>
+            <b>10년 롤링</b> = 선택 기간 안 롤링 창(최대 120개월, 아래 롤링 차트와 동일 기준)의 연환산 CAGR 중 하위 25% 분위값을 물가로 실질화<br>
+            <b>실질 CAGR</b> = (1 + CAGR) ÷ (1 + 인플레이션율) − 1<br>
+            최종 점수 = Σ(항목 점수 × 배점) ÷ 100 · 등급: <b>S 90↑ · A 80↑ · B 70↑ · C 60↑ · D 60 미만</b>
+          </p>
+        </div>
+        <div class="sp-block">
+          <b>다중공선성 &amp; 10년 미만 구간 처리 원칙</b>
+          <p class="sp-note">
+            <b>다중공선성:</b> 6개 대표 포트폴리오에서 샤프–소르티노 r=1.00, 샤프–칼마 r=0.95, 샤프–실질 CAGR r=0.97로 지표들이 크게 겹칩니다. 그래서 위험조정 3종(샤프·소르티노·칼마)의 합을 48점으로 묶어 전체의 절반 미만으로 제한하고, 역할을 분리했습니다 — 샤프=전체 변동성 효율, 소르티노=하방 변동성 효율, 칼마=최악 낙폭 깊이 효율, Ulcer=낙폭의 깊이×기간(회복 고통), 10년 롤링=시작 시점 의존성(계열 위험), 실질 CAGR=절대 복리.<br>
+            <b>평가 기준:</b> 현재 선택한 기간·통화(원화 환노출/달러)·리밸런싱·배당세·SCHD 프록시·인플레이션 설정을 그대로 반영합니다. 납입 방식(거치/적립)과 금액은 점수에 영향을 주지 않습니다(시간가중 수익률).<br>
+            <b>10년 미만 구간:</b> ⑤ 10년 롤링 항목을 '해당 없음'으로 제외하고 남은 84점 만점을 100점 기준으로 비례 정규화합니다(×100/84). 롤링 창은 앱의 롤링 차트와 같이 min(120개월, 선택 기간)으로 잡으며, 반올림 연수가 10년 이상(T≥114개월)일 때 포함합니다. 12개월 미만 구간은 점수를 산출하지 않습니다.
+          </p>
+        </div>
+        <div class="sp-block">
+          <b>10인 위원회 한 줄 발언 요약</b>
+          <ul class="sp-list">
+            <li><span class="who">퀀트 애널리스트</span> — "샤프가 통계적 효율의 기준점이지만 단독 과대평가는 금물. 세 비율의 합은 50점 미만으로 묶자."</li>
+            <li><span class="who">리스크 매니저</span> — "변동성보다 먼저 볼 것은 최악의 순간에 얼마나 견뎠는가. 칼마와 Ulcer에 무게를 둬야 한다."</li>
+            <li><span class="who">행동경제학자</span> — "투자자를 이탈시키는 건 −30% 숫자 자체가 아니라 오래 물려 있는 시간이다. Ulcer를 최소 25점 주자."</li>
+            <li><span class="who">FIRE 은퇴설계사</span> — "인출기 생존은 하방 변동성과 시작 시점 운이 가른다. 소르티노와 10년 롤링이 핵심이다."</li>
+            <li><span class="who">배당성장 투자자</span> — "꾸준히 배당이 늘고 낙폭이 얕은 SCHD형이 높은 점수를 받아야 한다. Ulcer·소르티노에 힘을 싣자."</li>
+            <li><span class="who">공격적 성장투자자</span> — "복리의 핵심은 CAGR이다. 성장률 반영 비중을 최소 35~40점은 줘야 한다."</li>
+            <li><span class="who">가치투자자</span> — "장기 보존이 먼저다. 실질 CAGR과 최악 낙폭(칼마)에 무게를 싣자."</li>
+            <li><span class="who">한국인 환노출 전문가</span> — "한국 투자자의 성과는 원화 기준 실질 수익률이다. 환노출·물가를 반영한 실질 CAGR과 롤링이 기준이어야 한다."</li>
+            <li><span class="who">통계학자</span> — "지표 간 상관이 0.85~1.00이나 된다. 다중공선성을 인정하고 역할을 분리해 가중치 상한을 걸라."</li>
+            <li><span class="who">30대 직장인 대표</span> — "솔직히 샤프니 칼마니 어렵다. 숫자 하나로 최종 점수를 보여주고, 근거는 접었으면 좋겠다."</li>
+          </ul>
+        </div>
+        <p class="sp-note">전체 토론록·10인 투표표·산식 전문은 워크스페이스 <b>portfolio-score-10-panel.md</b>에 저장되어 있습니다.</p>
+      </div>
+    </details>
+  </section>
 
   <div class="controls">
     <section class="card" id="portfolioCard">
@@ -2001,6 +2156,110 @@ function rollingBox(allocs, s, e, rebal, mode, amount, metric, fx, monthly, step
     if (pts[i].v < worst.v) worst = pts[i];
   }
   return { years: years, len: len, n: pts.length, points: pts, sorted: sorted, q: q, best: best, worst: worst };
+}
+
+/* ===================== PORTFOLIO COMPOSITE SCORE — 10-member panel consensus =====================
+   100 points: Sharpe 16 · Sortino 16 · Calmar 16 · Ulcer Index 17 ·
+               10-year rolling real CAGR (25th percentile) 16 · Real CAGR 19.
+   Computed from the portfolio's own monthly total-return index (lump 1, same rebalance / currency /
+   dividend-tax / SCHD-proxy settings as the backtest) so contribution mode & amounts do not change
+   the score. Subscores are linear 0–100 mappings clamped to [0, 100].
+   Rolling window mirrors the rolling-return chart: len = min(120, T) months; the item is included
+   when round(len/12) >= 10 (T >= 114 months) and dropped below that, with the remaining 84 points
+   renormalised to 100. Windows shorter than 12 months return null. */
+var SCORE_CFG = {
+  weights: { sharpe: 16, sortino: 16, calmar: 16, ui: 17, roll: 16, real: 19 },
+  anchors: {
+    sharpe: [0, 0.95],
+    sortino: [0, 1.6],
+    calmar: [0, 1.0],
+    ui: [14.0, 2.0],        /* [score 0 at, score 100 at] in % points */
+    roll: [-0.015, 0.13],
+    real: [-0.015, 0.13]
+  },
+  gradeCuts: { S: 90, A: 80, B: 70, C: 60 }
+};
+function scoreClamp(x) { return x < 0 ? 0 : (x > 100 ? 100 : x); }
+function scoreLinear(v, lo, hi) {
+  if (v == null || !isFinite(v)) return null;
+  return scoreClamp((v - lo) / (hi - lo) * 100);
+}
+function portfolioScoreGrade(total) {
+  if (total >= SCORE_CFG.gradeCuts.S) return 'S';
+  if (total >= SCORE_CFG.gradeCuts.A) return 'A';
+  if (total >= SCORE_CFG.gradeCuts.B) return 'B';
+  if (total >= SCORE_CFG.gradeCuts.C) return 'C';
+  return 'D';
+}
+function computePortfolioScore(allocs, s, e, rebal, fxArg, inflationPct) {
+  if (!allocs || !allocs.length) return null;
+  var T = e - s;
+  if (T < 12) return null;
+  var infl = (inflationPct || 0) / 100;
+  var idx = sim(allocs, s, e, rebal, 'lump', 1, fxArg).vals;
+  var st = seriesStats(idx);
+  var W = st.W;
+  var cagr = st.cagrIndex;
+  var vol = st.vol;
+  var mdd = st.mdd;
+  var sharpe = vol > 1e-9 ? (cagr - RF) / vol : null;
+  var marM = RF / 12;
+  var dsum = 0;
+  for (var k = 1; k <= W; k++) {
+    var r = idx[k] / idx[k - 1] - 1;
+    var d = r - marM;
+    if (d < 0) dsum += d * d;
+  }
+  var ddev = W > 0 ? Math.sqrt(dsum / W) * Math.sqrt(12) : 0;
+  var sortino = ddev > 1e-9 ? (cagr - RF) / ddev : null;
+  var calmar = mdd < -1e-12 ? cagr / Math.abs(mdd) : (cagr >= 0 ? 1e6 : 0);
+  var uiSq = 0;
+  for (var j = 0; j < st.dd.length; j++) uiSq += st.dd[j] * st.dd[j];
+  var ui = Math.sqrt(uiSq / st.dd.length) * 100;
+  var rollQ25 = null, rollN = 0, rollWin = Math.min(120, T);
+  if (Math.round(rollWin / 12) >= 10) {
+    var rolls = [];
+    for (var a = 0; a + rollWin <= W; a++) {
+      rolls.push(Math.pow(idx[a + rollWin] / idx[a], 12 / rollWin) - 1);
+    }
+    rolls.sort(function (x, y) { return x - y; });
+    rollN = rolls.length;
+    rollQ25 = quantileSorted(rolls, 0.25);
+  }
+  var realCagr = (1 + cagr) / (1 + infl) - 1;
+  var rollReal = rollQ25 == null ? null : ((1 + rollQ25) / (1 + infl) - 1);
+  var A = SCORE_CFG.anchors, Wt = SCORE_CFG.weights;
+  var items = [
+    { key: 'sharpe', name: '샤프 비율', tag: '전체 변동성 효율', weight: Wt.sharpe, raw: sharpe, sub: scoreLinear(sharpe, A.sharpe[0], A.sharpe[1]),
+      rawTxt: sharpe == null ? '—' : sharpe.toFixed(2), rule: '0 → 0점 · 0.95 이상 → 100점' },
+    { key: 'sortino', name: '소르티노 비율', tag: '하방 변동성 효율', weight: Wt.sortino, raw: sortino, sub: scoreLinear(sortino, A.sortino[0], A.sortino[1]),
+      rawTxt: sortino == null ? '—' : sortino.toFixed(2), rule: '0 → 0점 · 1.60 이상 → 100점 (MAR = 월 0.333%)' },
+    { key: 'calmar', name: '칼마 비율', tag: '최악 낙폭 효율', weight: Wt.calmar, raw: calmar, sub: scoreLinear(calmar, A.calmar[0], A.calmar[1]),
+      rawTxt: calmar == null ? '—' : (calmar > 999 ? '∞' : calmar.toFixed(2)), rule: '0 → 0점 · 1.00 이상 → 100점' },
+    { key: 'ui', name: 'Ulcer Index', tag: '물림 고통(깊이×기간)', weight: Wt.ui, raw: ui, sub: scoreLinear(ui, A.ui[0], A.ui[1]),
+      rawTxt: ui.toFixed(2) + '%', rule: '14.0% → 0점 · 2.0% 이하 → 100점' },
+    { key: 'roll', name: '10년 롤링 실질 CAGR 하위 25%', tag: '시작 시점 안정성', weight: Wt.roll, raw: rollReal, sub: scoreLinear(rollReal, A.roll[0], A.roll[1]),
+      rawTxt: rollReal == null ? '해당 없음' : pctSigned(rollReal, 2),
+      rule: rollReal == null ? '선택 기간 10년 미만 — 제외 후 남은 84점을 100점으로 비례 정규화' : ('−1.5% → 0점 · +13.0% 이상 → 100점 · 10년 창 ' + rollN + '개'),
+      missing: rollReal == null },
+    { key: 'real', name: '실질 CAGR', tag: '물가 차감 절대 복리', weight: Wt.real, raw: realCagr, sub: scoreLinear(realCagr, A.real[0], A.real[1]),
+      rawTxt: pctSigned(realCagr, 2), rule: '−1.5% → 0점 · +13.0% 이상 → 100점 (인플레 ' + (inflationPct || 0).toFixed(1) + '%)' }
+  ];
+  var avail = 0, rawSum = 0;
+  for (var q = 0; q < items.length; q++) {
+    var it = items[q];
+    if (it.sub == null) { it.pts = null; continue; }
+    it.pts = it.sub * it.weight / 100;
+    avail += it.weight;
+    rawSum += it.pts;
+  }
+  if (!(avail > 0)) return null;
+  var total = rawSum * 100 / avail;
+  return {
+    total: total, grade: portfolioScoreGrade(total), rawSum: rawSum, availWeight: avail,
+    partial: avail < 100, items: items,
+    metrics: { cagr: cagr, vol: vol, mdd: mdd, sharpe: sharpe, sortino: sortino, calmar: calmar, ui: ui, rollQ25: rollQ25, rollReal: rollReal, realCagr: realCagr, rollN: rollN, rollWin: rollWin, W: W }
+  };
 }
 
 /* Default pair for the Return-Risk curve: top two portfolio weights (or SCHD/SPY/etc. fallback). */
@@ -3506,6 +3765,79 @@ function renderHero(res, s, e) {
     (krw ? '원화 환노출 기준: 매월 실제 USD/KRW 환율로 환산·평가.' : '달러 기준: 환율 변동 제외(환헤지 근사).') +
     ' 평가금액은 배당 재투자 Total Return 기준(' + (state.divTaxOn ? '배당세 15% 차감 세후' : '세전 Yahoo adjclose') + ').' +
     ((state.realView || state.gainsTax) ? ' 실질 가치 = 명목 ÷ (1+인플레이션)^(' + yrs.toFixed(1) + '년). 양도세는 최종 평가액 기준 일시 전량 매도 가정 근사치이며 ISA/연금저축 과세이연·분할매도(연 250만 원 반복공제) 시 세금이 크게 줄어듭니다.' : '');
+}
+
+/* ---------- render: portfolio composite score (10-member panel) ---------- */
+var lastScore = null;
+function renderScoreCard(allocs, s, e) {
+  var card = $id('scoreCard');
+  if (!card) return;
+  var body = $id('scoreBody'), empty = $id('scoreEmpty'), badge = $id('scoreNormBadge');
+  var sc = (allocs && allocs.length) ? computePortfolioScore(allocs, s, e, state.rebal, curMode() === 'krw' ? FX : null, state.inflation) : null;
+  lastScore = sc;
+  if (!sc) {
+    card.setAttribute('data-grade', 'A');
+    body.hidden = true; badge.hidden = true; empty.hidden = false;
+    $id('scoreSub').textContent = '';
+    empty.textContent = (!allocs || !allocs.length)
+      ? 'ETF를 1개 이상 담으면 100점 만점 종합 점수가 계산됩니다.'
+      : '종합 점수를 산출하려면 최소 12개월 이상의 기간이 필요합니다.';
+    return;
+  }
+  body.hidden = false; empty.hidden = true;
+  card.setAttribute('data-grade', sc.grade);
+  var krw = curMode() === 'krw';
+  var ctx = ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (krw ? '원화 환노출' : '달러 기준') + ' · ' + (state.rebal ? '연 1회 리밸런싱' : '매수 후 보유') + ' · ' + (state.divTaxOn ? '배당세 15% 후' : '세전 배당');
+  if (state.schdProxy && state.schdProxy !== 'actual') ctx += ' · SCHD ' + state.schdProxy + ' 프록시';
+  ctx += ' · 인플레 ' + Number(state.inflation).toFixed(1) + '% 실질 · 납입 방식 무관(시간가중)';
+  $id('scoreSub').textContent = '현재 설정: ' + ctx;
+  badge.hidden = !sc.partial;
+  if (sc.partial) badge.textContent = '10년 미만 구간 · ' + sc.availWeight + '점 만점 → 100점 비례 환산';
+
+  var totalTxt = sc.total.toFixed(1);
+  var R = 46, CIRC = 2 * Math.PI * R;
+  var dash = CIRC * (1 - Math.max(0, Math.min(100, sc.total)) / 100);
+  $id('scoreRing').innerHTML = '<svg viewBox="0 0 120 120" role="img" aria-label="포트폴리오 종합 점수 ' + totalTxt + '점, ' + sc.grade + '등급">' +
+    '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="var(--fill)" stroke-width="10"/>' +
+    '<circle cx="60" cy="60" r="' + R + '" fill="none" stroke="var(--sc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="' + dash.toFixed(2) + '" transform="rotate(-90 60 60)"/>' +
+    '<text x="60" y="59" text-anchor="middle" class="sc-ring-num">' + totalTxt + '</text>' +
+    '<text x="60" y="77" text-anchor="middle" class="sc-ring-sub">/ 100점</text>' +
+  '</svg>';
+  $id('scoreGrade').textContent = sc.grade;
+  var capMap = { S: 'S등급 · 90점 이상', A: 'A등급 · 80점 이상', B: 'B등급 · 70점 이상', C: 'C등급 · 60점 이상', D: 'D등급 · 60점 미만' };
+  $id('scoreGradeCap').textContent = capMap[sc.grade];
+  var verdictMap = {
+    S: '하방 방어와 복리의 균형이 뛰어난 최상위 포트폴리오',
+    A: '수익과 리스크의 균형이 뛰어난 상위권 포트폴리오',
+    B: '무난한 성과지만 강점과 약점이 뚜렷한 포트폴리오',
+    C: '수익 대비 위험 부담이 커 개선이 필요한 포트폴리오',
+    D: '위험 대비 성과가 부족해 재설계가 필요한 포트폴리오'
+  };
+  var avail = sc.items.filter(function (it) { return it.sub != null; });
+  var strong = avail[0], weak = avail[0];
+  for (var i = 1; i < avail.length; i++) {
+    if (avail[i].sub > strong.sub) strong = avail[i];
+    if (avail[i].sub < weak.sub) weak = avail[i];
+  }
+  $id('scoreVerdict').innerHTML = escHtml(verdictMap[sc.grade]) +
+    '<span class="sc-cue">최고 강점: ' + escHtml(strong.name) + ' ' + strong.sub.toFixed(0) + '점 · 보완점: ' + escHtml(weak.name) + ' ' + weak.sub.toFixed(0) + '점</span>';
+
+  var rowsHtml = '';
+  for (var k = 0; k < sc.items.length; k++) {
+    var it = sc.items[k];
+    var na = it.sub == null;
+    rowsHtml += '<div class="sc-row' + (na ? ' na' : '') + '" data-key="' + it.key + '">' +
+      '<div class="sc-row-head"><div class="sc-name">' + escHtml(it.name) + '<span class="sc-raw">' + escHtml(it.rawTxt) + '</span></div>' +
+      '<div class="sc-pts">' + (na ? '해당 없음' : '<b>' + it.pts.toFixed(1) + '</b> / ' + it.weight + '점') + '</div></div>' +
+      '<div class="sc-bar"><i style="width:' + (na ? '0' : it.sub.toFixed(1)) + '%"></i></div>' +
+      '<div class="sc-rule">' + escHtml(it.tag) + ' · ' + escHtml(it.rule) + '</div>' +
+    '</div>';
+  }
+  $id('scoreRows').innerHTML = rowsHtml;
+  var note = '종합 ' + totalTxt + '점 (' + sc.grade + ') = Σ(항목 점수 × 배점) ÷ 100';
+  if (sc.partial) note += ' · 10년 롤링 제외 시 획득 ' + sc.rawSum.toFixed(1) + ' / ' + sc.availWeight + '점을 ×100/' + sc.availWeight + '으로 100점 환산';
+  note += ' · 등급 S≥90 · A≥80 · B≥70 · C≥60 · D<60';
+  $id('scoreNote').textContent = note;
 }
 
 function linePathSvg(vals, X, Y) { return linePath(vals, X, Y); }
@@ -5031,6 +5363,7 @@ function recompute() {
     var ey0 = Math.min(state.endYear, 2026);
     if (gmIdx(ey0, 12) < s0) ey0 = ymOf(s0).y;
     var e0 = Math.min(gmIdx(ey0, 12), END_G);
+    renderScoreCard([], s0, e0);
     renderFxInfo(s0, e0, null);
     renderRisk(riskPairCurve(pair.a, pair.b, allocs, s0, e0, state.rebal, fxArg));
     renderYear(null, s0, e0, fxArg);
@@ -5053,6 +5386,7 @@ function recompute() {
   }
   if (zero) {
     renderEmpty(state.mode === 'both' ? '초기 거치금과 월 적립금이 모두 0입니다.' : '금액을 0보다 크게 입력하세요.');
+    renderScoreCard(allocs, s, e);
     renderFxInfo(s, e, null);
     renderRisk(riskPairCurve(pair.a, pair.b, allocs, s, e, state.rebal, fxArg));
     renderYear(allocs, s, e, fxArg);
@@ -5070,6 +5404,7 @@ function recompute() {
   lastDivCmp = computeDivTaxCmp(allocs, s, e, mainAmt, fxArg, amt.monthly, stepRate);
   renderFxInfo(s, e, res);
   renderHero(res, s, e);
+  renderScoreCard(allocs, s, e);
   renderGrowth(res, s, e, mainAmt, fxArg, amt.monthly, stepRate);
   renderYear(allocs, s, e, fxArg);
   renderRisk(riskPairCurve(pair.a, pair.b, allocs, s, e, state.rebal, fxArg));
