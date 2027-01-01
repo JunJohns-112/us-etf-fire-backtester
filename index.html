@@ -2170,14 +2170,14 @@ function rollingBox(allocs, s, e, rebal, mode, amount, metric, fx, monthly, step
 var SCORE_CFG = {
   weights: { sharpe: 16, sortino: 16, calmar: 16, ui: 17, roll: 16, real: 19 },
   anchors: {
-    sharpe: [0, 0.95],
-    sortino: [0, 1.6],
-    calmar: [0, 1.0],
-    ui: [14.0, 2.0],        /* [score 0 at, score 100 at] in % points */
-    roll: [-0.015, 0.13],
-    real: [-0.015, 0.13]
+    sharpe: [0.10, 1.25],
+    sortino: [0.15, 2.05],
+    calmar: [0.10, 1.30],
+    ui: [12.0, 1.5],        /* [score 0 at, score 100 at] in % points */
+    roll: [0.0, 0.16],
+    real: [0.0, 0.16]
   },
-  gradeCuts: { S: 90, A: 80, B: 70, C: 60 }
+  gradeCuts: { S: 90, A: 80, B: 70, C: 55 }
 };
 function scoreClamp(x) { return x < 0 ? 0 : (x > 100 ? 100 : x); }
 function scoreLinear(v, lo, hi) {
@@ -2231,19 +2231,19 @@ function computePortfolioScore(allocs, s, e, rebal, fxArg, inflationPct) {
   var A = SCORE_CFG.anchors, Wt = SCORE_CFG.weights;
   var items = [
     { key: 'sharpe', name: '샤프 비율', tag: '전체 변동성 효율', weight: Wt.sharpe, raw: sharpe, sub: scoreLinear(sharpe, A.sharpe[0], A.sharpe[1]),
-      rawTxt: sharpe == null ? '—' : sharpe.toFixed(2), rule: '0 → 0점 · 0.95 이상 → 100점' },
+      rawTxt: sharpe == null ? '—' : sharpe.toFixed(2), rule: '0.10 → 0점 · 1.25 이상 → 100점' },
     { key: 'sortino', name: '소르티노 비율', tag: '하방 변동성 효율', weight: Wt.sortino, raw: sortino, sub: scoreLinear(sortino, A.sortino[0], A.sortino[1]),
-      rawTxt: sortino == null ? '—' : sortino.toFixed(2), rule: '0 → 0점 · 1.60 이상 → 100점 (MAR = 월 0.333%)' },
+      rawTxt: sortino == null ? '—' : sortino.toFixed(2), rule: '0.15 → 0점 · 2.05 이상 → 100점 (MAR = 월 0.333%)' },
     { key: 'calmar', name: '칼마 비율', tag: '최악 낙폭 효율', weight: Wt.calmar, raw: calmar, sub: scoreLinear(calmar, A.calmar[0], A.calmar[1]),
-      rawTxt: calmar == null ? '—' : (calmar > 999 ? '∞' : calmar.toFixed(2)), rule: '0 → 0점 · 1.00 이상 → 100점' },
+      rawTxt: calmar == null ? '—' : (calmar > 999 ? '∞' : calmar.toFixed(2)), rule: '0.10 → 0점 · 1.30 이상 → 100점' },
     { key: 'ui', name: 'Ulcer Index', tag: '물림 고통(깊이×기간)', weight: Wt.ui, raw: ui, sub: scoreLinear(ui, A.ui[0], A.ui[1]),
-      rawTxt: ui.toFixed(2) + '%', rule: '14.0% → 0점 · 2.0% 이하 → 100점' },
+      rawTxt: ui.toFixed(2) + '%', rule: '12.0% → 0점 · 1.5% 이하 → 100점' },
     { key: 'roll', name: '10년 롤링 실질 CAGR 하위 25%', tag: '시작 시점 안정성', weight: Wt.roll, raw: rollReal, sub: scoreLinear(rollReal, A.roll[0], A.roll[1]),
       rawTxt: rollReal == null ? '해당 없음' : pctSigned(rollReal, 2),
-      rule: rollReal == null ? '선택 기간 10년 미만 — 제외 후 남은 84점을 100점으로 비례 정규화' : ('−1.5% → 0점 · +13.0% 이상 → 100점 · 10년 창 ' + rollN + '개'),
+      rule: rollReal == null ? '선택 기간 10년 미만 — 제외 후 남은 84점을 100점으로 비례 정규화' : ('0.0% → 0점 · +16.0% 이상 → 100점 · 10년 창 ' + rollN + '개'),
       missing: rollReal == null },
     { key: 'real', name: '실질 CAGR', tag: '물가 차감 절대 복리', weight: Wt.real, raw: realCagr, sub: scoreLinear(realCagr, A.real[0], A.real[1]),
-      rawTxt: pctSigned(realCagr, 2), rule: '−1.5% → 0점 · +13.0% 이상 → 100점 (인플레 ' + (inflationPct || 0).toFixed(1) + '%)' }
+      rawTxt: pctSigned(realCagr, 2), rule: '0.0% → 0점 · +16.0% 이상 → 100점 (인플레 ' + (inflationPct || 0).toFixed(1) + '%)' }
   ];
   var avail = 0, rawSum = 0;
   for (var q = 0; q < items.length; q++) {
