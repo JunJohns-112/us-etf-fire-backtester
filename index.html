@@ -929,6 +929,96 @@
   .inp.ro { font-size: 14px; }
   .pair-row .sel { font-size: 13.5px; }
 
+  /* ---------- v14: swipeable card-news summary deck ---------- */
+  .cn-section {
+    grid-column: 1 / -1; min-width: 0;
+    background: var(--card); border-radius: 20px;
+    padding: 14px 0 10px;
+  }
+  .cn-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px 10px; }
+  .cn-head h2 { font-size: 16px; }
+  .cn-cue { font-size: 12.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+  .cn-deck {
+    display: flex; gap: 12px; overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; scroll-padding-left: 16px;
+    align-items: flex-start;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 16px 8px; min-width: 0; scrollbar-width: none;
+  }
+  .cn-deck::-webkit-scrollbar { display: none; }
+  .cn-card {
+    flex: 0 0 84%; min-width: 0; scroll-snap-align: start;
+    display: flex; flex-direction: column;
+    border-radius: 18px; padding: 16px 16px 15px;
+    color: #FFFFFF; min-height: 150px;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(96, 165, 250, .26) 0%, rgba(96, 165, 250, 0) 58%),
+      #101114;
+  }
+  .cn-card.cn-risk {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(248, 113, 113, .28) 0%, rgba(248, 113, 113, 0) 58%),
+      #101114;
+  }
+  .cn-card.cn-good {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(52, 211, 153, .26) 0%, rgba(52, 211, 153, 0) 58%),
+      #101114;
+  }
+  .cn-card.cn-apt {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(251, 146, 60, .26) 0%, rgba(251, 146, 60, 0) 58%),
+      #101114;
+  }
+  .cn-card.cn-cta {
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(255, 255, 255, .22) 0%, rgba(255, 255, 255, 0) 55%),
+      linear-gradient(135deg, #2563EB 0%, #1D4ED8 55%, #1E3A8A 100%);
+  }
+  .cn-card.cn-empty { background: var(--fill); color: var(--text); }
+  .cn-kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .01em; color: #93C5FD; line-height: 1.4; }
+  .cn-risk .cn-kicker { color: #FCA5A5; }
+  .cn-good .cn-kicker { color: #6EE7B7; }
+  .cn-apt .cn-kicker { color: #FDBA74; }
+  .cn-cta .cn-kicker { color: #DBEAFE; }
+  .cn-empty .cn-kicker { color: var(--quiet); }
+  .cn-big {
+    margin-top: 8px; font-size: clamp(25px, 7.4vw, 32px); font-weight: 800;
+    letter-spacing: -.02em; line-height: 1.14; color: inherit;
+    word-break: keep-all; overflow-wrap: break-word;
+  }
+  .cn-big.sm { font-size: clamp(20px, 5.6vw, 25px); line-height: 1.22; }
+  .cn-sent {
+    margin-top: 10px; font-size: 13.5px; line-height: 1.55; font-weight: 500;
+    color: rgba(255, 255, 255, .84); word-break: keep-all;
+  }
+  .cn-empty .cn-sent { color: var(--quiet); }
+  .cn-btn {
+    margin-top: 12px; width: 100%; min-height: 48px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: #FFFFFF; color: #1D4ED8; font-size: 14.5px; font-weight: 800;
+    transition: transform .12s ease-out;
+  }
+  .cn-btn:active { transform: scale(.97); }
+  .cn-dots { display: flex; justify-content: center; align-items: center; gap: 2px; padding: 2px 16px 0; }
+  .cn-dots[hidden] { display: none; }
+  .cn-dot { position: relative; width: 26px; height: 26px; padding: 0; border: 0; background: transparent; }
+  .cn-dot::after {
+    content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 8px; height: 8px; border-radius: 999px; background: var(--faint); opacity: .45;
+    transition: width .18s ease-out, opacity .18s ease-out, background .18s ease-out;
+  }
+  .cn-dot.on::after { width: 20px; background: var(--accent); opacity: 1; }
+  @media (min-width: 900px) {
+    .cn-deck {
+      display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px;
+      align-items: stretch; overflow: visible; scroll-snap-type: none; padding: 2px 16px 6px;
+    }
+    .cn-card { flex: none; min-height: 176px; }
+    .cn-big { font-size: 27px; }
+    .cn-big.sm { font-size: 21px; }
+    .cn-cue, .cn-dots { display: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -1322,9 +1412,21 @@
 
   </div>
 
-  <div class="fire-cta">
-    <button class="btn-fill" id="toSim" type="button">이 데이터로 ② 2027~ 투자 시뮬레이션 돌리기 →</button>
-  </div>
+  <section class="cn-section" id="cnSectionBacktest" aria-label="① 카드뉴스 요약">
+    <div class="cn-head">
+      <h2>📰 카드뉴스 요약</h2>
+      <span class="cn-cue" aria-hidden="true">← 옆으로 넘기기</span>
+    </div>
+    <div class="cn-deck" id="cnDeckBacktest">
+      <article class="cn-card cn-cta" id="cnCtaBacktest">
+        <div class="cn-kicker">다음 단계</div>
+        <div class="cn-big sm">이 실력 그대로 2027년부터 굴리면?</div>
+        <p class="cn-sent">①의 실측 수익률·변동성을 그대로 이어받아 1,000회 시뮬레이션해요.</p>
+        <button class="cn-btn" id="toSim" type="button">② 2027~ 투자시뮬 시작 →</button>
+      </article>
+    </div>
+    <div class="cn-dots" id="cnDotsBacktest"></div>
+  </section>
 </div>
 
 <!-- ===================== TAB 2: 2027~ INVESTMENT SIMULATION (MONTE CARLO) ===================== -->
@@ -1445,9 +1547,21 @@
     </section>
   </div>
 
-  <div class="fire-cta">
-    <button class="btn-fill" id="toFireFromSim" type="button">이 결과 자산으로 ③ 파이어 · 랜덤 하락장 체험하기 →</button>
-  </div>
+  <section class="cn-section" id="cnSectionSim" aria-label="② 카드뉴스 요약">
+    <div class="cn-head">
+      <h2>📰 카드뉴스 요약</h2>
+      <span class="cn-cue" aria-hidden="true">← 옆으로 넘기기</span>
+    </div>
+    <div class="cn-deck" id="cnDeckSim">
+      <article class="cn-card cn-cta" id="cnCtaSim">
+        <div class="cn-kicker">다음 단계</div>
+        <div class="cn-big sm">이 돈으로 은퇴하면 몇 년 버틸까?</div>
+        <p class="cn-sent">세금·건보료를 떼고 매달 얼마 쓸 수 있는지 계산해 봐요.</p>
+        <button class="cn-btn" id="toFireFromSim" type="button">③ 파이어 시뮬레이터 →</button>
+      </article>
+    </div>
+    <div class="cn-dots" id="cnDotsSim"></div>
+  </section>
 </div>
 
 <!-- ===================== TAB 3: FIRE SIMULATOR + RANDOM CRASH ===================== -->
@@ -1727,9 +1841,24 @@
     </section>
   </div>
 
+  <section class="cn-section" id="cnSectionFire" aria-label="③ 카드뉴스 요약">
+    <div class="cn-head">
+      <h2>📰 카드뉴스 요약</h2>
+      <span class="cn-cue" aria-hidden="true">← 옆으로 넘기기</span>
+    </div>
+    <div class="cn-deck" id="cnDeckFire">
+      <article class="cn-card cn-cta" id="cnCtaFire">
+        <div class="cn-kicker">다음 단계 · 비교</div>
+        <div class="cn-big sm">집 vs ETF로 비교해 보기</div>
+        <p class="cn-sent">같은 돈으로 서울 아파트를 샀다면 어땠을지 계산해 봐요.</p>
+        <button class="cn-btn" id="fireToApt" type="button">🏠 부동산 비교 →</button>
+      </article>
+    </div>
+    <div class="cn-dots" id="cnDotsFire"></div>
+  </section>
+
   <div class="fire-cta">
     <button class="btn-fill" id="toBacktestFire" type="button">① 포트폴리오 다시 조정하기 ↺</button>
-    <button class="mini-chip cta-alt" id="fireToApt" type="button">별도 도구: 🏠 부동산 비교</button>
   </div>
 </div>
 
@@ -1890,6 +2019,15 @@
       <p class="cap" id="aptNote" style="margin-top:8px"></p>
     </section>
   </div>
+
+  <section class="cn-section" id="cnSectionApt" aria-label="🏠 부동산 카드뉴스 요약">
+    <div class="cn-head">
+      <h2>📰 카드뉴스 요약</h2>
+      <span class="cn-cue" aria-hidden="true">← 옆으로 넘기기</span>
+    </div>
+    <div class="cn-deck" id="cnDeckApt"></div>
+    <div class="cn-dots" id="cnDotsApt"></div>
+  </section>
 
   <div class="fire-cta">
     <button class="btn-fill" id="toBacktest" type="button">① 백테스트로 이동</button>
@@ -4997,6 +5135,7 @@ function renderFireEmpty(msg) {
   if (typeof renderCrash === 'function') renderCrash();
   if (typeof renderFireReverse === 'function') renderFireReverse(null, null);
   renderFireTldr();
+  renderFireCards();
 }
 
 function healthDetailHtml(h, p, row) {
@@ -5385,6 +5524,7 @@ function recomputeFire() {
   if (activeTab === 'fire') { recomputeFireMc(); } else { lastFireMc = null; }
   updateCtxBars();
   renderFireTldr();
+  renderFireCards();
 }
 
 /* ---------- render: calendar-year return bars ---------- */
@@ -5765,6 +5905,7 @@ function recompute() {
     if (typeof refreshSimData === 'function') refreshSimData();
     recomputeFire();
     if (typeof recomputeApt === 'function') recomputeApt();
+    renderBacktestCards();
     return;
   }
   var rng = effectiveRange(allocs);
@@ -5788,6 +5929,7 @@ function recompute() {
     if (typeof refreshSimData === 'function') refreshSimData();
     recomputeFire();
     if (typeof recomputeApt === 'function') recomputeApt();
+    renderBacktestCards();
     return;
   }
   var mainAmt = amt.main;
@@ -5808,6 +5950,7 @@ function recompute() {
   if (typeof refreshSimData === 'function') refreshSimData();
   recomputeFire();
   if (typeof recomputeApt === 'function') recomputeApt();
+  renderBacktestCards();
 }
 
 /* ---------- render: tab 2 investment simulation (Monte Carlo past vs future) ---------- */
@@ -5845,9 +5988,9 @@ function simDistCtx(dist, seed) {
   };
 }
 function refreshSimData() {
-  if (!lastCtx || !lastCtx.allocs || !lastCtx.allocs.length) { lastSim = null; if (activeTab === 'sim') renderSimEmpty(); return; }
+  if (!lastCtx || !lastCtx.allocs || !lastCtx.allocs.length) { lastSim = null; renderSimCards(); if (activeTab === 'sim') renderSimEmpty(); return; }
   var cF = simDistCtx('conservative', state.mcSeed);
-  if (!cF) { lastSim = null; if (activeTab === 'sim') renderSimEmpty(); return; }
+  if (!cF) { lastSim = null; renderSimCards(); if (activeTab === 'sim') renderSimEmpty(); return; }
   var cP = simDistCtx('bootstrap', state.mcSeed);
   var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
   var runF = mcRun(cF), runP = mcRun(cP);
@@ -5868,6 +6011,7 @@ function refreshSimData() {
     baseRet: baseRet, basePath: basePath,
     ctxFuture: cF, ctxPast: cP
   };
+  renderSimCards();
   if (activeTab === 'sim') renderSim();
 }
 var pendingSim = false;
@@ -5894,6 +6038,7 @@ function renderSimEmpty(msg) {
   var fxs = $id('fxReadout'); if (fxs) fxs.innerHTML = '<p class="cap">①에서 ETF 비중과 금액을 설정하면 환율 스트레스를 계산합니다.</p>';
   var fxc = $id('fxStressCap'); if (fxc) fxc.textContent = '—';
   setTldr('tldrSim', '①에서 ETF를 1개 이상 담으면 2027년부터의 쉬운 결론이 여기에 표시돼요.');
+  renderSimCards();
 }
 
 function renderSim() {
@@ -6071,6 +6216,7 @@ function renderSim() {
 
   renderFxStress();
   updateCtxBars();
+  renderSimCards();
 }
 
 /* ---------- FX scenario stress (tab 2) ---------- */
@@ -6227,7 +6373,7 @@ function fireMcBaseCtx() {
 }
 function recomputeFireMc() {
   var base = fireMcBaseCtx();
-  if (!base) { lastFireMc = null; lastCrashData = null; renderCrash(); return; }
+  if (!base) { lastFireMc = null; lastCrashData = null; renderCrash(); renderFireCards(); return; }
   var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
   var runF = mcRun(cloneCtxObj(base, 'conservative'));
   var runP = mcRun(cloneCtxObj(base, 'bootstrap'));
@@ -6237,6 +6383,7 @@ function recomputeFireMc() {
   if (lastCrashData && lastCrashData.sig !== sig) lastCrashData = null;
   renderCrash();
   renderFireTldr();
+  renderFireCards();
 }
 function histCrashMonthlyRets(allocs, startG, endG) {
   var fallbacks = {};
@@ -6678,6 +6825,256 @@ function recomputeApt() {
   })();
   $id('aptNote').textContent = '가정: ' + (state.aptMode === 'mortgage' ? '주담대 원리금균등 상환' : '전세보증금(반환 부채)은 이자만 부담·원금 유지') + ' · 취득세+중개보수 ' + state.aptAcqPct + '%' + (state.aptFirstHome ? '(생애최초 300만 원 감면)' : '') + ' · 보유세+수선 연 ' + state.aptHoldingPct + '%(집값 기준) · 주거 편익 물가연동 · 매도비용 0.5% · 아파트 양도세 ' + (state.aptHouseTax === 'exempt' ? '1주택 비과세 간이(12억 초과분 과세)' : '일반과세 22% 간이') + ' · ETF 양도세 22%(연 250만 원 공제, 일시 매도 가정). 실제 양도세·대출 규제(DSR/스트레스 DSR)·전세금 변동·거래비용은 단순화된 참고치입니다.';
   renderAptTldr(sn, N, aptWin, diff);
+  renderAptCards();
+}
+
+/* ---------- v14: swipeable card-news summary decks (bottom of each tab) ---------- */
+var CN_KEYS = ['Backtest', 'Sim', 'Fire', 'Apt'];
+function cnEok(v) {
+  var x = Math.abs(v);
+  if (curMode() === 'usd') {
+    if (x >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+    if (x >= 1e3) return '$' + commas(Math.round(v / 1e3)) + 'k';
+    return '$' + commas(Math.round(v));
+  }
+  if (x >= 1e8) return (v / 1e8).toFixed(2) + '억';
+  if (x >= 1e4) return commas(Math.round(v / 1e4)) + '만 원';
+  return commas(Math.round(v)) + '원';
+}
+function cnCard(o) {
+  return '<article class="cn-card cn-dyn' + (o.cls ? ' ' + o.cls : '') + '">' +
+    '<div class="cn-kicker">' + o.kicker + '</div>' +
+    '<div class="cn-big' + (o.small ? ' sm' : '') + '">' + o.big + '</div>' +
+    (o.sent ? '<p class="cn-sent">' + o.sent + '</p>' : '') +
+  '</article>';
+}
+function cnEmptyCard(big, sent) {
+  return cnCard({ cls: 'cn-empty', kicker: '카드뉴스 준비 중', big: big, sent: sent, small: true });
+}
+function cnWon(v) { return v > 0 ? fmtKRW(Math.round(v)) : '0원'; }
+function cnRender(key, html) {
+  var deck = $id('cnDeck' + key);
+  if (!deck) return;
+  var prevN = deck.children.length;
+  var old = deck.querySelectorAll('.cn-dyn');
+  for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+  var cta = deck.querySelector('.cn-cta');
+  if (cta) cta.insertAdjacentHTML('beforebegin', html);
+  else deck.insertAdjacentHTML('beforeend', html);
+  /* 카드 수가 바뀔 때만 맨 앞으로: 초기 렌더링(CTA뿐일 때)이나 빈 상태 전환에서 스냅이 끝 카드로 튀는 것을 막음 */
+  if (prevN !== deck.children.length) deck.scrollLeft = 0;
+  cnBuildDots(key);
+  cnSyncDots(key);
+}
+function cnBuildDots(key) {
+  var deck = $id('cnDeck' + key), dots = $id('cnDots' + key);
+  if (!deck || !dots) return;
+  var n = deck.children.length, out = '';
+  for (var i = 0; i < n; i++) out += '<button type="button" class="cn-dot" data-i="' + i + '" aria-label="' + (i + 1) + '번째 카드 보기"></button>';
+  dots.innerHTML = out;
+  dots.hidden = n < 2;
+}
+function cnSyncDots(key) {
+  var deck = $id('cnDeck' + key), dots = $id('cnDots' + key);
+  if (!deck || !dots || !deck.children.length) return;
+  var dr = deck.getBoundingClientRect();
+  if (dr.width < 1) return;
+  var center = dr.left + dr.width / 2, best = 0, bestD = Infinity;
+  for (var i = 0; i < deck.children.length; i++) {
+    var r = deck.children[i].getBoundingClientRect();
+    var d = Math.abs(r.left + r.width / 2 - center);
+    if (d < bestD) { bestD = d; best = i; }
+  }
+  var bs = dots.children;
+  for (var j = 0; j < bs.length; j++) {
+    var on = j === best;
+    bs[j].classList.toggle('on', on);
+    if (on) bs[j].setAttribute('aria-current', 'true'); else bs[j].removeAttribute('aria-current');
+  }
+}
+function cnScrollTo(key, i) {
+  var deck = $id('cnDeck' + key); if (!deck) return;
+  var card = deck.children[i]; if (!card) return;
+  var dr = deck.getBoundingClientRect(), cr = card.getBoundingClientRect();
+  var target = deck.scrollLeft + (cr.left - dr.left) - (deck.clientWidth - cr.width) / 2;
+  if (deck.scrollTo) deck.scrollTo({ left: target, behavior: 'smooth' });
+  else deck.scrollLeft = target;
+}
+function cnBind() {
+  CN_KEYS.forEach(function (key) {
+    var deck = $id('cnDeck' + key), dots = $id('cnDots' + key);
+    if (deck) deck.addEventListener('scroll', function () { cnSyncDots(key); }, { passive: true });
+    if (dots) dots.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.cn-dot') : null;
+      if (b) cnScrollTo(key, Number(b.getAttribute('data-i')));
+    });
+  });
+}
+
+/* ① 백테스트 카드뉴스 */
+function renderBacktestCards() {
+  var res = lastCtx ? lastCtx.res : null;
+  if (!res) {
+    var em = (lastCtx && lastCtx.allocs && lastCtx.allocs.length)
+      ? '금액을 0보다 크게 넣으면 성적 카드가 만들어져요.'
+      : '①에서 ETF를 1개 이상 담으면 성적 카드가 만들어져요.';
+    cnRender('Backtest', cnEmptyCard('아직 보여줄 성적이 없어요', em));
+    return;
+  }
+  var sc = lastScore;
+  var gradeTxt = sc ? (' · ' + sc.total.toFixed(1) + '점 ' + sc.grade) : '';
+  var finTxt = cnEok(res.finalVal) + gradeTxt;
+  var sent1 = res.finalVal >= res.invested
+    ? '원금 ' + plainMoney(res.invested) + '을 ' + fmtYearsKo(res.W) + ' 굴려 원금의 ' + commas(res.multiple, 2) + '배가 됐어요.'
+    : '원금 ' + plainMoney(res.invested) + '을 ' + fmtYearsKo(res.W) + ' 굴렸지만 원금보다 ' + commas(Math.abs(res.totalRet) * 100, 1) + '% 줄었어요.';
+  var c1 = cnCard({ kicker: '① 내 성적 · 최종 평가금액', big: finTxt, small: finTxt.length > 12, sent: sent1 });
+
+  var mddBig = pct(res.mdd, 1).replace('-', '−');
+  var sent2;
+  if (res.mdd < -0.001) {
+    if (res.rec >= 0) sent2 = ymStr(lastCtx.s + res.mddTrough) + '에 ' + mddBig + '까지 빠졌다가 ' + (res.rec - res.mddTrough) + '개월 만에 회복했어요.';
+    else sent2 = ymStr(lastCtx.s + res.mddTrough) + '에 ' + mddBig + '까지 빠진 뒤 아직 회복 전이에요. 오래 버틴 사람이 결국 이겨요.';
+  } else sent2 = '한 번도 마이너스로 빠지지 않았어요. 아주 매끄러운 길이었어요.';
+  var c2 = cnCard({ kicker: '제일 아팠던 순간', big: mddBig, sent: sent2, cls: 'cn-risk' });
+
+  var ui = null;
+  if (sc && sc.items) { for (var i = 0; i < sc.items.length; i++) if (sc.items[i].key === 'ui') ui = sc.items[i].raw; }
+  var c3big = (res.cagr >= 0 ? '+' : '−') + commas(Math.abs(res.cagr) * 100, 2) + '%';
+  var parts3 = [];
+  if (res.sharpe != null && isFinite(res.sharpe)) {
+    parts3.push('샤프 ' + commas(res.sharpe, 2) + '(' + (res.sharpe >= 1 ? '아주 알찬 효율' : res.sharpe >= 0.5 ? '괜찮은 효율' : '아쉬운 효율') + ')');
+  }
+  if (ui != null && isFinite(ui)) parts3.push('물린 고통(Ulcer) ' + commas(ui, 1) + '%로 ' + (ui <= 3 ? '낮은 편' : ui <= 7 ? '보통' : '높은 편'));
+  var sent3 = '연변동성 ' + pct(res.vol, 1) + ' · ' + (parts3.length ? parts3.join(' · ') + '이에요.' : '위험 조정 지표는 기간이 1년 이상이면 표시돼요.');
+  var c3 = cnCard({
+    kicker: state.mode === 'lump' ? '연평균 수익률 (CAGR)' : '연평균 수익률 (XIRR)',
+    big: c3big, sent: sent3, cls: res.cagr >= 0 ? 'cn-good' : 'cn-risk'
+  });
+  cnRender('Backtest', c1 + c2 + c3);
+}
+
+/* ② 투자시뮬 카드뉴스 */
+function renderSimCards() {
+  if (!lastSim) {
+    cnRender('Sim', cnEmptyCard('아직 시뮬레이션 결과가 없어요', '①에서 ETF를 1개 이상 담고 금액을 넣으면 2027년~ 투자 카드가 만들어져요.'));
+    return;
+  }
+  var isPast = state.simView === 'past';
+  var run = isPast ? lastSim.past : lastSim.future;
+  var H = state.simYears;
+  var modeTxt = isPast ? '실측 그대로' : '보수 가정';
+  var c1 = cnCard({
+    kicker: '보통 (P50) · ' + modeTxt, big: cnEok(run.p50Final),
+    sent: '2027년부터 ' + H + '년 뒤 ' + (isPast ? '실측 그대로' : '보수 가정') + ' 중간값이에요. 절반은 이보다 많고 절반은 적어요.'
+  });
+  var c2 = cnCard({
+    kicker: '운 나쁜 하위 10% (P10)', cls: 'cn-risk', big: cnEok(run.p10Final),
+    sent: '10번 중 1번은 이보다 적어요. 원금 이상일 확률은 ' + commas(run.survivePct * 100, 1) + '%예요.'
+  });
+  var c3 = cnCard({
+    kicker: '운 좋은 상위 10% (P90)', cls: 'cn-good', big: cnEok(run.p90Final),
+    sent: '10번 중 1번은 이만큼까지 불어나요. 상상보다 위쪽도 열려 있다는 뜻이에요.'
+  });
+  cnRender('Sim', c1 + c2 + c3);
+}
+
+/* ③ 파이어 카드뉴스 */
+function renderFireCards() {
+  if (!lastFire || !lastFireParams) {
+    cnRender('Fire', cnEmptyCard('아직 파이어 계산이 없어요', '①에서 ETF를 담고 파이어 시작 자산을 0보다 크게 설정하면 카드가 만들어져요.'));
+    return;
+  }
+  var sim = lastFire, p = lastFireParams, f1 = sim.rows[0];
+  var monthly = Math.round(f1.netLiving / 12);
+  var realMonthly = monthly / (1 + p.inflation);
+  var big1 = '월 ' + fmtKRW(monthly);
+  var c1 = cnCard({
+    kicker: '첫해 세후 월 수령', big: big1, small: big1.length >= 9,
+    sent: '세전 ' + cnWon(f1.grossWithdraw) + '을 꺼내 세금·건보를 떼고 실제로 쓰는 돈이에요. 오늘 가치로는 월 ' + cnWon(realMonthly) + '이에요.'
+  });
+  var tax1 = f1.capTax + f1.divTax + f1.healthAnnual;
+  var big2 = fmtKRW(Math.round(tax1));
+  var share = f1.grossWithdraw > 0 ? tax1 / f1.grossWithdraw * 100 : 0;
+  var sent2 = '첫해 인출액 ' + cnWon(f1.grossWithdraw) + ' 중 ' + commas(share, 1) + '%예요. 양도세 ' + cnWon(f1.capTax) + ' · 배당세 ' + cnWon(f1.divTax) + ' · 건보료 ' + cnWon(f1.healthAnnual) + '.';
+  if (f1.refund > 0) sent2 += ' 환급 ' + cnWon(f1.refund) + '을 빼면 순부담 ' + cnWon(tax1 - f1.refund) + '이에요.';
+  var c2 = cnCard({ kicker: '첫해 세금·건보료', cls: 'cn-risk', big: big2, small: big2.length >= 10, sent: sent2 });
+
+  var mc = lastFireMc && lastFireMc.future;
+  var c3;
+  if (mc) {
+    var sp = mc.survivePct * 100;
+    var sent3 = '1,000번 중 ' + mc.surviveCount.toLocaleString('ko-KR') + '번은 ' + sim.years + '년을 버텼어요. ';
+    if (sp >= 90) sent3 += '꽤 든든해요.';
+    else if (sp >= 70) sent3 += '대체로 버티지만 한 번쯤 흔들릴 수 있어요.';
+    else sent3 += '조금 더 모으거나 쓰는 돈을 줄이는 게 안전해요.';
+    c3 = cnCard({ kicker: sim.years + '년 버틸 확률 (1,000회)', big: commas(sp, 1) + '%', sent: sent3, cls: sp >= 90 ? 'cn-good' : (sp >= 70 ? '' : 'cn-risk') });
+  } else {
+    var detBig, detSent, detCls;
+    if (sim.depletedYear) { detBig = sim.depletedYear + '년차 고갈'; detSent = '기대수익률 그대로 가도 이때쯤 자산이 바닥나요.'; detCls = 'cn-risk'; }
+    else if (sim.shortfallYear) { detBig = sim.shortfallYear + '년차부터 부족'; detSent = '이때부터 생활비를 줄여야 할 수 있어요.'; detCls = 'cn-risk'; }
+    else { detBig = '고갈 없음'; detSent = sim.years + '년 동안 생활비를 다 쓰고도 자산이 남아요.'; detCls = 'cn-good'; }
+    c3 = cnCard({ kicker: sim.years + '년 버틸 확률', big: detBig, small: true, sent: detSent + ' 1,000회 확률은 이 탭에서 계산돼요.', cls: detCls });
+  }
+  cnRender('Fire', c1 + c2 + c3);
+}
+
+/* 🏠 부동산 카드뉴스 */
+function renderAptCards() {
+  if (!lastApt) {
+    cnRender('Apt', cnEmptyCard('아직 비교 결과가 없어요', '🏠 부동산 탭에서 집값과 금리를 정하면 카드가 만들어져요.'));
+    return;
+  }
+  var r = lastApt.r, o = lastApt.o;
+  var N = state.aptYears;
+  var sn = r.snaps[N];
+  var diff = sn.aptNet - sn.etfNet;
+  var aptWin = diff >= 0;
+  var c1;
+  if (Math.abs(diff) < 10000) {
+    c1 = cnCard({
+      kicker: '최종 승자 · 무승부', big: '거의 같아요', small: true,
+      sent: N + '년 뒤 순자산은 아파트 ' + fmtKRW(Math.round(sn.aptNet)) + ' vs ETF ' + fmtKRW(Math.round(sn.etfNet)) + '이에요.'
+    });
+  } else {
+    c1 = cnCard({
+      kicker: '최종 승자 · ' + (aptWin ? '🏠 아파트' : '📈 ETF') + ' (' + N + '년)', cls: aptWin ? 'cn-apt' : '',
+      big: (aptWin ? '+' : '−') + cnEok(Math.abs(diff)) + ' 차이',
+      sent: N + '년 뒤 순자산은 아파트 ' + fmtKRW(Math.round(sn.aptNet)) + ' vs ETF ' + fmtKRW(Math.round(sn.etfNet)) + '이에요.'
+    });
+  }
+  var c2;
+  if (o.mode === 'mortgage') {
+    var rentM = o.rentMonthly || 0;
+    var tot = 0;
+    for (var m = 1; m <= N * 12; m++) tot += rentM * Math.pow(1 + o.inflation, (m - 1) / 12);
+    c2 = cnCard({
+      kicker: '아끼는 월세 (귀속임대료)', big: '월 ' + fmtKRW(Math.round(rentM)), small: rentM >= 1e7,
+      sent: '내 집에 살아서 월세를 아끼는 셈이에요. 물가 ' + state.inflation.toFixed(1) + '% 반영 시 ' + N + '년 동안 약 ' + fmtKRW(Math.round(tot)) + '어치예요.'
+    });
+  } else {
+    var D = r.D, mInt = D * (o.rate / 100) / 12;
+    c2 = cnCard({
+      kicker: '전세 이자 부담', cls: 'cn-risk', big: '월 ' + fmtKRW(Math.round(mInt)), small: mInt >= 1e7,
+      sent: '전세보증금 ' + fmtKRW(Math.round(D)) + '의 연 ' + o.rate + '% 이자예요. ' + N + '년이면 약 ' + fmtKRW(Math.round(mInt * 12 * N)) + '을 이자로 내요.'
+    });
+  }
+  var cr = r.cross;
+  var liq = o.mode === 'mortgage'
+    ? '아파트는 대출 레버리지로 집값 상승을 키우고, ETF는 언제든 팔 수 있는 유동성이 강점이에요.'
+    : '전세는 적은 돈으로 집값 상승을 따라가고, ETF는 언제든 팔 수 있는 유동성이 강점이에요.';
+  var c3;
+  if (cr && cr.year <= N) {
+    c3 = cnCard({
+      kicker: '손익분기점', big: commas(cr.year, 1) + '년차',
+      sent: (cr.from === 'etf' ? 'ETF가 먼저 앞서다 ' : '아파트가 먼저 앞서다 ') + commas(cr.year, 1) + '년차부터 ' + (cr.to === 'apt' ? '아파트' : 'ETF') + '가 앞서요. ' + liq
+    });
+  } else {
+    c3 = cnCard({
+      kicker: '손익분기 없음', big: N + '년 내내 ' + (aptWin ? '🏠 아파트 우위' : '📈 ETF 우위'), small: true,
+      sent: N + '년 동안 한 번도 순위가 바뀌지 않았어요. ' + liq
+    });
+  }
+  cnRender('Apt', c1 + c2 + c3);
 }
 
 /* ---------- FIRE tab scheduler & switching ---------- */
@@ -7307,6 +7704,7 @@ function bindEvents() {
   syncToggles();
   updateProxyText();
   bindEvents();
+  cnBind();
   updateSum();
   recompute();
   var at = ssGet('activeTab');
