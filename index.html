@@ -1418,7 +1418,7 @@
         <button class="toggle" id="rebalSw" type="button" role="switch" aria-checked="true" aria-label="연 1회 리밸런싱"></button>
       </div>
       <div class="switch-row rebal-tax-row" id="rebalTaxRow">
-        <div><div class="sw-lab">리밸런싱 매도 양도세 반영 (22%, 연 250만 공제)</div><div class="cap" id="rebalTaxCap">매년 12월 목표 비중으로 되돌릴 때 파는 종목의 시세차익에 해외주식 양도소득세 22%(연 250만 원 공제)를 떼고 그만큼 덜 굴립니다.</div></div>
+        <div><div class="sw-lab">리밸런싱 매도 양도세 반영 (22%, 연 250만 공제)</div><div class="cap" id="rebalTaxCap">매년 12월 목표 비중으로 되돌릴 때 파는 종목의 시세차익에 해외주식 양도소득세 22%(연 250만 원 공제)를 떼고 그만큼 덜 굴립니다. 달러 기준에서는 매수·매도 시점 실제 USD/KRW 환율로 원화 차익을 계산해요.</div></div>
         <button class="toggle" id="rebalTaxSw" type="button" role="switch" aria-checked="false" aria-label="리밸런싱 매도 양도세 반영"></button>
       </div>
       <p class="cap rebal-tax-note" id="rebalTaxNote" hidden></p>
@@ -4561,7 +4561,7 @@ function syncToggles() {
   }
   var rtc = $id('rebalTaxCap');
   if (rtc) rtc.textContent = state.rebal
-    ? '매년 12월 목표 비중으로 되돌릴 때 파는 종목의 시세차익에 해외주식 양도소득세 22%(연 250만 원 공제)를 떼고 그만큼 덜 굴립니다.'
+    ? '매년 12월 목표 비중으로 되돌릴 때 파는 종목의 시세차익에 해외주식 양도소득세 22%(연 250만 원 공제)를 떼고 그만큼 덜 굴립니다. 달러 기준에서는 매수·매도 시점 실제 USD/KRW 환율로 원화 차익을 계산해요.'
     : '연 1회 리밸런싱을 켜야 적용됩니다. 지금은 리밸런싱을 하지 않아 양도세가 나지 않아요.';
   $id('taxSw').setAttribute('aria-checked', state.tax ? 'true' : 'false');
   $id('benchToggle').classList.toggle('on', state.bench);
