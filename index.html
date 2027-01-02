@@ -1091,6 +1091,16 @@
     .purpose-txt { font-size: 14.5px; }
     .sec-purpose { font-size: 13px; }
   }
+  .hero-card details.tech-fold { margin-top: 10px; }
+  .hero-card details.tech-fold > summary {
+    background: rgb(255 255 255 / .10); border: 1px solid rgb(255 255 255 / .20);
+    color: #FFFFFF; font-size: 13.5px;
+  }
+  .hero-card details.tech-fold > summary .chev-r { color: #FFFFFF; opacity: .85; }
+  .hero-card details.tech-fold .tf-body {
+    background: rgb(255 255 255 / .08); color: rgb(255 255 255 / .88);
+  }
+  .hero-card details.tech-fold .tf-body b { color: #FFFFFF; }
 
 </style>
 </head>
@@ -1538,7 +1548,10 @@
       <div class="h-tile"><div class="h-tlab">상위 10% (P90)</div><div class="h-tval" id="shP90">—</div></div>
       <div class="h-tile"><div class="h-tlab">중위 누적수익률</div><div class="h-tval" id="shGain">—</div></div>
     </div>
-    <div class="h-note" id="shNote"></div>
+    <details class="tech-fold" id="shNoteFold">
+      <summary><span>📐 자세한 계산 원리·학문적 설명 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="tf-body"><div id="shNote"></div></div>
+    </details>
     <details class="glossary">
       <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="gloss-list">
@@ -1713,7 +1726,10 @@
     </div>
     <div class="h-tax" id="fhTax" hidden></div>
     <div class="fy-warn" id="fhWarn" hidden></div>
-    <div class="h-note" id="fhNote"></div>
+    <details class="tech-fold" id="fhNoteFold">
+      <summary><span>📐 자세한 계산 원리·학문적 설명 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="tf-body"><div id="fhNote"></div></div>
+    </details>
     <details class="glossary">
       <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="gloss-list">
@@ -2052,7 +2068,10 @@
       <div class="h-tile"><div class="h-tlab">잔여대출</div><div class="h-tval" id="ahLoan">—</div></div>
       <div class="h-tile"><div class="h-tlab">ETF 세전</div><div class="h-tval" id="ahGross">—</div></div>
     </div>
-    <div class="h-note" id="ahNote"></div>
+    <details class="tech-fold" id="ahNoteFold">
+      <summary><span>📐 자세한 계산 원리·학문적 설명 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="tf-body"><div id="ahNote"></div></div>
+    </details>
     <details class="glossary">
       <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
       <dl class="gloss-list">
