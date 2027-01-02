@@ -754,6 +754,181 @@
   .sp-note b { color: var(--text); font-weight: 700; }
   .score-empty { padding: 10px 0 2px; }
 
+  /* ---------- v13: readability & easy-explanation pass ---------- */
+  :root { --quiet: #4E5560; --faint: #7A818D; }
+  @media (prefers-color-scheme: dark) {
+    :root { --quiet: #C6CAD3; --faint: #979DA9; }
+  }
+  body { font-size: 16px; line-height: 1.58; }
+  h1 { font-size: 22px; line-height: 1.28; }
+  h2 { font-size: 18px; line-height: 1.32; }
+  .cap { font-size: 13px; line-height: 1.6; }
+  .wrap { gap: 14px; }
+  .card { padding: 18px 16px; }
+  .sec-head { margin-bottom: 12px; }
+
+  /* hero: bigger numbers & breathing room */
+  .hero-card { padding: 20px 18px 18px; }
+  .h-lab { font-size: 13.5px; line-height: 1.45; }
+  .h-big { font-size: clamp(34px, 9.4vw, 44px); line-height: 1.14; margin-top: 4px; }
+  .h-big.sm { font-size: clamp(25px, 7vw, 36px); }
+  .h-sub { font-size: 13.5px; line-height: 1.5; margin-top: 5px; }
+  .h-meta { margin-top: 11px; }
+  .h-chip { font-size: 12px; padding: 6px 12px; line-height: 1.45; }
+  .h-grid { gap: 9px; margin-top: 14px; }
+  .h-tile { padding: 11px 11px; border-radius: 14px; }
+  .h-tlab { font-size: 12px; }
+  .h-tval { font-size: clamp(15px, 4.3vw, 17px); margin-top: 3px; }
+  .h-note { font-size: 12.5px; line-height: 1.65; margin-top: 12px; }
+  .h-real, .h-tax { font-size: 13.5px; }
+  .h-real b, .h-tax b { font-size: 15px; }
+  .h-real span, .h-tax span { font-size: 12.5px; }
+
+  /* "한 줄 쉬운 결론" box inside each hero */
+  .tldr-box {
+    margin-top: 13px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    background: rgb(255 255 255 / .13);
+    border: 1px solid rgb(255 255 255 / .28);
+    color: #FFFFFF;
+  }
+  .tldr-lab { font-size: 12.5px; font-weight: 800; color: #93C5FD; letter-spacing: .01em; margin-bottom: 4px; }
+  .tldr-txt { font-size: 17px; font-weight: 700; line-height: 1.58; letter-spacing: -.01em; word-break: keep-all; }
+  .tldr-txt b { font-weight: 800; color: #93C5FD; }
+  .tldr-txt .tl-up { color: #6EE7B7; }
+  .tldr-txt .tl-down { color: #FCA5A5; }
+  @media (min-width: 920px) { .tldr-txt { font-size: 18px; } }
+
+  /* "처음 보시나요? 용어 쉽게 보기" accordion inside hero */
+  details.glossary { margin-top: 12px; }
+  details.glossary > summary {
+    list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 46px; padding: 10px 13px; border-radius: 12px;
+    background: rgb(255 255 255 / .10); border: 1px solid rgb(255 255 255 / .20);
+    font-size: 14px; font-weight: 700; cursor: pointer; color: #FFFFFF;
+  }
+  details.glossary > summary::-webkit-details-marker { display: none; }
+  details.glossary > summary .chev-r { color: #FFFFFF; opacity: .85; }
+  details.glossary[open] > summary .chev-r { transform: rotate(180deg); }
+  .gloss-list { margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+  .gloss-row {
+    display: grid; grid-template-columns: minmax(92px, 128px) minmax(0, 1fr); gap: 8px;
+    padding: 9px 11px; border-radius: 11px; background: rgb(255 255 255 / .08);
+  }
+  .gloss-row dt { font-size: 13.5px; font-weight: 800; color: #FFFFFF; line-height: 1.45; }
+  .gloss-row dd { margin: 0; font-size: 13.5px; line-height: 1.58; color: rgb(255 255 255 / .9); }
+  @media (max-width: 430px) {
+    .gloss-row { grid-template-columns: 1fr; gap: 2px; }
+  }
+
+  /* readable captions, labels, tables & notes everywhere */
+  .etf-name { font-size: 15px; }
+  .etf-name span { font-size: 13px; }
+  .etf-meta { font-size: 13px; line-height: 1.45; }
+  .field label { font-size: 13.5px; }
+  .chip { font-size: 14px; }
+  .seg button { font-size: 14px; }
+  .seg.sm button { font-size: 13px; }
+  .seg.grid2 button span { font-size: 13.5px; }
+  .seg.grid2 button small { font-size: 12px; }
+  .seg.grow3 button { font-size: 13px; }
+  .sw-lab { font-size: 15px; }
+  .mini-chip { font-size: 13px; }
+  .act-chip { font-size: 13px; }
+  .act-empty, .cat-cap, .picked-empty { font-size: 13px; }
+  .tag { font-size: 12px; }
+  .proxy-tag { font-size: 12px; }
+  .proxy-head b { font-size: 15px; }
+  .legend { font-size: 13px; gap: 8px 14px; }
+  .story-line { font-size: 18px; line-height: 1.4; }
+  .story-line small { font-size: 13px; line-height: 1.55; margin-top: 4px; }
+  .ctxbar { font-size: 13px; }
+  .step-head b { font-size: 15px; }
+  .step-num { width: 22px; height: 22px; font-size: 12px; }
+  .pc-main b { font-size: 14.5px; }
+  .pc-main small { font-size: 12px; line-height: 1.3; }
+  .pick-chip { min-height: 54px; }
+  .sum-badge { font-size: 13.5px; }
+  .btn-fill { font-size: 14px; }
+  .btn-fill.sm { font-size: 13px; }
+  .swr-row label, .sub-row label { font-size: 14.5px; }
+  .swr-val { font-size: 19px; }
+  .sub-val { font-size: 18px; }
+  .fm-top b { font-size: 15px; }
+  .fm-big { font-size: 32px; }
+  .fm-sub { font-size: 14px; }
+  .fm-sub2 { font-size: 13px; }
+  .alt-name { font-size: 14px; }
+  .alt-vals b { font-size: 16px; }
+  .alt-vals span { font-size: 13px; }
+  .fire-note { font-size: 13px; line-height: 1.65; }
+  .fire-health-box { font-size: 13px; line-height: 1.65; }
+  .fy-warn { font-size: 13.5px; }
+  .cnav-sum, .cnav-detail { font-size: 13.5px; }
+  .cnav-table { font-size: 12.5px; }
+  .corr-sum, .year-sum, .fm-extra { font-size: 13.5px; line-height: 1.65; }
+  .corr-sum { font-size: 13.5px; }
+  .risk-readout { font-size: 13.5px; }
+  .risk-scrub .rs-l, .risk-scrub .rs-r { font-size: 12.5px; }
+  .apt-note { font-size: 13px; line-height: 1.6; }
+  .apt-tbl { font-size: 13px; }
+  .apt-tbl th { font-size: 12px; }
+  .apt-cmp { font-size: 13.5px; }
+  .apt-cmp th { font-size: 12.5px; }
+  .ratio-table { font-size: 13.5px; }
+  .ratio-table th, .ratio-table td { padding: 8px 4px; }
+  details.ratio-wrap summary { font-size: 14px; }
+  .score-details summary { font-size: 14px; }
+  .fire-cmp { font-size: 13.5px; }
+  .fire-cmp th { font-size: 12.5px; }
+  .fire-cmp td:first-child small { font-size: 12px; line-height: 1.45; }
+  table.fire-detail { font-size: 13px; }
+  .score-panel-body { font-size: 13px; line-height: 1.65; }
+  .sp-block > b { font-size: 14px; }
+  .sp-table { font-size: 12.5px; }
+  .sp-note { font-size: 12.5px; }
+  .sp-list li { line-height: 1.6; }
+  .score-verdict { font-size: 14.5px; line-height: 1.55; }
+  .score-verdict .sc-cue { font-size: 13px; line-height: 1.55; }
+  .sc-name { font-size: 13.5px; }
+  .sc-name .sc-raw { font-size: 12.5px; }
+  .sc-pts { font-size: 12.5px; }
+  .sc-pts b { font-size: 14px; }
+  .sc-rule { font-size: 12px; line-height: 1.5; }
+  .score-norm-badge { font-size: 11.5px; max-width: 180px; }
+  .score-grade-cap { font-size: 13px; }
+  .sc-bar { height: 10px; }
+  .score-rows { gap: 12px; }
+  .mc-cmp-head { font-size: 14px; }
+  .mc-cmp-head .on-tag { font-size: 11px; padding: 3px 7px; }
+  .mc-cmp-sub { font-size: 12px; line-height: 1.45; min-height: 34px; }
+  .mc-cmp-kv { font-size: 12.5px; }
+  .mc-cmp-kv b { font-size: 14px; }
+  .mc-cmp-kv.lead b { font-size: 17px; }
+  .mc-cmp-foot { font-size: 11.5px; }
+  .mc-compare-cap { font-size: 13px; line-height: 1.6; }
+  .crash-badge .cb-l { font-size: 12px; }
+  .crash-badge .cb-v { font-size: 23px; }
+  .crash-badge .cb-s { font-size: 12px; }
+  .cs-line { font-size: 13.5px; line-height: 1.6; }
+  .rev-l { font-size: 12.5px; line-height: 1.45; }
+  .rev-v { font-size: 21px; }
+  .rev-s { font-size: 11.5px; line-height: 1.45; }
+  .fx-line { font-size: 13px; line-height: 1.6; }
+  .st-l { font-size: 12.5px; }
+  .st-v { font-size: 15px; }
+  .st-s { font-size: 12px; }
+  .roll-stats .st-l { font-size: 12px; }
+  .roll-stats .st-v { font-size: 17px; }
+  .roll-stats .st-s { font-size: 12px; }
+  .ax { font-size: 12px; }
+  .tip { font-size: 13px; }
+  .tabbar button { font-size: 12px; }
+  @media (min-width: 560px) { .tabbar button { font-size: 14px; } }
+  .inp.ro { font-size: 14px; }
+  .pair-row .sel { font-size: 13.5px; }
+
 </style>
 </head>
 <body>
@@ -777,18 +952,37 @@
     <div class="h-big" id="hFinal">—</div>
     <div class="h-sub" id="hSub">—</div>
     <div class="h-meta"><span class="h-chip" id="hChip">—</span></div>
+    <div class="tldr-box" id="tldrBacktest">
+      <div class="tldr-lab">한 줄 쉬운 결론</div>
+      <div class="tldr-txt">계산 중…</div>
+    </div>
     <div class="h-grid">
       <div class="h-tile"><div class="h-tlab">총 투자원금</div><div class="h-tval" id="hInv">—</div></div>
       <div class="h-tile"><div class="h-tlab">누적수익률</div><div class="h-tval" id="hRet">—</div></div>
-      <div class="h-tile"><div class="h-tlab">연평균 수익률</div><div class="h-tval" id="hCagr">—</div></div>
-      <div class="h-tile"><div class="h-tlab">최대낙폭</div><div class="h-tval" id="hMdd">—</div></div>
-      <div class="h-tile"><div class="h-tlab">연변동성</div><div class="h-tval" id="hVol">—</div></div>
-      <div class="h-tile"><div class="h-tlab">샤프(4%)</div><div class="h-tval" id="hSharpe">—</div></div>
+      <div class="h-tile"><div class="h-tlab">연평균 수익률 (CAGR)</div><div class="h-tval" id="hCagr">—</div></div>
+      <div class="h-tile"><div class="h-tlab">최대 낙폭 (MDD)</div><div class="h-tval" id="hMdd">—</div></div>
+      <div class="h-tile"><div class="h-tlab">연변동성 (출렁임)</div><div class="h-tval" id="hVol">—</div></div>
+      <div class="h-tile"><div class="h-tlab">샤프 (위험 대비 수익)</div><div class="h-tval" id="hSharpe">—</div></div>
     </div>
     <div class="h-real" id="hReal" hidden></div>
     <div class="h-tax" id="hTax" hidden></div>
     <div class="h-tax" id="hDivTax" hidden></div>
     <div class="h-note" id="hNote"></div>
+    <details class="glossary">
+      <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <dl class="gloss-list">
+        <div class="gloss-row"><dt>CAGR</dt><dd>연평균 복리 수익률 — 매년 똑같이 이만큼씩 자란 셈이에요.</dd></div>
+        <div class="gloss-row"><dt>XIRR</dt><dd>적립식 실제 연수익률 — 매달 넣은 시점까지 반영한 진짜 연이율이에요.</dd></div>
+        <div class="gloss-row"><dt>MDD</dt><dd>최대 낙폭 — 고점 대비 가장 많이 빠졌던 아픈 순간이에요.</dd></div>
+        <div class="gloss-row"><dt>샤프 · 소르티노 · 칼마</dt><dd>흔들림 · 하락 · 최악 낙폭에 비해 얼마나 알차게 벌었는지 보는 점수예요.</dd></div>
+        <div class="gloss-row"><dt>Ulcer Index</dt><dd>물림 고통 지수 — 깊고 오래 물릴수록 커지는 스트레스예요.</dd></div>
+        <div class="gloss-row"><dt>P10 · P50 · P90</dt><dd>운 나쁜 하위 10% · 딱 중간 · 운 좋은 상위 10%예요.</dd></div>
+        <div class="gloss-row"><dt>양도차익</dt><dd>원금을 빼고 실제로 남긴 순수익 — 판 만큼만 22% 과세, 연 250만 원 공제예요.</dd></div>
+        <div class="gloss-row"><dt>귀속임대료</dt><dd>내 집에 살아서 매달 아끼는 월세 효과예요.</dd></div>
+        <div class="gloss-row"><dt>시퀀스 리스크</dt><dd>은퇴 직후에 하락장을 만나는 순서 운이에요. 같은 평균 수익률도 순서에 따라 결과가 크게 달라져요.</dd></div>
+        <div class="gloss-row"><dt>배당성장률 (DGR)</dt><dd>매년 배당금이 스스로 얼마나 커지는지를 나타내요.</dd></div>
+      </dl>
+    </details>
   </div>
 
   <!-- 🏆 포트폴리오 종합 점수 (10인 위원회 합의 배점) -->
@@ -1046,7 +1240,7 @@
 
     <section class="card">
       <div class="sec-head">
-        <div><h2>Return–Risk Profile</h2><p class="cap" id="riskCap">—</p></div>
+        <div><h2>Return–Risk Profile (수익 vs 위험 지도)</h2><p class="cap" id="riskCap">—</p></div>
       </div>
       <div class="field-row">
         <div class="field">
@@ -1088,7 +1282,7 @@
 
     <section class="card">
       <div class="sec-head">
-        <div><h2>상관계수 매트릭스</h2><p class="cap" id="corrCap">—</p></div>
+        <div><h2>상관계수 매트릭스 (같이 움직이는 정도)</h2><p class="cap" id="corrCap">—</p></div>
       </div>
       <div id="corrTop"></div>
       <div class="corr-wrap">
@@ -1117,7 +1311,7 @@
 
     <section class="card">
       <div class="sec-head">
-        <div><h2>MDD 언더워터</h2><p class="cap" id="mddCap">—</p></div>
+        <div><h2>MDD 언더워터 (최대 하락 구간)</h2><p class="cap" id="mddCap">—</p></div>
       </div>
       <div class="chart-wrap">
         <div class="svgbox" id="mddSvg"></div>
@@ -1146,6 +1340,10 @@
     <div class="h-big" id="shBig">—</div>
     <div class="h-sub" id="shSub">—</div>
     <div class="h-meta"><span class="h-chip" id="shChip">—</span></div>
+    <div class="tldr-box" id="tldrSim">
+      <div class="tldr-lab">한 줄 쉬운 결론</div>
+      <div class="tldr-txt">계산 중…</div>
+    </div>
     <div class="h-grid">
       <div class="h-tile"><div class="h-tlab">총 투자원금</div><div class="h-tval" id="shInv">—</div></div>
       <div class="h-tile"><div class="h-tlab">생존율 (원금 이상)</div><div class="h-tval" id="shSurv">—</div></div>
@@ -1155,6 +1353,21 @@
       <div class="h-tile"><div class="h-tlab">중위 누적수익률</div><div class="h-tval" id="shGain">—</div></div>
     </div>
     <div class="h-note" id="shNote"></div>
+    <details class="glossary">
+      <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <dl class="gloss-list">
+        <div class="gloss-row"><dt>CAGR</dt><dd>연평균 복리 수익률 — 매년 똑같이 이만큼씩 자란 셈이에요.</dd></div>
+        <div class="gloss-row"><dt>XIRR</dt><dd>적립식 실제 연수익률 — 매달 넣은 시점까지 반영한 진짜 연이율이에요.</dd></div>
+        <div class="gloss-row"><dt>MDD</dt><dd>최대 낙폭 — 고점 대비 가장 많이 빠졌던 아픈 순간이에요.</dd></div>
+        <div class="gloss-row"><dt>샤프 · 소르티노 · 칼마</dt><dd>흔들림 · 하락 · 최악 낙폭에 비해 얼마나 알차게 벌었는지 보는 점수예요.</dd></div>
+        <div class="gloss-row"><dt>Ulcer Index</dt><dd>물림 고통 지수 — 깊고 오래 물릴수록 커지는 스트레스예요.</dd></div>
+        <div class="gloss-row"><dt>P10 · P50 · P90</dt><dd>운 나쁜 하위 10% · 딱 중간 · 운 좋은 상위 10%예요.</dd></div>
+        <div class="gloss-row"><dt>양도차익</dt><dd>원금을 빼고 실제로 남긴 순수익 — 판 만큼만 22% 과세, 연 250만 원 공제예요.</dd></div>
+        <div class="gloss-row"><dt>귀속임대료</dt><dd>내 집에 살아서 매달 아끼는 월세 효과예요.</dd></div>
+        <div class="gloss-row"><dt>시퀀스 리스크</dt><dd>은퇴 직후에 하락장을 만나는 순서 운이에요. 같은 평균 수익률도 순서에 따라 결과가 크게 달라져요.</dd></div>
+        <div class="gloss-row"><dt>배당성장률 (DGR)</dt><dd>매년 배당금이 스스로 얼마나 커지는지를 나타내요.</dd></div>
+      </dl>
+    </details>
   </div>
 
   <div class="controls fire-controls">
@@ -1250,6 +1463,10 @@
     <div class="h-big" id="fhMonth">—</div>
     <div class="h-sub" id="fhMonthSub">—</div>
     <div class="h-meta"><span class="h-chip" id="fhChip">—</span></div>
+    <div class="tldr-box" id="tldrFire">
+      <div class="tldr-lab">한 줄 쉬운 결론</div>
+      <div class="tldr-txt">계산 중…</div>
+    </div>
     <div class="h-grid">
       <div class="h-tile"><div class="h-tlab">첫해 세금·건보</div><div class="h-tval" id="ftTax">—</div></div>
       <div class="h-tile"><div class="h-tlab">첫해 세전 인출</div><div class="h-tval" id="ftGross">—</div></div>
@@ -1261,6 +1478,21 @@
     <div class="h-tax" id="fhTax" hidden></div>
     <div class="fy-warn" id="fhWarn" hidden></div>
     <div class="h-note" id="fhNote"></div>
+    <details class="glossary">
+      <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <dl class="gloss-list">
+        <div class="gloss-row"><dt>CAGR</dt><dd>연평균 복리 수익률 — 매년 똑같이 이만큼씩 자란 셈이에요.</dd></div>
+        <div class="gloss-row"><dt>XIRR</dt><dd>적립식 실제 연수익률 — 매달 넣은 시점까지 반영한 진짜 연이율이에요.</dd></div>
+        <div class="gloss-row"><dt>MDD</dt><dd>최대 낙폭 — 고점 대비 가장 많이 빠졌던 아픈 순간이에요.</dd></div>
+        <div class="gloss-row"><dt>샤프 · 소르티노 · 칼마</dt><dd>흔들림 · 하락 · 최악 낙폭에 비해 얼마나 알차게 벌었는지 보는 점수예요.</dd></div>
+        <div class="gloss-row"><dt>Ulcer Index</dt><dd>물림 고통 지수 — 깊고 오래 물릴수록 커지는 스트레스예요.</dd></div>
+        <div class="gloss-row"><dt>P10 · P50 · P90</dt><dd>운 나쁜 하위 10% · 딱 중간 · 운 좋은 상위 10%예요.</dd></div>
+        <div class="gloss-row"><dt>양도차익</dt><dd>원금을 빼고 실제로 남긴 순수익 — 판 만큼만 22% 과세, 연 250만 원 공제예요.</dd></div>
+        <div class="gloss-row"><dt>귀속임대료</dt><dd>내 집에 살아서 매달 아끼는 월세 효과예요.</dd></div>
+        <div class="gloss-row"><dt>시퀀스 리스크</dt><dd>은퇴 직후에 하락장을 만나는 순서 운이에요. 같은 평균 수익률도 순서에 따라 결과가 크게 달라져요.</dd></div>
+        <div class="gloss-row"><dt>배당성장률 (DGR)</dt><dd>매년 배당금이 스스로 얼마나 커지는지를 나타내요.</dd></div>
+      </dl>
+    </details>
   </div>
 
   <div class="controls fire-controls">
@@ -1318,14 +1550,14 @@
       </div>
 
       <div class="fire-sec-sub">
-        <div class="sub-row" style="margin-top:0"><label for="swrRange">성장·기타 자산 인출률(SWR)</label><div class="sub-val" id="swrVal">4.0%</div></div>
+        <div class="sub-row" style="margin-top:0"><label for="swrRange">인출률 (SWR · 매년 꺼내 쓰는 비율)</label><div class="sub-val" id="swrVal">4.0%</div></div>
         <input class="rng" id="swrRange" type="range" min="3" max="4.5" step="0.1" value="4" aria-label="안전 인출률">
       </div>
       <p class="fire-note" style="margin-top:8px">SCHD처럼 <b>배당만</b>으로 둔 자산은 원금을 팔지 않고 배당금만 생활비로 쓰고, 나머지 자산은 SWR만큼 팔아 씁니다. 칩을 눌러 자산별로 배당만 ↔ SWR을 바꿀 수 있습니다.</p>
       <div class="chips" id="fireChips" style="margin-top:8px"></div>
 
       <div class="fire-sec-sub" id="dgrSec">
-        <div class="sub-row" style="margin-top:0"><label for="fireDgr">연 배당성장률 (DGR · 배당만 자산)</label><div class="sub-val" id="fireDgrVal">5.0%</div></div>
+        <div class="sub-row" style="margin-top:0"><label for="fireDgr">연 배당성장률 (DGR · 배당금이 매년 커지는 속도 · 배당만 자산)</label><div class="sub-val" id="fireDgrVal">5.0%</div></div>
         <div class="chips" id="dgrChips" aria-label="배당성장률 빠른 선택">
           <button class="chip" type="button" data-dgr="5">보수 5%</button>
           <button class="chip" type="button" data-dgr="infl">물가연동</button>
@@ -1516,6 +1748,10 @@
     <div class="h-big" id="ahWinner">—</div>
     <div class="h-sub" id="ahSub">—</div>
     <div class="h-meta"><span class="h-chip" id="ahChip">—</span></div>
+    <div class="tldr-box" id="tldrApt">
+      <div class="tldr-lab">한 줄 쉬운 결론</div>
+      <div class="tldr-txt">계산 중…</div>
+    </div>
     <div class="h-grid">
       <div class="h-tile"><div class="h-tlab">🏠 아파트 순자산</div><div class="h-tval" id="ahApt">—</div></div>
       <div class="h-tile"><div class="h-tlab">📈 ETF 세후</div><div class="h-tval" id="ahEtf">—</div></div>
@@ -1525,6 +1761,21 @@
       <div class="h-tile"><div class="h-tlab">ETF 세전</div><div class="h-tval" id="ahGross">—</div></div>
     </div>
     <div class="h-note" id="ahNote"></div>
+    <details class="glossary">
+      <summary><span>📘 처음 보시나요? 용어 쉽게 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <dl class="gloss-list">
+        <div class="gloss-row"><dt>CAGR</dt><dd>연평균 복리 수익률 — 매년 똑같이 이만큼씩 자란 셈이에요.</dd></div>
+        <div class="gloss-row"><dt>XIRR</dt><dd>적립식 실제 연수익률 — 매달 넣은 시점까지 반영한 진짜 연이율이에요.</dd></div>
+        <div class="gloss-row"><dt>MDD</dt><dd>최대 낙폭 — 고점 대비 가장 많이 빠졌던 아픈 순간이에요.</dd></div>
+        <div class="gloss-row"><dt>샤프 · 소르티노 · 칼마</dt><dd>흔들림 · 하락 · 최악 낙폭에 비해 얼마나 알차게 벌었는지 보는 점수예요.</dd></div>
+        <div class="gloss-row"><dt>Ulcer Index</dt><dd>물림 고통 지수 — 깊고 오래 물릴수록 커지는 스트레스예요.</dd></div>
+        <div class="gloss-row"><dt>P10 · P50 · P90</dt><dd>운 나쁜 하위 10% · 딱 중간 · 운 좋은 상위 10%예요.</dd></div>
+        <div class="gloss-row"><dt>양도차익</dt><dd>원금을 빼고 실제로 남긴 순수익 — 판 만큼만 22% 과세, 연 250만 원 공제예요.</dd></div>
+        <div class="gloss-row"><dt>귀속임대료</dt><dd>내 집에 살아서 매달 아끼는 월세 효과예요.</dd></div>
+        <div class="gloss-row"><dt>시퀀스 리스크</dt><dd>은퇴 직후에 하락장을 만나는 순서 운이에요. 같은 평균 수익률도 순서에 따라 결과가 크게 달라져요.</dd></div>
+        <div class="gloss-row"><dt>배당성장률 (DGR)</dt><dd>매년 배당금이 스스로 얼마나 커지는지를 나타내요.</dd></div>
+      </dl>
+    </details>
   </div>
 
   <div class="controls">
@@ -3743,6 +3994,33 @@ function computeDivTaxCmp(allocs, s, e, mainAmt, fxArg, monthly, stepRate) {
     return { pre: pre, post: post };
   } catch (err) { return null; }
 }
+/* ---------- v13: plain-Korean one-line conclusions ---------- */
+function setTldr(id, html) {
+  var el = $id(id);
+  if (!el) return;
+  el.innerHTML = '<div class="tldr-lab">한 줄 쉬운 결론</div><div class="tldr-txt">' + html + '</div>';
+}
+function fmtYearsKo(months) {
+  var y = months / 12;
+  if (y < 1) return Math.max(1, Math.round(months)) + '개월';
+  var r = Math.round(y * 10) / 10;
+  return (Math.abs(r - Math.round(r)) < 0.05 ? String(Math.round(r)) : r.toFixed(1)) + '년';
+}
+function plainMoney(v) { return curMode() === 'krw' ? fmtKRW(Math.round(v)) : fmtUSD0(v); }
+function renderBacktestTldr(res) {
+  var amtTxt = plainMoney(res.invested);
+  var finTxt = plainMoney(res.finalVal);
+  var yrTxt = fmtYearsKo(res.W);
+  var txt;
+  if (state.mode === 'lump') txt = '원금 <b>' + amtTxt + '</b>을 넣고 ';
+  else txt = yrTxt + ' 동안 <b>' + amtTxt + '</b>을 넣어 ';
+  var up = res.finalVal >= res.invested;
+  if (state.mode === 'lump') txt += yrTxt + ' 뒤 <b>' + finTxt + '</b>' + (up ? '이 됐어요. ' : '으로 줄었어요. ');
+  else txt += '<b>' + finTxt + '</b>' + (up ? '이 됐어요. ' : '으로 줄었어요. ');
+  if (res.mdd < -0.001) txt += '가장 크게 빠졌을 때는 <b class="tl-down">' + pct(res.mdd, 1).replace('-', '−') + '</b>까지 줄었어요.';
+  else txt += '한 번도 마이너스로 빠지지 않았어요.';
+  setTldr('tldrBacktest', txt);
+}
 function renderHero(res, s, e) {
   var krw = curMode() === 'krw';
   var fx = fxSummary(s, e);
@@ -3798,6 +4076,7 @@ function renderHero(res, s, e) {
     (krw ? '원화 환노출 기준: 매월 실제 USD/KRW 환율로 환산·평가.' : '달러 기준: 환율 변동 제외(환헤지 근사).') +
     ' 평가금액은 배당 재투자 Total Return 기준(' + (state.divTaxOn ? '배당세 15% 차감 세후' : '세전 Yahoo adjclose') + ').' +
     ((state.realView || state.gainsTax) ? ' 실질 가치 = 명목 ÷ (1+인플레이션)^(' + yrs.toFixed(1) + '년). 양도세는 최종 평가액 기준 일시 전량 매도 가정 근사치이며 ISA/연금저축 과세이연·분할매도(연 250만 원 반복공제) 시 세금이 크게 줄어듭니다.' : '');
+  renderBacktestTldr(res);
 }
 
 /* ---------- render: portfolio composite score (10-member panel) ---------- */
@@ -4662,6 +4941,31 @@ function fireTickStep(years) {
   return 20;
 }
 
+function renderFireTldr() {
+  if (!lastFire || !lastFireParams) {
+    setTldr('tldrFire', '파이어 시작 자산을 0보다 크게 설정하면 여기에 쉬운 결론이 표시돼요.');
+    return;
+  }
+  var sim = lastFire, p = lastFireParams;
+  var f1 = sim.rows[0];
+  var monthly = Math.round(f1.netLiving / 12);
+  var txt = '지금 자산으로 은퇴하면 첫해에는 매달 <b>' + fmtKRW(monthly) + '</b>(세후)을 쓰게 돼요. ';
+  var mc = lastFireMc && lastFireMc.future;
+  if (mc) {
+    var sp = mc.survivePct * 100;
+    txt += sim.years + '년을 버틸 확률은 <b>' + commas(sp, 1) + '%</b>예요';
+    if (sp >= 90) txt += ' — 꽤 든든해요.';
+    else if (sp >= 70) txt += ' — 대체로 버티지만 한 번쯤 흔들릴 수 있어요.';
+    else txt += ' — 조금 더 모으거나 쓰는 돈을 줄이는 게 안전해요.';
+  } else if (sim.depletedYear) {
+    txt += '다만 ' + sim.depletedYear + '년차에 자산이 바닥나요.';
+  } else if (sim.shortfallYear) {
+    txt += sim.shortfallYear + '년차부터는 생활비를 줄여야 할 수 있어요.';
+  } else {
+    txt += sim.years + '년 동안 고갈 없이 버텨요.';
+  }
+  setTldr('tldrFire', txt);
+}
 function renderFireEmpty(msg) {
   lastFire = null; lastFireParams = null;
   $id('fhMonth').textContent = '—';
@@ -4692,6 +4996,7 @@ function renderFireEmpty(msg) {
   lastFireMc = null; lastCrashData = null;
   if (typeof renderCrash === 'function') renderCrash();
   if (typeof renderFireReverse === 'function') renderFireReverse(null, null);
+  renderFireTldr();
 }
 
 function healthDetailHtml(h, p, row) {
@@ -5079,6 +5384,7 @@ function recomputeFire() {
   renderFireReverse(p, ri);
   if (activeTab === 'fire') { recomputeFireMc(); } else { lastFireMc = null; }
   updateCtxBars();
+  renderFireTldr();
 }
 
 /* ---------- render: calendar-year return bars ---------- */
@@ -5407,6 +5713,7 @@ function renderEmpty(subMsg) {
   $id('corrNote').textContent = '';
   $id('contribNav').hidden = true;
   lastContrib = null;
+  setTldr('tldrBacktest', 'ETF를 1개 이상 담으면 여기에 쉬운 결론이 표시돼요.');
 }
 
 /* ---------- main recompute ---------- */
@@ -5586,6 +5893,7 @@ function renderSimEmpty(msg) {
   var sn = $id('simNote'); if (sn) sn.textContent = '';
   var fxs = $id('fxReadout'); if (fxs) fxs.innerHTML = '<p class="cap">①에서 ETF 비중과 금액을 설정하면 환율 스트레스를 계산합니다.</p>';
   var fxc = $id('fxStressCap'); if (fxc) fxc.textContent = '—';
+  setTldr('tldrSim', '①에서 ETF를 1개 이상 담으면 2027년부터의 쉬운 결론이 여기에 표시돼요.');
 }
 
 function renderSim() {
@@ -5665,6 +5973,9 @@ function renderSim() {
   var gainPct = inv > 0 ? (run.p50Final / inv - 1) : 0;
   $id('shGain').textContent = (gainPct >= 0 ? '+' : '−') + commas(Math.abs(gainPct) * 100, 1) + '%';
   $id('shNote').textContent = '2027년 1월부터 ①의 포트폴리오(' + ctxPortfolioLabel(allocs) + ')에 ' + contribLabel(amt) + (amt.step > 0 ? ' (매년 물가 연동 증액)' : '') + '을 넣는다고 가정한 1,000회 시뮬레이션입니다. 📊 ① 실측 그대로는 ① 기간의 실제 월별 수익률을 12개월 블록으로 리샘플링하고, 🛡️ 보수 가정은 슬라이더 기대수익률 + 실측 변동성의 로그정규분포(중앙값 = 기대수익률의 복리 경로)를 씁니다. 원화 환노출·세금은 ①의 세전/세후 기준을 따르며, ③ 파이어의 시작 자산은 선택한 분포의 P50으로 전달됩니다.';
+  setTldr('tldrSim', '2027년부터 ' + H + '년 동안 똑같이 굴리면 ' + (isPast ? '(📊 ① 실측 그대로)' : '(🛡️ 보수 가정)') +
+    ' 보통(중간값)은 <b>' + fmtKRW(Math.round(run.p50Final)) + '</b>, 운 나쁜 하위 10%도 <b>' + fmtKRW(Math.round(run.p10Final)) + '</b> 근처예요. ' +
+    '원금 이상일 확률은 <b>' + commas(run.survivePct * 100, 1) + '%</b>예요.');
 
   /* ---- comparison summary card (always both) ---- */
   function colHtml(view, r, title, sub) {
@@ -5925,6 +6236,7 @@ function recomputeFireMc() {
   lastFireMc = { future: runF, past: runP, ms: ms, sig: sig, base: base };
   if (lastCrashData && lastCrashData.sig !== sig) lastCrashData = null;
   renderCrash();
+  renderFireTldr();
 }
 function histCrashMonthlyRets(allocs, startG, endG) {
   var fallbacks = {};
@@ -6194,6 +6506,16 @@ function aptEffectiveEtfRet() {
   if (state.etfRetMode === '8') return { r: 0.08, src: '8' };
   return { r: state.etfRet / 100, src: 'custom' };
 }
+function renderAptTldr(sn, N, aptWin, diff) {
+  var absTxt = fmtKRW(Math.abs(Math.round(diff)));
+  var suffix = state.aptMode === 'mortgage'
+    ? '매달 아끼는 월세(귀속임대료)까지 반영한 결과예요.'
+    : '전세 이자 부담까지 반영한 결과예요.';
+  var txt;
+  if (Math.abs(diff) < 10000) txt = N + '년 뒤 순자산은 아파트와 ETF가 거의 비슷해요. ' + suffix;
+  else txt = N + '년 뒤 순자산은 <b>' + (aptWin ? '🏠 아파트' : '📈 ETF') + '</b> 쪽이 <b>' + absTxt + '</b> 더 많아요. ' + suffix;
+  setTldr('tldrApt', txt);
+}
 function recomputeApt() {
   var box = $id('aptSvg');
   if (!box) return;
@@ -6355,6 +6677,7 @@ function recomputeApt() {
     return head + '<tbody>' + rows + '</tbody>';
   })();
   $id('aptNote').textContent = '가정: ' + (state.aptMode === 'mortgage' ? '주담대 원리금균등 상환' : '전세보증금(반환 부채)은 이자만 부담·원금 유지') + ' · 취득세+중개보수 ' + state.aptAcqPct + '%' + (state.aptFirstHome ? '(생애최초 300만 원 감면)' : '') + ' · 보유세+수선 연 ' + state.aptHoldingPct + '%(집값 기준) · 주거 편익 물가연동 · 매도비용 0.5% · 아파트 양도세 ' + (state.aptHouseTax === 'exempt' ? '1주택 비과세 간이(12억 초과분 과세)' : '일반과세 22% 간이') + ' · ETF 양도세 22%(연 250만 원 공제, 일시 매도 가정). 실제 양도세·대출 규제(DSR/스트레스 DSR)·전세금 변동·거래비용은 단순화된 참고치입니다.';
+  renderAptTldr(sn, N, aptWin, diff);
 }
 
 /* ---------- FIRE tab scheduler & switching ---------- */
