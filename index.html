@@ -1102,9 +1102,94 @@
   }
   .hero-card details.tech-fold .tf-body b { color: #FFFFFF; }
 
+  /* ---------- v16: share link · summary PNG · buy/rebalance calculator · rebalancing tax ---------- */
+  .share-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .share-tools .btn-fill { min-height: 44px; padding: 0 14px; font-size: 12.5px; }
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 200;
+    transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+    max-width: calc(100vw - 32px); padding: 12px 18px; border-radius: 999px;
+    background: #111214; color: #FFFFFF; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 10px 30px rgb(0 0 0 / .28);
+    transition: opacity .18s ease-out, transform .18s ease-out;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-color-scheme: dark) {
+    .toast { background: #F4F5F7; color: #111214; }
+  }
+  .rebal-tax-row {
+    margin-top: 8px; padding: 10px 12px; border-radius: 14px; background: var(--fill);
+    align-items: flex-start;
+  }
+  .rebal-tax-row .sw-lab { font-size: 13.5px; }
+  .rebal-tax-row .cap { margin-top: 2px; }
+  .rebal-tax-row.off { opacity: .58; }
+  .rebal-tax-row.off .toggle { cursor: not-allowed; }
+  .rebal-tax-note {
+    margin-top: 6px; padding: 8px 10px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--text); font-weight: 600; font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .rebal-tax-note[hidden] { display: none; }
+
+  /* v16 buy/rebalance calculator */
+  .buycalc-card .sec-head { margin-bottom: 8px; }
+  .bc-inputs { margin-top: 2px; }
+  .bc-inputs .field label { font-weight: 600; }
+  .bc-hold-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .bc-hold-head b { font-size: 13.5px; font-weight: 800; }
+  .bc-row { display: grid; grid-template-columns: minmax(0, 1fr) 132px; align-items: center; gap: 8px; margin-top: 6px; }
+  .bc-name { font-size: 13.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bc-name small { font-size: 11.5px; font-weight: 600; color: var(--quiet); margin-left: 5px; }
+  .bc-inp { text-align: right; }
+  .bc-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .bc-tools .mini-chip { margin-left: 0; min-height: 40px; font-size: 12px; }
+  .bc-total { margin-top: 8px; font-weight: 600; color: var(--text); }
+  .bc-seg { margin-top: 12px; }
+  .bc-seg button { font-size: 12.5px; padding: 0 8px; }
+  #bcExactOpts { margin-top: 10px; padding: 10px 12px; border-radius: 14px; background: var(--card); border: 1px solid var(--grid); }
+  #bcExactOpts[hidden] { display: none; }
+  #bcExactOpts .sub-row { margin-top: 0; }
+  #bcExactOpts .cap { margin-top: 4px; }
+  .bc-result { margin-top: 12px; }
+  .bc-empty { font-size: 12.5px; color: var(--quiet); padding: 6px 2px; }
+  .bc-res-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+  .bc-res-head b { font-size: 13.5px; font-weight: 800; }
+  .bc-tag { font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--fill); color: var(--quiet); }
+  .bc-tag.ok { background: rgba(4, 120, 87, .12); color: var(--good); }
+  .bc-tag.warn { background: rgba(180, 83, 9, .12); color: var(--warn); }
+  @media (prefers-color-scheme: dark) {
+    .bc-tag.ok { background: rgba(52, 211, 153, .16); }
+    .bc-tag.warn { background: rgba(251, 191, 36, .16); }
+  }
+  .bc-res-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto 64px; align-items: center; gap: 8px;
+    padding: 8px 0; border-top: 1px solid var(--grid);
+  }
+  .bc-res-row:first-of-type { border-top: 0; }
+  .bc-res-l { min-width: 0; }
+  .bc-res-l b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+  .bc-res-l small { display: block; font-size: 11.5px; color: var(--quiet); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bc-res-a { text-align: right; }
+  .bc-res-a small { display: block; font-size: 11px; color: var(--quiet); line-height: 1.25; }
+  .bc-res-a b { display: block; font-size: 14px; font-weight: 800; line-height: 1.3; white-space: nowrap; }
+  .bc-res-a.bc-buy b { color: var(--accent); }
+  .bc-res-a.bc-sell b { color: var(--danger); }
+  .bc-res-p { text-align: right; min-width: 0; }
+  .bc-res-p b { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.25; }
+  .bc-res-p small { display: block; font-size: 11px; color: var(--quiet); line-height: 1.3; }
+  .bc-summary { margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: var(--fill); font-size: 12.5px; font-weight: 600; line-height: 1.55; word-break: keep-all; }
+  .bc-summary b { color: var(--accent); font-weight: 800; }
+  .bc-tax-box { margin-top: 10px; padding: 10px 11px; border-radius: 12px; background: var(--fill); font-size: 12.5px; line-height: 1.65; }
+  .bc-tax-box b { font-weight: 800; }
+  .bc-tax-box span { color: var(--quiet); }
+  .buycalc-card details.tech-fold > summary { min-height: 40px; }
+
 </style>
 </head>
 <body>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="tabbar-wrap" aria-label="화면 전환">
   <div class="tabbar" role="tablist" id="tabNav">
     <button type="button" role="tab" data-tab="backtest" aria-selected="true">① 백테스트</button>
@@ -1118,6 +1203,10 @@
   <header class="head">
     <h1>파이어를 위한 ETF 백테스터</h1>
     <p class="sub cap"><b>① 과거 데이터로 실력 검증</b> → ② 2027년~ 투자 시뮬레이션 → ③ 파이어 은퇴·랜덤 하락장 체험 · <b>🏠 부동산</b>은 별도 독립 비교 도구 · Yahoo Finance 월간 Total Return(배당 재투자) · 미국 ETF 20종 · 1993-02 ~ 2026-12 · 실제 USD/KRW 환율 반영 · 서울 아파트 매매가격지수(KB, 1986-01~2026-12) 비교</p>
+    <div class="share-tools" role="group" aria-label="공유 및 저장">
+      <button class="btn-fill sm" id="shareLinkBtn" type="button">🔗 링크 복사</button>
+      <button class="btn-fill sm ghost" id="summaryPngBtn" type="button">📸 요약 이미지 저장</button>
+    </div>
   </header>
 
   <div class="hero-card" id="heroCard">
@@ -1328,6 +1417,11 @@
         <div><div class="sw-lab">연 1회 리밸런싱</div><div class="cap">매년 12월 말 목표 비중으로 되돌립니다.</div></div>
         <button class="toggle" id="rebalSw" type="button" role="switch" aria-checked="true" aria-label="연 1회 리밸런싱"></button>
       </div>
+      <div class="switch-row rebal-tax-row" id="rebalTaxRow">
+        <div><div class="sw-lab">리밸런싱 매도 양도세 반영 (22%, 연 250만 공제)</div><div class="cap" id="rebalTaxCap">매년 12월 목표 비중으로 되돌릴 때 파는 종목의 시세차익에 해외주식 양도소득세 22%(연 250만 원 공제)를 떼고 그만큼 덜 굴립니다.</div></div>
+        <button class="toggle" id="rebalTaxSw" type="button" role="switch" aria-checked="false" aria-label="리밸런싱 매도 양도세 반영"></button>
+      </div>
+      <p class="cap rebal-tax-note" id="rebalTaxNote" hidden></p>
       <p class="cap" id="periodNote" style="margin-top:10px"></p>
       <div class="proxy-box" id="proxyBox">
         <div class="proxy-head"><b>SCHD 상장 전 연장</b><span class="cap">2011-11 이전을 배당 ETF 수익률로 연결</span></div>
@@ -1370,6 +1464,44 @@
           <div class="ratio-scroll"><table class="cnav-table" id="contribTable"></table></div>
         </details>
       </div>
+    </section>
+
+    <!-- 🧮 v16: 실전 매수·리밸런싱 계산기 -->
+    <section class="card buycalc-card" id="buyCalcCard">
+      <div class="sec-head">
+        <div><h2>🧮 실전 매수·리밸런싱 계산기</h2><p class="cap">보유 금액과 이번 달 추가 투자금으로 종목별 매수·매도 금액을 계산해요.</p></div>
+      </div>
+      <p class="sec-purpose">이번 달 새로 넣을 돈이 있을 때, <b>안 팔고 부족한 종목만 사서</b> 목표 비중에 맞추려면 각각 얼마를 사야 하는지 바로 계산해요.</p>
+      <div class="bc-inputs">
+        <div class="field">
+          <label for="bcCash" id="bcCashLab">이번 달 추가 투자금 (만 원)</label>
+          <input class="inp" id="bcCash" type="number" inputmode="decimal" min="0" step="10" value="100" placeholder="예: 100 (또는 667)">
+        </div>
+      </div>
+      <div class="bc-hold-head"><b>현재 보유 금액</b><span class="cap" id="bcHoldCap">종목별로 입력하면 바로 다시 계산돼요.</span></div>
+      <div id="bcHoldRows"></div>
+      <div class="bc-tools">
+        <button class="mini-chip" id="bcFillBtn" type="button">시뮬 최종 평가액 불러오기</button>
+        <button class="mini-chip" id="bcZeroBtn" type="button">보유 0으로</button>
+      </div>
+      <p class="cap bc-total" id="bcTotal"></p>
+      <div class="seg grow bc-seg" id="bcModeSeg" role="group" aria-label="계산 방식">
+        <button type="button" data-bcm="buy" class="on">안 팔고 추가 매수만</button>
+        <button type="button" data-bcm="exact">정확히 맞추기 (매도 포함)</button>
+      </div>
+      <div id="bcExactOpts" hidden>
+        <div class="sub-row"><label for="bcGainRange">매도 차익 비율 추정</label><div class="sub-val" id="bcGainVal">30%</div></div>
+        <input class="rng" id="bcGainRange" type="range" min="0" max="90" step="5" value="30" aria-label="매도 차익 비율 추정 (%)">
+        <p class="cap">파는 금액 중 시세차익이 차지하는 비율이에요. 예: 30%면 100만 원을 팔 때 차익 30만 원. 해외주식 양도세 = max(0, 연 매도차익 합계 − 250만 원) × 22% · 부부가 각자 250만 원씩 나눠 팔면 공제는 500만 원까지 늘어나요.</p>
+      </div>
+      <div class="bc-result" id="bcResult" aria-live="polite"></div>
+      <details class="tech-fold" id="bcTechFold">
+        <summary><span>📐 자세한 계산 원리·학문적 설명 보기</span><svg class="chev-r" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="tf-body">
+          <p><b>안 팔고 추가 매수만 (워터필링 · water-filling):</b> 목표 비중을 wᵢ, 현재 금액을 vᵢ, 새 돈을 C라 하면 투자 후 총액 T = Σvᵢ + C. 이미 목표보다 비중이 큰 종목(비율 vᵢ/wᵢ가 큰 종목)은 팔지 않고 그대로 두고, 남는 돈을 부족한 종목에 공통 수위 λ가 될 때까지 부어 fᵢ = max(vᵢ, λ·wᵢ)가 되게 합니다. Σfᵢ = T가 되도록 λ를 정하면 <b>팔지 않고도 목표 비중과의 최대 오차가 가장 작아지는</b> 유일한 해예요. 매도가 없으니 양도세는 0원입니다.</p>
+          <p><b>정확히 맞추기 (매도 포함):</b> 투자 후 총액을 T라 할 때 종목별 목표 금액 = T·wᵢ, 차이만큼 삽니다(+) 팝니다(−). 판 금액 × 추정 차익비율 = 매도차익, 그 합계에서 연 250만 원(해외주식 기본공제)을 뺀 금액의 22%(소득세 20% + 지방소득세 2%)가 예상 양도세예요. 같은 해에 여러 번 팔아도 공제는 합쳐서 연 250만 원 한 번뿐이고, 부부가 각자 계좌로 팔면 1인당 250만 원씩 공제됩니다.</p>
+        </div>
+      </details>
     </section>
   </div>
 
@@ -2270,6 +2402,9 @@ var EFF_ADJ = {};
 var ADJ_PRE = {};          /* pre-tax effective series (proxy chained) */
 var ADJ_TAX = {};          /* after 15% dividend withholding drag */
 var DIV_TAX_ON = false;    /* mirrors state.divTaxOn */
+var REBAL_TAX_ON = false;  /* v16: mirrors state.rebalTax — 22% tax on December rebalance sells */
+var REBAL_TAX_RATE = 0.22;
+var REBAL_TAX_DED_KRW = 2500000;
 var DIV_TAX_RATE = 0.15;
 var ALL_COMMON_START = 0;
 var PROXY_ACTIVE = null;
@@ -2410,32 +2545,74 @@ function pairAlloc(tA, tB, shareA) {
 function sim(allocs, s, e, rebal, mode, amount, fx, monthly, step) {
   var K = allocs.length;
   var v = new Array(K), k;
-  for (k = 0; k < K; k++) v[k] = 0;
+  var basis = new Array(K);   /* v16: per-asset cost basis in KRW (for rebalancing capital-gains tax) */
+  for (k = 0; k < K; k++) { v[k] = 0; basis[k] = 0; }
   var invested = 0, usdBought = 0, n = e - s + 1;
   var vals = new Array(n), invs = new Array(n), flows = new Array(n);
   for (k = 0; k < n; k++) flows[k] = 0;
+  var rebalTaxPaid = 0, rebalTaxKrw = 0, rebalTaxEvents = 0;
   var initAmt = (mode === 'lump' || mode === 'both') ? amount : 0;
   var monAmt = mode === 'dca' ? amount : (mode === 'both' ? (monthly || 0) : 0);
   var monFrom = mode === 'both' ? s + 1 : s;
   var stp = step || 0;
   for (var m = s; m <= e; m++) {
     var rate = fx ? fxOf(fx, m) : 1;
+    /* KRW per 1 unit of asset value: exact monthly FX when hedging is off (USD mode),
+       and the same fx array as valuation when fx is given (KRW mode). Fallback 1,350 when no FX data. */
+    var krwRate = fx ? rate : (FX && FX.length ? fxAt(m) : 1350);
     if (m === s && initAmt > 0) {
       var usd0 = initAmt / rate;
-      for (k = 0; k < K; k++) v[k] += usd0 * allocs[k].w;
+      for (k = 0; k < K; k++) { v[k] += usd0 * allocs[k].w; basis[k] += initAmt * (fx ? 1 : krwRate) * allocs[k].w; }
       invested += initAmt; usdBought += usd0; flows[0] += initAmt;
     }
     if (monAmt > 0 && m >= monFrom) {
       var mult = stp ? Math.pow(1 + stp, Math.floor((m - s) / 12)) : 1;
       var contrib = monAmt * mult;
       var add = contrib / rate;
-      for (k = 0; k < K; k++) v[k] += add * allocs[k].w;
+      for (k = 0; k < K; k++) { v[k] += add * allocs[k].w; basis[k] += contrib * (fx ? 1 : krwRate) * allocs[k].w; }
       invested += contrib; usdBought += add; flows[m - s] += contrib;
     }
     if (rebal && isDec(m)) {
       var tot = 0;
       for (k = 0; k < K; k++) tot += v[k];
-      if (tot > 0) for (k = 0; k < K; k++) v[k] = tot * allocs[k].w;
+      if (tot > 0) {
+        if (REBAL_TAX_ON) {
+          /* Sell down overweight assets to target, charge 22% on realized gains above the annual
+             2.5M KRW deduction, then scale the whole portfolio down by the tax paid. */
+          var totKrw = tot * krwRate;
+          var gainSum = 0;
+          var sellK = new Array(K), tgtK = new Array(K), vK = new Array(K);
+          for (k = 0; k < K; k++) {
+            vK[k] = v[k] * krwRate;
+            tgtK[k] = totKrw * allocs[k].w;
+            var dK = vK[k] - tgtK[k];
+            sellK[k] = 0;
+            if (dK > 0) {
+              /* realized gain portion of the sold amount, using the asset's average cost basis */
+              var gainK = vK[k] > 0 ? dK * Math.max(0, 1 - basis[k] / vK[k]) : 0;
+              gainSum += gainK;
+              sellK[k] = dK;
+            }
+          }
+          var taxKrw = Math.max(0, gainSum - REBAL_TAX_DED_KRW) * REBAL_TAX_RATE;
+          /* cost basis: sold asset shrinks proportionally to what is left, bought asset adds its purchase */
+          for (k = 0; k < K; k++) {
+            if (sellK[k] > 0 && vK[k] > 0) basis[k] = basis[k] * (tgtK[k] / vK[k]);
+            else if (tgtK[k] > vK[k]) basis[k] += (tgtK[k] - vK[k]);
+          }
+          for (k = 0; k < K; k++) v[k] = tot * allocs[k].w;
+          if (taxKrw > 0) {
+            var keep = 1 - taxKrw / (totKrw > 0 ? totKrw : 1);
+            if (keep < 0) keep = 0;
+            for (k = 0; k < K; k++) { v[k] *= keep; basis[k] *= keep; }
+            rebalTaxKrw += taxKrw;
+            rebalTaxPaid += fx ? taxKrw : taxKrw / krwRate;   /* display currency: KRW mode = KRW, USD mode = USD */
+            rebalTaxEvents++;
+          }
+        } else {
+          for (k = 0; k < K; k++) v[k] = tot * allocs[k].w;
+        }
+      }
     }
     var usdTot = 0;
     for (k = 0; k < K; k++) usdTot += v[k];
@@ -2449,7 +2626,8 @@ function sim(allocs, s, e, rebal, mode, amount, fx, monthly, step) {
       }
     }
   }
-  return { vals: vals, invs: invs, flows: flows, finalByAsset: v, invested: invested, usdBought: usdBought };
+  return { vals: vals, invs: invs, flows: flows, finalByAsset: v, invested: invested, usdBought: usdBought,
+    rebalTaxPaid: rebalTaxPaid, rebalTaxKrw: rebalTaxKrw, rebalTaxEvents: rebalTaxEvents };
 }
 
 /* Monthly IRR for equal contributions amount at times 0..W with final value finalVal. */
@@ -2564,6 +2742,101 @@ function realValue(nominal, years, inflationPct) {
   return nominal / Math.pow(1 + (inflationPct || 0) / 100, Math.max(0, years));
 }
 
+/* ===================== v16: practical buy / rebalance helpers (pure, no DOM) =====================
+   buyOnlyRebalance(hold, weights, cash): no selling. Final f_i = max(v_i, λ·w_i) with λ chosen so that
+   Σ f_i = Σ v_i + cash (water-filling). This minimizes the largest deviation from target weights among
+   all buy-only allocations. weights need not sum to 1 (normalized internally).
+   Returns { buys, post, postW, maxDev, total, level }. */
+function buyOnlyRebalance(hold, weights, cash) {
+  var K = hold.length, i;
+  var v = new Array(K), w = new Array(K), ws = 0;
+  for (i = 0; i < K; i++) { v[i] = Math.max(0, hold[i] || 0); ws += Math.max(0, weights[i] || 0); }
+  for (i = 0; i < K; i++) w[i] = ws > 0 ? Math.max(0, weights[i] || 0) / ws : 0;
+  var sumV = 0;
+  for (i = 0; i < K; i++) sumV += v[i];
+  var C = cash > 0 ? cash : 0;
+  var T = sumV + C;
+  var post = new Array(K), buys = new Array(K), postW = new Array(K);
+  for (i = 0; i < K; i++) post[i] = v[i];
+  var order = [];
+  for (i = 0; i < K; i++) order.push(i);
+  order.sort(function (a, b) {
+    var ra = w[a] > 0 ? v[a] / w[a] : Infinity;
+    var rb = w[b] > 0 ? v[b] / w[b] : Infinity;
+    if (ra === rb) return a - b;
+    return rb - ra;
+  });
+  var fixedSum = 0, fixedW = 0, level = 0;
+  for (var m = 0; m < K; m++) {
+    var idx = order[m];
+    if (w[idx] <= 0) { fixedSum += v[idx]; post[idx] = v[idx]; continue; }
+    var remW = 1 - fixedW;
+    var k = remW > 1e-12 ? (T - fixedSum) / remW : 0;
+    if (k < 0) k = 0;
+    if (v[idx] / w[idx] > k + 1e-12) {
+      /* already above the water level → stays as is (cannot sell) */
+      fixedSum += v[idx]; fixedW += w[idx]; post[idx] = v[idx];
+    } else {
+      level = k;
+      for (var q = m; q < K; q++) {
+        var j = order[q];
+        post[j] = w[j] > 0 ? k * w[j] : v[j];
+      }
+      break;
+    }
+  }
+  var sumPost = 0;
+  for (i = 0; i < K; i++) { if (post[i] < v[i]) post[i] = v[i]; sumPost += post[i]; }
+  var resid = T - sumPost;
+  if (Math.abs(resid) > 1e-9) {
+    if (resid > 0) {
+      var best = -1;
+      for (i = 0; i < K; i++) if (w[i] > 0 && (best < 0 || post[i] / w[i] < post[best] / w[best])) best = i;
+      if (best >= 0) post[best] += resid;
+    } else {
+      var big = -1;
+      for (i = 0; i < K; i++) if (post[i] - v[i] > 0 && (big < 0 || (post[i] - v[i]) > (post[big] - v[big]))) big = i;
+      if (big >= 0) post[big] = Math.max(v[big], post[big] + resid);
+    }
+  }
+  var maxDev = 0;
+  for (i = 0; i < K; i++) {
+    buys[i] = Math.max(0, post[i] - v[i]);
+    postW[i] = T > 0 ? post[i] / T : 0;
+    if (w[i] > 0) { var dv = Math.abs(postW[i] - w[i]); if (dv > maxDev) maxDev = dv; }
+  }
+  return { buys: buys, post: post, postW: postW, maxDev: maxDev, total: T, level: level };
+}
+
+/* exactRebalance(hold, weights, cash, gainRatio, deduction): sell/buy to exact target weights after
+   adding `cash`. Estimated tax = max(0, Σ(sell × gainRatio) − deduction) × 22% (all amounts in the same
+   currency; caller supplies the 2.5M KRW deduction in that currency). */
+function exactRebalance(hold, weights, cash, gainRatio, deduction) {
+  var K = hold.length, i, ws = 0;
+  for (i = 0; i < K; i++) ws += Math.max(0, weights[i] || 0);
+  var sumH = 0;
+  for (i = 0; i < K; i++) sumH += Math.max(0, hold[i] || 0);
+  var C = cash > 0 ? cash : 0;
+  var T = sumH + C;
+  var gr = Math.max(0, Math.min(1, gainRatio || 0));
+  var ded = Math.max(0, deduction || 0);
+  var delta = new Array(K), sellTotal = 0, buyTotal = 0, gain = 0;
+  for (i = 0; i < K; i++) {
+    var w = ws > 0 ? Math.max(0, weights[i] || 0) / ws : 0;
+    var h = Math.max(0, hold[i] || 0);
+    var d = T * w - h;
+    delta[i] = d;
+    if (d < 0) { sellTotal += -d; gain += -d * gr; }
+    else if (d > 0) buyTotal += d;
+  }
+  var taxable = Math.max(0, gain - ded);
+  var tax = taxable * REBAL_TAX_RATE;
+  return {
+    total: T, delta: delta, sellTotal: sellTotal, buyTotal: buyTotal, gain: gain,
+    deduction: ded, taxable: taxable, tax: tax, afterTaxTotal: T - tax
+  };
+}
+
 function seriesStats(idx) {
   var n = idx.length, W = n - 1;
   var peak = idx[0], peakIdx = 0, mdd = 0, mddPeak = 0, mddTrough = 0;
@@ -2610,6 +2883,7 @@ function analyze(allocs, s, e, rebal, mode, amount, fx, monthly, step) {
     mdd: st.mdd, dd: st.dd, mddPeak: st.mddPeak, mddTrough: st.mddTrough, rec: st.rec,
     finalByAsset: r.finalByAsset,
     usdBought: r.usdBought, avgFx: r.usdBought > 0 ? invested / r.usdBought : null,
+    rebalTaxPaid: r.rebalTaxPaid, rebalTaxKrw: r.rebalTaxKrw, rebalTaxEvents: r.rebalTaxEvents,
     flowCount: mode === 'both' ? st.W : (mode === 'dca' ? st.W + 1 : 1)
   };
 }
@@ -3722,7 +3996,7 @@ function modeLabel(m) { return MODE_LABELS[m || state.mode] || '거치식'; }
 
 var state = {
   w: {}, mode: 'both', lumpAmount: 10000, dcaAmount: 500, krwLump: 1000, krwDca: 100,
-  currencyMode: 'krw', rebal: true,
+  currencyMode: 'krw', rebal: true, rebalTax: false,
   startYear: 2012, endYear: 2026, swr: 4.0, tax: true,
   bench: true, aptBench: true, rollMetric: 'cagr', divOnly: {}, riskA: null, riskB: null,
   inflation: 2.5, realView: false, gainsTax: false, dcaStepOn: false,
@@ -3788,6 +4062,8 @@ function loadState() {
   state.currencyMode = cm === 'usd' ? 'usd' : 'krw';
   var rb = lsGet('rebal');
   if (rb === '0' || rb === '1') state.rebal = rb === '1';
+  var rbt = lsGet('rebalTax');
+  if (rbt === '0' || rbt === '1') state.rebalTax = rbt === '1';
   var sy = parseInt(lsGet('startYear'), 10);
   if (isFinite(sy) && sy >= 1993 && sy <= 2026) state.startYear = sy; /* 첫 방문 기본값: 2012 */
   var ey = parseInt(lsGet('endYear'), 10);
@@ -3931,6 +4207,7 @@ function loadState() {
     lsSet('v8mig', '1');
   }
   DIV_TAX_ON = !!state.divTaxOn;
+  REBAL_TAX_ON = !!state.rebalTax;
 }
 
 /* ---------- period helper ---------- */
@@ -4276,6 +4553,16 @@ function renderFxInfo(s, e, res) {
 
 function syncToggles() {
   $id('rebalSw').setAttribute('aria-checked', state.rebal ? 'true' : 'false');
+  var rts = $id('rebalTaxSw'), rtr = $id('rebalTaxRow');
+  if (rts) {
+    rts.disabled = !state.rebal;
+    rts.setAttribute('aria-checked', (state.rebal && state.rebalTax) ? 'true' : 'false');
+    if (rtr) rtr.classList.toggle('off', !state.rebal);
+  }
+  var rtc = $id('rebalTaxCap');
+  if (rtc) rtc.textContent = state.rebal
+    ? '매년 12월 목표 비중으로 되돌릴 때 파는 종목의 시세차익에 해외주식 양도소득세 22%(연 250만 원 공제)를 떼고 그만큼 덜 굴립니다.'
+    : '연 1회 리밸런싱을 켜야 적용됩니다. 지금은 리밸런싱을 하지 않아 양도세가 나지 않아요.';
   $id('taxSw').setAttribute('aria-checked', state.tax ? 'true' : 'false');
   $id('benchToggle').classList.toggle('on', state.bench);
   $id('benchToggle').setAttribute('aria-checked', state.bench ? 'true' : 'false');
@@ -4371,7 +4658,7 @@ function renderHero(res, s, e) {
   $id('hSub').textContent = (krw && fx)
     ? ('실제 월별 USD/KRW 반영 · 시작 ' + commas(Math.round(fx.f0)) + '원 → 종료 ' + commas(Math.round(fx.f1)) + '원 (' + (fx.chg >= 0 ? '환차익 ' : '환차손 ') + pctSigned(fx.chg, 1) + ')')
     : '달러 기준 (환헤지 근사 · 환율 변동 제외)';
-  $id('hChip').textContent = modeLabel() + ' · ' + (krw ? '원화 환노출' : '달러 기준') + ' · ' + ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (state.rebal ? '연 리밸런싱' : '매수 후 보유') + ' · ' + (state.divTaxOn ? '세후 배당(15%)' : '세전 배당');
+  $id('hChip').textContent = modeLabel() + ' · ' + (krw ? '원화 환노출' : '달러 기준') + ' · ' + ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (state.rebal ? '연 리밸런싱' + (state.rebalTax ? '·양도세 22%' : '') : '매수 후 보유') + ' · ' + (state.divTaxOn ? '세후 배당(15%)' : '세전 배당');
   $id('hInv').textContent = fmtMoney(res.invested, true);
   $id('hRet').textContent = pctSigned(res.totalRet, 1);
   $id('hCagr').textContent = pct(res.cagr, 2);
@@ -6076,6 +6363,566 @@ function effectivePair() {
   return defaultPair(state.w);
 }
 
+/* ===================== v16: rebalancing tax comparison · toast · share link · summary PNG · buy calc ===================== */
+var lastRebalCmp = null;
+var toastTimer = null;
+function showToast(msg) {
+  var el = $id('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2800);
+}
+
+/* Baseline (tax OFF) run for the 1-line comparison note under the rebalTax toggle. */
+function computeRebalTaxCmp(allocs, s, e, mainAmt, fxArg, monthly, stepRate) {
+  if (!(state.rebal && state.rebalTax)) return null;
+  var saved = REBAL_TAX_ON;
+  REBAL_TAX_ON = false;
+  var base = null;
+  try { base = analyze(allocs, s, e, state.rebal, state.mode, mainAmt, fxArg, monthly, stepRate); } catch (err) { base = null; }
+  REBAL_TAX_ON = saved;
+  return base ? { base: base } : null;
+}
+function renderRebalTaxNote(res) {
+  var el = $id('rebalTaxNote');
+  if (!el) return;
+  if (!state.rebalTax) { el.hidden = true; el.textContent = ''; return; }
+  if (!state.rebal) {
+    el.hidden = false;
+    el.textContent = '연 1회 리밸런싱이 꺼져 있어 리밸런싱 양도세가 발생하지 않아요. 리밸런싱을 켜야 반영됩니다.';
+    return;
+  }
+  if (!res || res.rebalTaxPaid == null) { el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  if (res.rebalTaxPaid <= 0.0001) {
+    el.textContent = '누적 리밸런싱 양도세 0원 — 매년 12월 매도차익이 연 250만 원 공제 안이라 세금이 없어요.';
+    return;
+  }
+  var drag = lastRebalCmp && lastRebalCmp.base ? (lastRebalCmp.base.finalVal - res.finalVal) : null;
+  el.textContent = '누적 리밸런싱 양도세 −' + fmtMoney(res.rebalTaxPaid) + (drag != null ? ' (미반영 대비 최종 −' + fmtMoney(Math.max(0, drag)) + ')' : '');
+}
+
+/* ---------- v16: share link (?p=<base64url>) ---------- */
+function b64urlEncode(str) {
+  var b = btoa(unescape(encodeURIComponent(str)));
+  return b.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function b64urlDecode(s) {
+  s = String(s).replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4) s += '=';
+  return decodeURIComponent(escape(atob(s)));
+}
+function encodeShareState() {
+  var ws = [];
+  for (var i = 0; i < TICKERS.length; i++) {
+    var t = TICKERS[i];
+    if (state.picked[t]) ws.push(t + ':' + (state.w[t] || 0));
+  }
+  var parts = [
+    'w=' + ws.join(','), 'm=' + state.mode, 'l=' + state.lumpAmount, 'd=' + state.dcaAmount,
+    'kl=' + state.krwLump, 'kd=' + state.krwDca, 'c=' + curMode(), 's=' + state.startYear, 'e=' + state.endYear,
+    'rb=' + (state.rebal ? 1 : 0), 'rt=' + (state.rebalTax ? 1 : 0), 'dt=' + (state.divTaxOn ? 1 : 0),
+    'inf=' + state.inflation, 'swr=' + state.swr, 'px=' + state.schdProxy, 'tab=' + activeTab
+  ];
+  return b64urlEncode(parts.join('|'));
+}
+function shareLinkUrl() {
+  var base = location.href.split('#')[0].split('?')[0];
+  return base + '?p=' + encodeShareState();
+}
+var shareState = null;
+/* Read ?p= and apply to the in-memory state only (localStorage defaults stay untouched for this view).
+   Returns true when a valid share payload was applied. */
+function applyShareParams() {
+  var pv = null;
+  try { pv = new URLSearchParams(location.search).get('p'); } catch (e) { pv = null; }
+  if (!pv) {
+    var hm = /(?:^|[#&])p=([^&]+)/.exec(location.hash || '');
+    if (hm) { try { pv = decodeURIComponent(hm[1]); } catch (e) { pv = null; } }
+  }
+  if (!pv) return false;
+  var raw = null;
+  try { raw = b64urlDecode(pv); } catch (e) { raw = null; }
+  if (!raw || raw.indexOf('=') < 0) return false;
+  var kv = {};
+  var seg = raw.split('|');
+  for (var i = 0; i < seg.length; i++) {
+    var eq = seg[i].indexOf('=');
+    if (eq > 0) kv[seg[i].slice(0, eq)] = seg[i].slice(eq + 1);
+  }
+  if (!Object.keys(kv).length) return false;
+  function clampNum(v, lo, hi, cur) {
+    var n = parseFloat(v);
+    return (v != null && v !== '' && isFinite(n)) ? Math.min(hi, Math.max(lo, n)) : cur;
+  }
+  if (kv.w != null) {
+    var np = {}, nw = {};
+    for (var t0 = 0; t0 < TICKERS.length; t0++) { np[TICKERS[t0]] = false; nw[TICKERS[t0]] = 0; }
+    var items = String(kv.w).split(',');
+    for (var j = 0; j < items.length; j++) {
+      if (!items[j]) continue;
+      var tp = items[j].split(':');
+      var tk = tp[0];
+      if (TICKERS.indexOf(tk) < 0) continue;
+      var wv = parseFloat(tp[1]);
+      if (!isFinite(wv) || wv < 0) wv = 0;
+      if (wv > 100) wv = 100;
+      np[tk] = true; nw[tk] = Math.round(wv);
+    }
+    for (var t1 = 0; t1 < TICKERS.length; t1++) { state.picked[TICKERS[t1]] = np[TICKERS[t1]]; state.w[TICKERS[t1]] = nw[TICKERS[t1]]; }
+  }
+  if (kv.m === 'lump' || kv.m === 'dca' || kv.m === 'both') state.mode = kv.m;
+  if (kv.c === 'krw' || kv.c === 'usd') state.currencyMode = kv.c;
+  state.lumpAmount = clampNum(kv.l, 0, 1e9, state.lumpAmount);
+  state.dcaAmount = clampNum(kv.d, 0, 1e8, state.dcaAmount);
+  state.krwLump = clampNum(kv.kl, 0, 1e7, state.krwLump);
+  state.krwDca = clampNum(kv.kd, 0, 1e6, state.krwDca);
+  var sy = parseInt(kv.s, 10), ey = parseInt(kv.e, 10);
+  if (isFinite(sy) && sy >= 1993 && sy <= 2026) state.startYear = sy;
+  if (isFinite(ey) && ey >= 1993 && ey <= 2026) state.endYear = ey;
+  if (state.endYear < state.startYear) state.endYear = state.startYear;
+  if (kv.rb === '0' || kv.rb === '1') state.rebal = kv.rb === '1';
+  if (kv.rt === '0' || kv.rt === '1') state.rebalTax = kv.rt === '1';
+  if (kv.dt === '0' || kv.dt === '1') state.divTaxOn = kv.dt === '1';
+  state.inflation = Math.round(clampNum(kv.inf, 0, 6, state.inflation) * 10) / 10;
+  state.swr = Math.round(clampNum(kv.swr, 3, 4.5, state.swr) * 10) / 10;
+  if (kv.px === 'actual' || kv.px === 'DVY' || kv.px === 'SDY' || kv.px === 'VIG') state.schdProxy = kv.px;
+  var tab = null;
+  if (kv.tab === 'backtest' || kv.tab === 'sim' || kv.tab === 'fire' || kv.tab === 'apt') tab = kv.tab;
+  shareState = { tab: tab, raw: raw };
+  return true;
+}
+function legacyCopyText(txt) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, txt.length); } catch (e2) { }
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+function copyShareLink() {
+  var url = shareLinkUrl();
+  function ok() { showToast('링크가 복사됐어요!'); }
+  function fail() { showToast('링크 복사에 실패했어요. 주소창의 주소를 복사해 주세요.'); }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(ok, function () { if (legacyCopyText(url)) ok(); else fail(); });
+      return url;
+    }
+  } catch (e) { }
+  if (legacyCopyText(url)) ok(); else fail();
+  return url;
+}
+
+/* ---------- v16: summary card PNG (1080×1350 canvas) ---------- */
+function summaryScFont(weight, size) {
+  return weight + ' ' + size + 'px Pretendard, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
+}
+function summaryFitSize(ctx, text, maxW, weight, start, min) {
+  var size = start;
+  for (; size > min; size -= 2) {
+    ctx.font = summaryScFont(weight, size);
+    if (ctx.measureText(text).width <= maxW) break;
+  }
+  ctx.font = summaryScFont(weight, size);
+  return size;
+}
+function summaryFitText(ctx, text, maxW, weight, start, min) {
+  var size = summaryFitSize(ctx, text, maxW, weight, start, min);
+  var t = String(text);
+  if (ctx.measureText(t).width > maxW) {
+    while (t.length > 2 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+    t = t + '…';
+  }
+  return { text: t, size: size };
+}
+function summaryRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function summarySplitLines(ctx, text, maxW, weight, size) {
+  var tokens = String(text).split(' · ');
+  var lines = [tokens.join(' · ')];
+  ctx.font = summaryScFont(weight, size);
+  if (ctx.measureText(lines[0]).width > maxW && tokens.length > 1) {
+    var best = 1, bestW = Infinity;
+    for (var k = 1; k < tokens.length; k++) {
+      var a = tokens.slice(0, k).join(' · '), b = tokens.slice(k).join(' · ');
+      var m = Math.max(ctx.measureText(a).width, ctx.measureText(b).width);
+      if (m < bestW) { bestW = m; best = k; }
+    }
+    lines = [tokens.slice(0, best).join(' · '), tokens.slice(best).join(' · ')];
+  }
+  var out = [];
+  for (var i = 0; i < lines.length; i++) out.push(summaryFitText(ctx, lines[i], maxW, weight, size, 26));
+  return out;
+}
+function summaryTodayStr() {
+  var d = new Date();
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function summaryPngFileName() { return 'etf-summary-' + summaryTodayStr() + '.png'; }
+
+function drawSummaryCard() {
+  var cx = lastCtx;
+  if (!cx || !cx.allocs || !cx.allocs.length || !cx.res) return null;
+  var res = cx.res, allocs = cx.allocs, s = cx.s, e = cx.e;
+  var krw = curMode() === 'krw';
+  var W = 1080, H = 1350;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var c = cv.getContext('2d');
+  if (!c) return null;
+  var bg = c.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0C1220'); bg.addColorStop(0.55, '#101827'); bg.addColorStop(1, '#0B0E15');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  var glow = c.createRadialGradient(980, 30, 0, 980, 30, 780);
+  glow.addColorStop(0, 'rgba(52, 211, 153, .30)'); glow.addColorStop(1, 'rgba(52, 211, 153, 0)');
+  c.fillStyle = glow; c.fillRect(0, 0, W, H);
+  var glow2 = c.createRadialGradient(30, 1330, 0, 30, 1330, 720);
+  glow2.addColorStop(0, 'rgba(96, 165, 250, .26)'); glow2.addColorStop(1, 'rgba(96, 165, 250, 0)');
+  c.fillStyle = glow2; c.fillRect(0, 0, W, H);
+
+  var PAD = 68, maxW = W - PAD * 2, i;
+  c.textBaseline = 'alphabetic';
+  c.textAlign = 'left';
+  c.fillStyle = 'rgba(255,255,255,.62)';
+  c.font = summaryScFont(600, 28);
+  c.fillText('파이어를 위한 ETF 백테스터 · 백테스트 요약', PAD, 100);
+
+  /* portfolio title */
+  var portTxt = allocs.map(function (a) { return a.t + ' ' + Math.round(a.w * 100) + '%'; }).join(' · ');
+  var plines = summarySplitLines(c, portTxt, maxW, 800, 60);
+  var y = 188;
+  for (i = 0; i < plines.length; i++) {
+    c.fillStyle = '#FFFFFF';
+    c.font = summaryScFont(800, plines[i].size);
+    c.fillText(plines[i].text, PAD, y);
+    y += Math.round(plines[i].size * 1.16);
+  }
+  var conds = ymStr(s) + ' ~ ' + ymStr(e) + ' · ' + (krw ? '원화 환노출' : '달러 기준') + ' · ' + modeLabel();
+  if (state.rebal) conds += ' · 연 1회 리밸런싱' + (state.rebalTax ? ' (양도세 22% 반영)' : '');
+  else conds += ' · 매수 후 보유';
+  conds += ' · ' + (state.divTaxOn ? '배당세 15% 후' : '세전 배당');
+  var condFit = summaryFitText(c, conds, maxW, 500, 27, 19);
+  c.fillStyle = 'rgba(255,255,255,.72)';
+  c.font = summaryScFont(500, condFit.size);
+  c.fillText(condFit.text, PAD, y + 4);
+
+  /* hero panel: final value */
+  var panY = y + 42, panH = 252;
+  summaryRoundRect(c, PAD, panY, maxW, panH, 36);
+  c.fillStyle = 'rgba(255,255,255,.065)'; c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2; c.stroke();
+  c.fillStyle = 'rgba(255,255,255,.66)';
+  c.font = summaryScFont(600, 27);
+  c.fillText('최종 평가금액', PAD + 36, panY + 58);
+  var bigVal = fmtMoney(Math.round(res.finalVal));
+  var bigFit = summaryFitText(c, bigVal, maxW - 72, 800, 92, 46);
+  c.fillStyle = '#FFFFFF';
+  c.font = summaryScFont(800, bigFit.size);
+  c.fillText(bigFit.text, PAD + 36, panY + 162);
+  var up = res.totalRet >= 0;
+  var subTxt = '원금 ' + fmtMoney(Math.round(res.invested)) + ' → 누적수익률 ' + pctSigned(res.totalRet, 1);
+  var subFit = summaryFitText(c, subTxt, maxW - 72, 600, 27, 20);
+  c.fillStyle = up ? '#6EE7B7' : '#FCA5A5';
+  c.font = summaryScFont(600, subFit.size);
+  c.fillText(subFit.text, PAD + 36, panY + 218);
+
+  /* 6 stat tiles */
+  var stY = panY + panH + 26, tw = (maxW - 32) / 3, th = 146;
+  var tiles = [
+    { lab: '총 투자원금', val: fmtMoney(Math.round(res.invested)), col: '#FFFFFF' },
+    { lab: '누적수익률', val: pctSigned(res.totalRet, 1).replace('-', '−'), col: up ? '#6EE7B7' : '#FCA5A5' },
+    { lab: state.mode === 'lump' ? '연평균 수익률 (CAGR)' : '연평균 수익률 (XIRR)', val: pct(res.cagr, 2), col: '#FFFFFF' },
+    { lab: '최대 낙폭 (MDD)', val: pct(res.mdd, 1).replace('-', '−'), col: '#FCA5A5' },
+    { lab: '연변동성', val: pct(res.vol, 1), col: '#FFFFFF' },
+    { lab: '샤프 (위험 대비 수익)', val: res.sharpe == null ? '—' : commas(res.sharpe, 2), col: '#FFFFFF' }
+  ];
+  for (i = 0; i < tiles.length; i++) {
+    var col = i % 3, row = Math.floor(i / 3);
+    var tx = PAD + col * (tw + 16), ty = stY + row * (th + 16);
+    summaryRoundRect(c, tx, ty, tw, th, 26);
+    c.fillStyle = 'rgba(255,255,255,.065)'; c.fill();
+    c.fillStyle = 'rgba(255,255,255,.62)';
+    var labFit = summaryFitText(c, tiles[i].lab, tw - 40, 600, 23, 17);
+    c.font = summaryScFont(600, labFit.size);
+    c.fillText(labFit.text, tx + 20, ty + 46);
+    var valFit = summaryFitText(c, tiles[i].val, tw - 40, 800, 42, 24);
+    c.fillStyle = tiles[i].col;
+    c.font = summaryScFont(800, valFit.size);
+    c.fillText(valFit.text, tx + 20, ty + 108);
+  }
+
+  /* committee score band */
+  var scY = stY + 2 * th + 16 + 24, scH = 168;
+  summaryRoundRect(c, PAD, scY, maxW, scH, 32);
+  c.fillStyle = 'rgba(255,255,255,.065)'; c.fill();
+  c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 2; c.stroke();
+  var sc = lastScore;
+  if (sc) {
+    var gs = 112, gx = PAD + 28, gy = scY + (scH - gs) / 2;
+    var gg = c.createLinearGradient(gx, gy, gx + gs, gy + gs);
+    gg.addColorStop(0, '#2563EB'); gg.addColorStop(1, '#1E3A8A');
+    summaryRoundRect(c, gx, gy, gs, gs, 26);
+    c.fillStyle = gg; c.fill();
+    c.fillStyle = '#FFFFFF';
+    c.textAlign = 'center';
+    c.font = summaryScFont(800, 66);
+    c.fillText(sc.grade, gx + gs / 2, gy + gs / 2 + 24);
+    c.textAlign = 'left';
+    var sx = PAD + 166, sw = maxW - 166 - 32;
+    c.fillStyle = 'rgba(255,255,255,.66)';
+    c.font = summaryScFont(600, 24);
+    c.fillText('포트폴리오 종합 점수 · 10인 위원회 배점', sx, scY + 50);
+    c.fillStyle = '#FFFFFF';
+    c.font = summaryScFont(800, 44);
+    c.fillText(sc.total.toFixed(1) + '점 / 100점', sx, scY + 102);
+    var capMap = { S: 'S등급 · 90점 이상', A: 'A등급 · 80점 이상', B: 'B등급 · 70점 이상', C: 'C등급 · 55점 이상', D: 'D등급 · 55점 미만' };
+    c.fillStyle = 'rgba(255,255,255,.74)';
+    c.font = summaryScFont(600, 23);
+    c.fillText(capMap[sc.grade] || sc.grade, sx, scY + 134);
+    /* bar */
+    var bx = sx, by = scY + 146, bw = sw, bh = 8;
+    summaryRoundRect(c, bx, by, bw, bh, 4); c.fillStyle = 'rgba(255,255,255,.14)'; c.fill();
+    summaryRoundRect(c, bx, by, Math.max(bh, bw * Math.max(0, Math.min(100, sc.total)) / 100), bh, 4);
+    c.fillStyle = '#60A5FA'; c.fill();
+  } else {
+    c.fillStyle = 'rgba(255,255,255,.72)';
+    c.font = summaryScFont(600, 26);
+    c.fillText('포트폴리오 종합 점수 — 선택 기간이 12개월 미만이라 산출하지 않아요.', PAD + 32, scY + scH / 2 + 9);
+  }
+
+  /* footer */
+  c.strokeStyle = 'rgba(255,255,255,.16)'; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(PAD, H - 136); c.lineTo(W - PAD, H - 136); c.stroke();
+  c.textAlign = 'left';
+  c.fillStyle = 'rgba(255,255,255,.88)';
+  c.font = summaryScFont(700, 25);
+  c.fillText('파이어를 위한 ETF 백테스터', PAD, H - 96);
+  c.textAlign = 'right';
+  c.fillStyle = 'rgba(255,255,255,.50)';
+  c.font = summaryScFont(500, 20);
+  c.fillText('junjohns-112.github.io/us-etf-fire-backtester', W - PAD, H - 96);
+  c.textAlign = 'left';
+  c.fillStyle = 'rgba(255,255,255,.42)';
+  c.fillText('생성 ' + summaryTodayStr() + ' · 과거 수익률은 미래 수익률을 보장하지 않아요 · 참고용 시뮬레이션', PAD, H - 54);
+  return cv;
+}
+function downloadBlobFile(blob, name) {
+  try {
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name; a.rel = 'noopener';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) { } }, 1500);
+    return true;
+  } catch (e) { return false; }
+}
+function saveSummaryPng() {
+  var cv = drawSummaryCard();
+  if (!cv) { showToast('먼저 ETF를 담고 금액을 0보다 크게 입력해 주세요.'); return; }
+  var fname = summaryPngFileName();
+  if (!cv.toBlob) { showToast('이 브라우저에서는 이미지 저장을 지원하지 않아요.'); return; }
+  cv.toBlob(function (blob) {
+    if (!blob) { showToast('이미지를 만들지 못했어요. 다시 시도해 주세요.'); return; }
+    var mobile = false;
+    try { mobile = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches); } catch (e) { }
+    if (mobile && navigator.share && navigator.canShare && typeof File === 'function') {
+      try {
+        var file = new File([blob], fname, { type: 'image/png' });
+        if (navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'ETF 백테스터 요약 카드', text: '파이어를 위한 ETF 백테스터 요약 카드' })
+            .then(function () { showToast('요약 이미지를 공유했어요!'); })
+            .catch(function (err) {
+              if (err && err.name === 'AbortError') return;
+              if (downloadBlobFile(blob, fname)) showToast('요약 이미지를 저장했어요!');
+              else showToast('이미지 저장에 실패했어요.');
+            });
+          return;
+        }
+      } catch (e) { }
+    }
+    if (downloadBlobFile(blob, fname)) showToast('요약 이미지를 저장했어요!');
+    else showToast('이미지 저장에 실패했어요.');
+  }, 'image/png');
+}
+
+/* ---------- v16: practical buy & rebalance calculator ---------- */
+var buyCalc = { mode: 'buy', cashKrw: 100, cashUsd: 1000, hold: {}, heldCur: null, touched: false, gain: 30, sig: null };
+function bcUnit() { return curMode() === 'krw' ? 10000 : 1; }
+function bcMoney(v) {
+  var r = Math.round(v);
+  if (curMode() === 'krw') return r === 0 ? '0원' : fmtKRW(r);
+  return r === 0 ? '$0' : fmtUSD0(r);
+}
+function bcMoneyCompact(v) {
+  var r = Math.round(v);
+  if (curMode() === 'krw') return r === 0 ? '0원' : fmtKRW(r, true);
+  return r === 0 ? '$0' : fmtUSD0(r);
+}
+function bcCash() {
+  var c = curMode() === 'krw' ? buyCalc.cashKrw : buyCalc.cashUsd;
+  return Math.max(0, c || 0) * bcUnit();
+}
+function bcAutoFill(allocs) {
+  var unit = bcUnit();
+  var ctx = lastCtx;
+  if (!ctx || !ctx.allocs || !ctx.res || !ctx.res.finalByAsset) {
+    for (var i = 0; i < allocs.length; i++) buyCalc.hold[allocs[i].t] = 0;
+    return;
+  }
+  var krw = curMode() === 'krw';
+  var rate = krw ? fxAt(ctx.e) : 1;
+  for (var k = 0; k < allocs.length; k++) {
+    var t = allocs[k].t, usd = 0;
+    for (var m = 0; m < ctx.allocs.length; m++) if (ctx.allocs[m].t === t) { usd = ctx.res.finalByAsset[m] || 0; break; }
+    buyCalc.hold[t] = Math.round(usd * rate / unit);
+  }
+}
+function renderBuyCalcRows(ts) {
+  var host = $id('bcHoldRows');
+  if (!host) return;
+  if (!ts.length) {
+    host.innerHTML = '<p class="picked-empty">아직 담은 종목이 없어요. 위 포트폴리오에서 티커를 먼저 담아 주세요.</p>';
+    return;
+  }
+  host.innerHTML = ts.map(function (t) {
+    return '<div class="bc-row"><label class="bc-name" for="bcHold_' + t + '">' + t + '<small>' + escHtml(DATA[t].short) + '</small></label>' +
+      '<input class="inp bc-inp" id="bcHold_' + t + '" data-bct="' + t + '" type="number" inputmode="decimal" min="0" step="10" aria-label="' + t + ' 현재 보유 금액"></div>';
+  }).join('');
+  host.querySelectorAll('.bc-inp').forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      var v = parseFloat(inp.value);
+      if (!isFinite(v) || v < 0) v = 0;
+      buyCalc.hold[inp.dataset.bct] = v;
+      buyCalc.touched = true;
+      renderBuyCalcResult(buildAllocs(state.w));
+    });
+    inp.addEventListener('blur', function () {
+      inp.value = Math.round(buyCalc.hold[inp.dataset.bct] || 0);
+    });
+  });
+}
+function renderBuyCalcResult(allocs) {
+  var resEl = $id('bcResult');
+  var totEl = $id('bcTotal');
+  if (!resEl) return;
+  allocs = allocs || buildAllocs(state.w);
+  if (!allocs.length) {
+    resEl.innerHTML = '<p class="bc-empty">ETF를 1개 이상 담으면 종목별 매수 금액이 여기에 나와요.</p>';
+    if (totEl) totEl.textContent = '';
+    return;
+  }
+  var unit = bcUnit();
+  var ts = allocs.map(function (a) { return a.t; });
+  var ws = allocs.map(function (a) { return a.w; });
+  var holds = ts.map(function (t) { return Math.max(0, (buyCalc.hold[t] || 0) * unit); });
+  var cash = bcCash();
+  var sumH = 0;
+  for (var h = 0; h < holds.length; h++) sumH += holds[h];
+  if (totEl) totEl.textContent = '보유 합계 ' + bcMoney(sumH) + ' + 이번 달 추가 투자금 ' + bcMoney(cash) + ' = ' + bcMoney(sumH + cash);
+  var html = '', i;
+  if (buyCalc.mode === 'buy') {
+    var r = buyOnlyRebalance(holds, ws, cash);
+    html += '<div class="bc-res-head"><b>안 팔고 추가 매수만</b><span class="bc-tag ok">예상 양도세 0원</span></div>';
+    for (i = 0; i < ts.length; i++) {
+      html += '<div class="bc-res-row">' +
+        '<div class="bc-res-l"><b>' + ts[i] + '</b><small>현재 ' + bcMoneyCompact(holds[i]) + ' → 매수 후 ' + bcMoneyCompact(r.post[i]) + '</small></div>' +
+        '<div class="bc-res-a' + (r.buys[i] > 0.5 ? ' bc-buy' : '') + '"><small>매수</small><b>' + (r.buys[i] > 0.5 ? '+' + bcMoneyCompact(r.buys[i]) : '0원') + '</b></div>' +
+        '<div class="bc-res-p"><b>' + commas(r.postW[i] * 100, 1) + '%</b><small>목표 ' + commas(ws[i] * 100, 0) + '%</small></div>' +
+      '</div>';
+    }
+    var sentence;
+    if (cash <= 0) {
+      sentence = '이번 달 추가 투자금을 입력하면 종목별 매수 금액이 계산돼요.';
+    } else if (sumH <= 0) {
+      sentence = '보유 금액이 0이라 목표 비중대로 ' + bcMoney(cash) + '을 나눠 사면 돼요. (양도세 0원)'; 
+    } else if (r.maxDev < 0.0005) {
+      sentence = '이번 달 <b>' + bcMoney(cash) + '</b>만 넣으면 <b>팔지 않고도</b> 목표 비중과 거의 똑같아져요 (최대 차이 ±' + commas(r.maxDev * 100, 2) + '%p).';
+    } else {
+      sentence = '이번 달 <b>' + bcMoney(cash) + '</b>으로는 목표 비중과 최대 ±' + commas(r.maxDev * 100, 1) + '%p 차이가 남아요. 차이를 더 줄이려면 추가 투자금을 늘리거나 「정확히 맞추기 (매도 포함)」을 확인해 보세요.';
+    }
+    html += '<p class="bc-summary">' + sentence + '</p>';
+  } else {
+    var krw = curMode() === 'krw';
+    var rate = (lastCtx && krw) ? fxAt(lastCtx.e) : (krw ? fxAt(END_G) : (FX && FX.length ? fxAt(END_G) : 1350));
+    var ded = krw ? 2500000 : (rate > 0 ? 2500000 / rate : 2500000);
+    var ex = exactRebalance(holds, ws, cash, buyCalc.gain / 100, ded);
+    html += '<div class="bc-res-head"><b>정확히 맞추기 (매도 포함)</b><span class="bc-tag ' + (ex.tax > 0 ? 'warn' : 'ok') + '">예상 양도세 ' + bcMoney(ex.tax) + '</span></div>';
+    for (i = 0; i < ts.length; i++) {
+      var d = ex.delta[i];
+      var cls = d > 0.5 ? ' bc-buy' : (d < -0.5 ? ' bc-sell' : '');
+      var lab = d > 0.5 ? '매수' : (d < -0.5 ? '매도' : '변동 없음');
+      var amt = Math.abs(d) > 0.5 ? (d > 0 ? '+' : '−') + bcMoneyCompact(Math.abs(d)) : '0원';
+      html += '<div class="bc-res-row">' +
+        '<div class="bc-res-l"><b>' + ts[i] + '</b><small>현재 ' + bcMoneyCompact(holds[i]) + ' → 목표 ' + bcMoneyCompact(ex.total * ws[i]) + '</small></div>' +
+        '<div class="bc-res-a' + cls + '"><small>' + lab + '</small><b>' + amt + '</b></div>' +
+        '<div class="bc-res-p"><b>' + commas(ws[i] * 100, 0) + '%</b><small>목표 비중</small></div>' +
+      '</div>';
+    }
+    html += '<div class="bc-tax-box">' +
+      '<div>매도 합계 <b>' + bcMoney(ex.sellTotal) + '</b> · 매수 합계 <b>' + bcMoney(ex.buyTotal) + '</b></div>' +
+      '<div>매도 차익 추정 <b>' + bcMoney(ex.gain) + '</b> (매도금 × ' + buyCalc.gain + '%) − 공제 <b>' + bcMoney(ded) + '</b> = 과세표준 <b>' + bcMoney(ex.taxable) + '</b></div>' +
+      '<div>예상 양도세 <b>' + bcMoney(ex.tax) + '</b> <span>(과세표준 × 22%)</span>' + (ex.tax <= 0 ? ' — 공제 한도 안이라 세금이 없어요.' : '') + '</div>' +
+    '</div>';
+    if (!krw) html += '<p class="cap" style="margin-top:6px">달러 기준으로 표시 중이라 연 250만 원 공제를 현재 환율(' + commas(Math.round(rate)) + '원/$)로 환산했어요.</p>';
+    html += '<p class="bc-summary">세금은 매도 대금에서 빠져나간다고 보고, 세금을 내기 전 목표 금액을 기준으로 계산했어요. 부부가 각자 연 250만 원씩 나눠 팔면 공제는 500만 원까지 늘어나요.</p>';
+  }
+  resEl.innerHTML = html;
+}
+function renderBuyCalc() {
+  var card = $id('buyCalcCard');
+  if (!card) return;
+  var allocs = buildAllocs(state.w);
+  var cur = curMode();
+  var unit = cur === 'krw' ? 10000 : 1;
+  if (buyCalc.heldCur !== cur) { buyCalc.heldCur = cur; buyCalc.touched = false; buyCalc.hold = {}; }
+  var ts = allocs.map(function (a) { return a.t; });
+  var sig = cur + '|' + ts.join(',');
+  if (buyCalc.sig !== sig) {
+    buyCalc.sig = sig;
+    var nh = {};
+    for (var i = 0; i < ts.length; i++) nh[ts[i]] = buyCalc.hold[ts[i]] != null ? buyCalc.hold[ts[i]] : 0;
+    buyCalc.hold = nh;
+    renderBuyCalcRows(ts);
+  }
+  if (!buyCalc.touched) bcAutoFill(allocs);
+  var krw = cur === 'krw';
+  var cashEl = $id('bcCash');
+  var cashLab = $id('bcCashLab');
+  if (cashLab) cashLab.textContent = krw ? '이번 달 추가 투자금 (만 원)' : '이번 달 추가 투자금 ($)';
+  if (cashEl && document.activeElement !== cashEl) cashEl.value = krw ? buyCalc.cashKrw : buyCalc.cashUsd;
+  for (var j = 0; j < ts.length; j++) {
+    var inp = $id('bcHold_' + ts[j]);
+    if (inp && document.activeElement !== inp) inp.value = Math.round(buyCalc.hold[ts[j]] || 0);
+  }
+  var exOpts = $id('bcExactOpts');
+  if (exOpts) exOpts.hidden = buyCalc.mode !== 'exact';
+  var gv = $id('bcGainVal');
+  if (gv) gv.textContent = buyCalc.gain + '%';
+  var gr = $id('bcGainRange');
+  if (gr) gr.value = buyCalc.gain;
+  document.querySelectorAll('#bcModeSeg button').forEach(function (b) { b.classList.toggle('on', b.dataset.bcm === buyCalc.mode); });
+  var cap = $id('bcHoldCap');
+  if (cap) cap.textContent = krw ? '기본값은 ① 백테스트 최종 평가액(만 원)이에요. 직접 고쳐도 돼요.' : '기본값은 ① 백테스트 최종 평가액($)이에요. 직접 고쳐도 돼요.';
+  renderBuyCalcResult(allocs);
+}
+
 function recompute() {
   var allocs = buildAllocs(state.w);
   updatePeriodUI(allocs);
@@ -6104,10 +6951,13 @@ function recompute() {
     updateContribNav([], s0, e0, null, amt, stepRate);
     lastCtx = { allocs: null, res: null, s: s0, e: e0, cagrKrw: null, volKrw: null, priceCagrKrw: null };
     lastDivCmp = null;
+    lastRebalCmp = null;
+    renderRebalTaxNote(null);
     if (typeof refreshSimData === 'function') refreshSimData();
     recomputeFire();
     if (typeof recomputeApt === 'function') recomputeApt();
     renderBacktestCards();
+    renderBuyCalc();
     return;
   }
   var rng = effectiveRange(allocs);
@@ -6128,17 +6978,22 @@ function recompute() {
     updateContribNav(allocs, s, e, null, amt, stepRate);
     lastCtx = { allocs: allocs, res: null, s: s, e: e, cagrKrw: cagrKrw, volKrw: volKrw, priceCagrKrw: priceCagrKrw };
     lastDivCmp = null;
+    lastRebalCmp = null;
+    renderRebalTaxNote(null);
     if (typeof refreshSimData === 'function') refreshSimData();
     recomputeFire();
     if (typeof recomputeApt === 'function') recomputeApt();
     renderBacktestCards();
+    renderBuyCalc();
     return;
   }
   var mainAmt = amt.main;
   var res = analyze(allocs, s, e, state.rebal, state.mode, mainAmt, fxArg, amt.monthly, stepRate);
   lastDivCmp = computeDivTaxCmp(allocs, s, e, mainAmt, fxArg, amt.monthly, stepRate);
+  lastRebalCmp = computeRebalTaxCmp(allocs, s, e, mainAmt, fxArg, amt.monthly, stepRate);
   renderFxInfo(s, e, res);
   renderHero(res, s, e);
+  renderRebalTaxNote(res);
   renderScoreCard(allocs, s, e);
   renderGrowth(res, s, e, mainAmt, fxArg, amt.monthly, stepRate);
   renderYear(allocs, s, e, fxArg);
@@ -6153,6 +7008,7 @@ function recompute() {
   recomputeFire();
   if (typeof recomputeApt === 'function') recomputeApt();
   renderBacktestCards();
+  renderBuyCalc();
 }
 
 /* ---------- render: tab 2 investment simulation (Monte Carlo past vs future) ---------- */
@@ -7414,6 +8270,48 @@ function bindEvents() {
     syncToggles();
     recompute();
   });
+  /* --- v16: rebalancing tax toggle, share link, summary PNG, buy/rebalance calculator --- */
+  $id('rebalTaxSw').addEventListener('click', function () {
+    if (!state.rebal) return;
+    state.rebalTax = !state.rebalTax;
+    lsSet('rebalTax', state.rebalTax ? '1' : '0');
+    REBAL_TAX_ON = !!state.rebalTax;
+    syncToggles();
+    recompute();
+  });
+  $id('shareLinkBtn').addEventListener('click', function () { copyShareLink(); });
+  $id('summaryPngBtn').addEventListener('click', function () { saveSummaryPng(); });
+  $id('bcCash').addEventListener('input', function () {
+    var v = parseFloat(this.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    if (curMode() === 'krw') buyCalc.cashKrw = v; else buyCalc.cashUsd = v;
+    renderBuyCalcResult(buildAllocs(state.w));
+  });
+  $id('bcCash').addEventListener('blur', function () {
+    this.value = curMode() === 'krw' ? buyCalc.cashKrw : buyCalc.cashUsd;
+  });
+  $id('bcModeSeg').addEventListener('click', function (ev) {
+    var btn = ev.target.closest('button[data-bcm]');
+    if (!btn) return;
+    buyCalc.mode = btn.dataset.bcm === 'exact' ? 'exact' : 'buy';
+    renderBuyCalc();
+  });
+  $id('bcGainRange').addEventListener('input', function () {
+    buyCalc.gain = Math.min(90, Math.max(0, Number(this.value) || 0));
+    $id('bcGainVal').textContent = buyCalc.gain + '%';
+    renderBuyCalcResult(buildAllocs(state.w));
+  });
+  $id('bcFillBtn').addEventListener('click', function () {
+    buyCalc.touched = false;
+    renderBuyCalc();
+    showToast('① 백테스트 최종 평가액으로 채웠어요');
+  });
+  $id('bcZeroBtn').addEventListener('click', function () {
+    var ts = buildAllocs(state.w).map(function (a) { return a.t; });
+    for (var i = 0; i < ts.length; i++) buyCalc.hold[ts[i]] = 0;
+    buyCalc.touched = true;
+    renderBuyCalc();
+  });
   $id('benchToggle').addEventListener('click', function () {
     state.bench = !state.bench;
     lsSet('bench', state.bench ? '1' : '0');
@@ -7894,6 +8792,9 @@ function bindEvents() {
 /* ---------- init ---------- */
 (function init() {
   loadState();
+  var shareOk = applyShareParams();   /* v16: ?p=... overrides in-memory state only (localStorage untouched) */
+  DIV_TAX_ON = !!state.divTaxOn;
+  REBAL_TAX_ON = !!state.rebalTax;
   rebuildEffective(state.schdProxy);
   buildCatChips();
   buildPresets();
@@ -7909,9 +8810,12 @@ function bindEvents() {
   cnBind();
   updateSum();
   recompute();
-  var at = ssGet('activeTab');
+  var at = (shareOk && shareState && shareState.tab) ? shareState.tab : ssGet('activeTab');
   activeTab = (at === 'sim' || at === 'fire' || at === 'apt') ? at : 'backtest';
   setTab(activeTab, false);
+  if (shareOk) {
+    showToast('공유 링크의 설정을 불러왔어요');
+  }
   window.__etfAppReady = true;
 })();
 </script>
